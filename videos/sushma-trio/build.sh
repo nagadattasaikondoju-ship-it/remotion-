@@ -102,27 +102,25 @@ for R in $REELS; do case $R in
   music r2 "atrim=0:10.2,afade=t=out:st=10.0:d=0.2"   # v3: the phrase finishes at its own break (10.2 s, the loop seam) and stops; no next loop under the card
   cardmix r2 9.933 13.733
   deliver DrSushma_DentalEngine_1080x1920_30fps out/r2_full.mp4 out/r2_mix.wav ;;
-3) # ---------- Reference 3 (the laptop swap), v3.2: the user's preferred performance (0966 -> 0967) with v3.1's locked camera.
-  # MVI_0966 from 4.833 s: she works with her instruments, turns her head, sees the laptop, raises her finger (7.40 s) and
-  # brings it down on the laptop's top corner (contact 7.65-7.70 s): that is the cut, on the reference's swap beat (2.867 s).
-  # MVI_0967 from 0.75 s: her hand rests on the corner, lifts (2.1 s) and she goes back to her instruments (2.6 s on).
-  # (v2 cut this pair at 0966 @ 7.40 s, with her finger still in the air, which is why the touch felt late.)
-  # Continuity:
-  #  - both takes are locked to ONE still camera, the 0966 frame at the touch (tools_r3.py stab: ECC on the background, the
-  #    doctor and the laptop masked; the 0967 take is then snapped onto 0966's last frame). One slow push (1.16x -> 1.24x)
-  #    runs through both inside the same Lanczos warp (an ffmpeg scale+crop push slides off-centre).
-  #  - a 5-frame morph cut: the two takes differ by about 35 px in her pose, so over 0.17 s both are warped toward each other
-  #    along dense optical flow and blended; her body glides into the new pose while the teeth change on screen.
-  #  - the colour is the camera's own (a light clean-up only, no tint); the 'before' is that same picture in B&W, so the
-  #    exposure is identical and the only thing that changes at the touch is the colour coming back, out of her fingertip.
-  python3 tools_r3.py stab $F out/r3_s1_stab.mp4 out/r3_s2_stab.mp4
+3) # ---------- Reference 3 (the laptop swap), v3.3: ONE continuous take; only the laptop picture changes.
+  # The user: the whole-frame switch between takes (even morphed) reads as a transition; what they want is the screen image
+  # changing under her finger, then the finger taken away. So everything is MVI_0966 (the preferred performance) and the
+  # 'after' photo is put onto its screen (tools_r3.py onetake):
+  #  - 4.833 -> 7.667 s forward: she works, turns, sees the laptop, raises her finger and touches the top edge (the cut beat, 2.867 s).
+  #  - on the touch the new photo (straightened off MVI_0967's screen, 9-frame median, sharpened to 0966's detail) spreads out
+  #    of her finger in 0.4 s, tracked to the screen frame by frame (homography on the old photo) and kept behind her glove.
+  #  - 0966 has no lift (her hand stays on the laptop to the end), so the touch then plays back in reverse: the finger lifts
+  #    and the hand goes back to her instruments (7.70 -> 5.93 s).
+  #  - the camera is locked to the far background (similarity fit) with one centred push in the same Lanczos warp; colour is
+  #    the camera's own, the 'before' is the same picture in B&W, and the colour returns out of her fingertip.
+  python3 tools_r3.py onetake $F out/r3_one.mp4
   NAT="hqdn3d=2:1.5:5:4,eq=contrast=1.05:gamma=0.98:saturation=1.06,vignette=angle=PI/5"
-  ffmpeg -nostdin -v error -y -i out/r3_s1_stab.mp4 -vf "fps=$FPS,setpts=PTS-STARTPTS,format=yuv420p10le,$NAT,hue=s=0,cas=0.4,setsar=1" \
+  ffmpeg -nostdin -v error -y -i out/r3_one.mp4 -vf "trim=end_frame=86,setpts=PTS-STARTPTS,format=yuv420p10le,$NAT,hue=s=0,cas=0.4,setsar=1" \
     -c:v libx264 -crf ${Q:-8} -preset fast -pix_fmt yuv420p10le -profile:v high10 out/r3_s1.mp4
-  # colour reveal: a soft circle (400 px feather) grows from her fingertip on the laptop corner (795,905), eased out over 0.45 s
-  RR="2300*(1-pow(1-min(T/0.45\,1)\,2))"; RV="255*clip(($RR-hypot(X-795\,Y-905))/400\,0\,1)"
-  ffmpeg -nostdin -v error -y -i out/r3_s2_stab.mp4 -f lavfi -i "color=c=black:s=1080x1920:r=$FPS:d=2.6,format=gbrp" -filter_complex \
-    "[0:v]fps=$FPS,trim=duration=2.6,setpts=PTS-STARTPTS,format=yuv420p10le,$NAT,split=2[a][c];[a]format=gbrp[col];[c]hue=s=0,format=gbrp[bw];
+  # colour reveal: a soft circle (400 px feather) grows from her fingertip on the laptop's top edge (852,998), eased out over 0.45 s
+  RR="2300*(1-pow(1-min(T/0.45\,1)\,2))"; RV="255*clip(($RR-hypot(X-852\,Y-998))/400\,0\,1)"
+  ffmpeg -nostdin -v error -y -i out/r3_one.mp4 -f lavfi -i "color=c=black:s=1080x1920:r=$FPS:d=2.6,format=gbrp" -filter_complex \
+    "[0:v]trim=start_frame=86,setpts=PTS-STARTPTS,format=yuv420p10le,$NAT,split=2[a][c];[a]format=gbrp[col];[c]hue=s=0,format=gbrp[bw];
      [1:v]geq=r='$RV':g='$RV':b='$RV',format=gbrp[rm];[bw][col][rm]maskedmerge,format=yuv420p10le,cas=0.4,setsar=1[v]" \
     -map "[v]" -c:v libx264 -crf ${Q:-8} -preset fast -pix_fmt yuv420p10le -profile:v high10 out/r3_s2.mp4
   join out/r3_pic.mp4 out/r3_s{1,2}.mp4
