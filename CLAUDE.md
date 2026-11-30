@@ -23,6 +23,10 @@ Video editing workspace: Remotion app (`src/`, `pipeline/`) plus HyperFrames pro
   - Profile: `tools/voice-clone/voices/naga-datta/voice.json` (settings exaggeration 0.4, cfg 0.35, seed 2: the take Naga liked best). Speak with `tools/voice-clone/.venv/bin/python tools/voice-clone/say.py naga-datta OUT.wav "text"`, one sentence per call, numbers written as words.
   - The audio (`ref.wav`, source note) is private and gitignored. In a fresh container, download `ref.wav` from the Drive folder "One Loop - Naga Datta voice (private)" (file id in `voice.json`) into that folder; check its sha256.
   - Engine: Chatterbox 0.1.7 (MIT, local CPU). Fresh container: `python3.11 -m venv tools/voice-clone/.venv`, then `pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu` and `pip install chatterbox-tts==0.1.7`. About 30 s per sentence. English works best; it adds an inaudible AI watermark.
+- Dr. Sri Sushma clinic shoot (27 Nov 2026, Drive folder 1ymYrREx6de8sIKTpBL7RMyC9I-aWlX33): 100 clips MVI_0901–1011 + 11 photos. 1080p59.94, shot sideways, so turn them upright with `transpose=2`.
+  - What's in it: exterior 0901–0907; reception/waiting 0914–0919, 0941–0945; operatories 0921–0948; Dr. Sushma at the chair 0955–0967 (most show a teeth monitor, which the user doesn't want in other reels); instrument trays 0968–0979.
+  - Low-key "lights on" set 0980–1011: lamp ignition 0995–0998, handpiece spray 0986–0989, light gliding onto the chair 0990–0991, shade guide in a spotlight 1005–1008, tooth model 1009/1011.
+  - The approved cut (v3) is `videos/sushma-clinic-reel`: opener 1003, ending 0991 (light settling on the empty headrest), and the clinic end card.
 - Never fabricate client identity, payment records or press. Blur personal and client details.
   Ask before adding name tags.
 - Project briefs override the house standard for that project (e.g. One Loop: no music bed, dialogue dominant).
