@@ -325,3 +325,31 @@ Intermediates are CRF 8 (10-bit). The MASTER is CRF 12 and the share copy CRF 18
 2. The lamp, the handpieces and the spray under "Dental Engine".
 3. A B&W "before" on the laptop; the doctor touches it; it cuts to warm-colour "after" while she starts work; then the clinic card.
 - Cut on the music's hits, in native 1080×1920, with clean blacks.
+
+---
+
+## v2 changes (the user's notes, 30 Nov)
+
+**Smile Swap: continuity.** v1 jumped at the swap: the takes were framed about 40/67 px apart, her pose changed, and the warm grade tinted the "after" teeth.
+- **Alignment:** MVI_0967 is warped onto MVI_0966's framing with an ECC affine fit (cc 0.915, measured on the static room with the doctor and screen masked).
+- **Cut point:** chosen by edge-based pose matching. At 0966 @ 7.40 s her hand moves to the laptop; at 0967 @ 0.60 s it lands there, with the torso aligned. That makes it a match cut on action.
+- **Colour reveal:** colour blooms out of the laptop screen over 0.35 s (a radial mask from the screen, B&W → colour on the same frames).
+- **Teeth:** the screen is masked out of the warm grade, so the "after" teeth stay white.
+- **Camera move:** one continuous push (base 1.1×) runs across the cut.
+
+**Dental Engine: the foot pedal on the roar.**
+- The engine roar in the reference track is a low-band rumble from 2.97 to 5.94 s.
+- MVI_0999 (her shoe on the foot pedal) from 1.02 s replaces the middle shot. The foot presses as the roar starts and lifts at 5.85 s as it stops.
+- The cuts move to 2.97 and 5.94 s.
+
+**We Are Calling You: the last shot.**
+- MVI_0989 from 4.0 s, the handpiece spraying water with the mist backlit by the lamp.
+- The star is removed.
+
+**End card on all three.**
+- The clinic card (the same `card.html`) pops up over each reel's last frame for 3.8 s.
+- Music under the card:
+  - R1: the beat jumps back 8 beats to the big kick at 2.368 s, so the card lands on a kick.
+  - R2: the reference simply runs on into its next loop.
+  - R3: its groove bar repeats.
+- Each fades out.
