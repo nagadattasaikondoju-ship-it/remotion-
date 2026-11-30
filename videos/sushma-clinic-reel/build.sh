@@ -14,14 +14,15 @@ SHOTS=(
   "0980 1.00 0.600 $(dark -0.14 0.72)"
   "0997 2.12 0.767 $(dark -0.08 0.85)"
   "1002 4.40 1.033 $(dark -0.12 0.75)"
-  "0957 36.60 1.667 eq=contrast=1.06:saturation=1.08:gamma=1.02,colorbalance=rh=0.03:bh=-0.02"   # v2: Dr. Sushma reaches for the lamp to start work (no monitor in frame)
+  "0991 3.90 1.667 eq=contrast=1.08:saturation=1.05:gamma=0.98,colorbalance=rh=0.03:bh=-0.02,format=gbrp,geq=r=r(X\\,Y)*clip((Y-260)/560\\,0.04\\,1):g=g(X\\,Y)*clip((Y-260)/560\\,0.04\\,1):b=b(X\\,Y)*clip((Y-260)/560\\,0.04\\,1),format=yuv420p,vignette=angle=PI/3.6"   # v3: the lamp light glides up the empty chair onto the headrest ("your chair is ready"), 1.6x; the top fades to black so the counter (laptop) disappears
 )
 i=0; : > out/list.txt
 for s in "${SHOTS[@]}"; do set -- $s; c=$1 a=$2 d=$3; shift 3; g="$*"
   # 9:16 from the upright 1080x1920 frame, slow 4% push like the reference's drifting camera
   Z=1; X='(iw-1080)/2'; Y='(ih-1920)/2'
   [ $c = 1003 ] && { Z=1.12; X='iw-1080'; Y='ih-1920'; }   # 1003: push in from the bottom-right so the screen in the top-left corner stays out
-  ffmpeg -nostdin -v error -y -ss $a -i $F/MVI_$c.MP4 -an -t $d -vf "transpose=2,fps=$FPS,$g,scale=w='1080*$Z*(1+0.04*t/$d)':h='1920*$Z*(1+0.04*t/$d)':eval=frame,crop=1080:1920:$X:$Y,setsar=1" \
+  SP=1; [ $c = 0991 ] && { SP=1.6; Z=1.08; Y='ih-1920'; }   # 0991: sped up so the light reaches the headrest as the card comes in; pushed in from the bottom so the counter (and its laptop) leaves the frame
+  ffmpeg -nostdin -v error -y -ss $a -i $F/MVI_$c.MP4 -an -vf "setpts=PTS/$SP,transpose=2,fps=$FPS,trim=duration=$d,setpts=PTS-STARTPTS,$g,scale=w='1080*$Z*(1+0.04*t/$d)':h='1920*$Z*(1+0.04*t/$d)':eval=frame,crop=1080:1920:$X:$Y,setsar=1" \
     -c:v libx264 -crf 12 -preset fast -pix_fmt yuv420p out/s$i.mp4
   echo "file 's$i.mp4'" >> out/list.txt; i=$((i+1)); done
 ffmpeg -nostdin -v error -y -f concat -safe 0 -i out/list.txt -c:v libx264 -crf 10 -preset fast -pix_fmt yuv420p -r $FPS out/edit.mp4
@@ -35,7 +36,7 @@ END=$(python3 -c "print(round($T_CARD+$CARD,3))")
 ffmpeg -nostdin -v error -y -i ref/reference.mp4 -i ref/reference.mp4 -filter_complex \
  "[0:a]atrim=0:10.0,asetpts=PTS-STARTPTS[a];[1:a]atrim=0.08:5.0,asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=0.45:c1=tri:c2=tri,atrim=0:$END,afade=t=out:st=$(python3 -c "print($END-1.4)"):d=1.4,loudnorm=I=-14:TP=-1.5:LRA=11" \
  -ar 48000 -ac 2 out/music.wav
-N=DrSushma_LightsOn_v2_1080x1920_30fps
+N=DrSushma_LightsOn_v3_1080x1920_30fps
 O="-map 0:v -map 1:a -c:v libx264 -preset slow -pix_fmt yuv420p -profile:v high -colorspace bt709 -color_primaries bt709 -color_trc bt709 -r $FPS -movflags +faststart -shortest"
 ffmpeg -nostdin -v error -y -i out/picture.mp4 -i out/music.wav $O -crf 12 -c:a aac -b:a 320k out/${N}_MASTER.mp4
 ffmpeg -nostdin -v error -y -i out/picture.mp4 -i out/music.wav $O -crf 18 -maxrate 12M -bufsize 24M -c:a aac -b:a 256k out/${N}_share.mp4

@@ -11,7 +11,7 @@
 - *Observed* = measured or seen in the frames.
 - *Likely / possibly* = inference.
 
-The remake, `DrSushma_LightsOn_v2_1080x1920_30fps_*`, is built by `build.sh` in this folder.
+The remake, `DrSushma_LightsOn_v3_1080x1920_30fps_*`, is built by `build.sh` in this folder.
 
 ---
 
@@ -119,10 +119,10 @@ The remake, `DrSushma_LightsOn_v2_1080x1920_30fps_*`, is built by `build.sh` in 
 - **Framing:** MS of a masked dentist working on a patient. Normal, warm-neutral grade (#8B7A70 skin and wall, teal chair #419C9E).
 - **Camera:** eye level, slight handheld.
 - **Purpose:** payoff: people, care, a working clinic.
-- **Remake (v2):** MVI_0957 from 36.6 s. Dr. Sushma, in a white coat, cap, mask and gloves, reaches up for the operatory lamp to start work, seen from the patient's chair.
-  - There's no monitor or laptop in frame. The user asked for that, because the teeth-screen shots belong to another reel.
-  - Her reaching for the light pays off the film's "lights on" idea.
-  - v1 used MVI_0960.
+- **Remake (v3, final):** MVI_0991 from 3.9 s at 1.6×, with no person in shot. The lamp's beam glides up the empty patient chair and settles on the headrest just as the clinic card pops in.
+  - The meaning: the light that switched on in shot 5 is for you, so your chair is ready. It pays off the "lights on" arc.
+  - The top of the frame fades to black, hiding the counter and its laptop, and a vignette keeps the eye on the lit headrest.
+  - v1 used MVI_0960 (teeth monitor in frame); v2 used MVI_0957 (Dr. Sushma at the lamp). The user preferred neither.
 
 **SHOT 8** · 09.57–10.03 · 0.46 s
 - **Framing:** white end card with a blue tooth logo, "SMILE & TEETH / DENTAL AESTHETICS" (#FAFBFB ground, #2189CD logo).
