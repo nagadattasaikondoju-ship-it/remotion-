@@ -74,7 +74,11 @@ Video editing workspace: Remotion app (`src/`, `pipeline/`) plus HyperFrames pro
   - `video-motion-craft` says "load ALWAYS before video code": it doesn't override this file's routing. House rules still win (sound pipeline, captions, no fabricated clients); their sound goes through the pipeline below.
 - OpenMotion (nexu-io/openmotion @ ff8f564, Apache-2.0; Nov 30 2026, user's request "for motion"): an agentic video studio that recreates a reference video or template as an editable HTML project with a Studio timeline and MP4 export. It uses Motion.md for shot order, timing and transitions.
   - Skills: the 9 core ones (`openmotion`, `-director`, `-recreate`, `-template-to-video`, `-video-to-template`, `-production`, `-media`, `-design`, `-game`), pinned in `tools/install_skill_repos.py`. The 104 template-style skills stay in the clone under `library/skills/`.
-  - Runtime: full clone in `tools/skill-repos/nexu-io_openmotion`. Fresh container: `npm ci && npm run build:studio`, then `npm start` (Node >= 22.18; no browser download, it uses puppeteer-core).
+  - Runtime (self-hosted here, the user's choice on 30 Nov 2026): `bash tools/openmotion-local/start.sh` brings up Studio and MCP at http://127.0.0.1:4173 (`… stop` stops it).
+    - It runs the 291-template catalog, an api process, and media and render workers (Chromium at `/opt/pw-browsers/chromium`), on PostgreSQL 16 + Redis 7 + s3rver (MIT, disk-backed S3; RustFS/MinIO binaries aren't reachable from here). There's no Docker daemon here.
+    - Model generation is in mock mode. State is in `tools/openmotion-local/data/` (gitignored).
+    - Call the MCP with `bash tools/openmotion-local/mcp.sh tools | call <tool> '<json>' | read <uri>`. Its 22 tools aren't loaded as native MCP tools.
+    - Fresh container: in the clone, run `npm ci && npm run build:studio`, then `npm ci` in `tools/openmotion-local`, then `start.sh`.
   - Its main skill tells the agent to connect to OpenMotion **Cloud MCP** (OAuth) and not to run locally. Here, use the local runtime by default. The cloud route uploads media to their servers, so ask first. Its GPT Image / Seedance / Suno / Eleven generation is paid: ask first.
   - House rules still win: sound pipeline, captions, One Loop brief, no fabricated clients.
 - Open-source animation tools (Nov 16 2026, user's list): `synfig` (vector 2D CLI renderer), `pencil2d` (hand-drawn 2D, `QT_QPA_PLATFORM=offscreen`), `pyopenvdb` (OpenVDB volumes, python3.12) via apt;

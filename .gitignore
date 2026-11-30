@@ -70,3 +70,7 @@ videos/oneloop-meme-reel/out/
 .claude/skills/video-edit-pipeline/
 .claude/skills/video-qa/
 .claude/skills/video-review-canvas/
+
+# OpenMotion self-host state (Postgres, Redis, S3 files)
+tools/openmotion-local/data/
+tools/openmotion-local/node_modules/
