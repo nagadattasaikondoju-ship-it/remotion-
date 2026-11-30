@@ -1,0 +1,181 @@
+"""Dr. Sri Sushma clinic reel, the user's two references combined (30 Nov):
+  ref/main.mp4   (26.6 s screen recording of a 22.37 s dental-clinic reel): its music, its structure and its cut points.
+  ref/design.mp4 (6 s): the bento-grid layout (rounded tiles on black, hard pops on the beat, a logo tile), used in place of
+                 the main reference's three-panel splits, in three different layouts.
+Footage: the clinic's own shoot (../sushma-clinic-reel/footage, sideways camera -> transpose=2). No teeth-monitor shots
+(user's rule for reels other than the swap). End: the same clinic end card as every Dr. Sushma reel.
+
+  python3 build.py            -> out/picture.mp4 (the edit up to the card, 1080x1920, 30 fps)
+Then build.sh adds the card, the music and the card sounds, and delivers MASTER + share.
+Timeline is in reel seconds (= recording time - 0.63: the reel loops at 23.00 in the recording, its first hit lands 0.29 s in).
+"""
+import subprocess, sys, json, os
+import numpy as np, cv2
+
+F = '../sushma-clinic-reel/footage'; FPS = 30; W, H = 1080, 1920
+T_CARD = 16.50                     # the reference's logo reveal (17.13 in the recording) -> our clinic card
+LOGO = cv2.imread('../sushma-clinic-reel/endcard/out/logo.png')
+
+BRIGHT = "hqdn3d=2:1.5:5:4,eq=contrast=1.07:brightness=0.012:gamma=0.98:saturation=1.1,colorbalance=bh=0.02:rh=-0.01"
+LOW = "hqdn3d=2:1.5:5:4,eq=contrast=1.32:brightness=-0.09:gamma=0.8:saturation=0.82,curves=all='0/0 0.2/0.05 0.7/0.62 1/0.97'"
+EXT = "hqdn3d=2:1.5:5:4,eq=contrast=1.08:saturation=1.12:gamma=0.97"
+TILE_LOW = "hqdn3d=2:1.5:5:4,eq=contrast=1.12:brightness=-0.01:gamma=0.95:saturation=0.95"   # low-key clips inside a grid on black: lifted, so a tile never reads as an empty slot
+GRADE = lambda c: LOW if int(c) >= 980 else (EXT if int(c) <= 913 else BRIGHT)
+
+
+def frames(clip, t_in, n, speed=1.0, grade=None):
+    """n output frames at 30 fps from MVI_<clip> starting at t_in, played at `speed`, graded, upright, BGR."""
+    vf = f"setpts=PTS/{speed},transpose=2,fps={FPS},{grade or GRADE(clip)},format=bgr24"
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(t_in), '-i', f'{F}/MVI_{clip}.MP4', '-an', '-vf', vf, '-frames:v', str(n),
+                        '-f', 'rawvideo', '-'], capture_output=True, check=True)
+    a = np.frombuffer(p.stdout, np.uint8).reshape(-1, H, W, 3)
+    if len(a) < n: a = np.concatenate([a, np.repeat(a[-1:], n - len(a), 0)])   # a short clip holds its last frame (reported)
+    return a
+
+
+def warp(f, z, cx=0.5, cy=0.5):
+    """Centre-zoom about (cx, cy) of the frame, one Lanczos resample (sub-pixel smooth push, no crop drift)."""
+    px, py = cx * W, cy * H
+    M = np.float32([[z, 0, px - z * px], [0, z, py - z * py]])
+    return cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT)
+
+
+def rounded(w, h, r=34):
+    """Anti-aliased rounded-rectangle alpha (drawn at 4x and reduced)."""
+    s = 4; m = np.zeros((h * s, w * s), np.uint8); R = r * s
+    cv2.rectangle(m, (R, 0), (w * s - R, h * s), 255, -1); cv2.rectangle(m, (0, R), (w * s, h * s - R), 255, -1)
+    for cx, cy in [(R, R), (w * s - R - 1, R), (R, h * s - R - 1), (w * s - R - 1, h * s - R - 1)]: cv2.circle(m, (cx, cy), R, 255, -1, cv2.LINE_AA)
+    return (cv2.resize(m, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255)[..., None]
+
+
+def cover(f, w, h, fx=0.5, fy=0.5, z=1.0):
+    """Crop the source frame to the tile's aspect around focus (fx, fy), with extra zoom z, and resize to the tile."""
+    a = w / h; sw, sh = (W, W / a) if W / H < a else (H * a, H)
+    sw, sh = sw / z, sh / z
+    x0 = np.clip(fx * W - sw / 2, 0, W - sw); y0 = np.clip(fy * H - sh / 2, 0, H - sh)
+    M = np.float32([[w / sw, 0, -x0 * w / sw], [0, h / sh, -y0 * h / sh]])
+    return cv2.warpAffine(f, M, (w, h), flags=cv2.INTER_AREA if sw > w else cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT)
+
+
+def logo_tile(w, h, t):
+    """White tile with the clinic's logo (its own artwork), breathing in very slightly."""
+    tile = np.full((h, w, 3), 255, np.uint8)
+    s = min(w * 0.86 / LOGO.shape[1], h * 0.86 / LOGO.shape[0]) * (1 + 0.025 * min(t / 1.5, 1))
+    lw, lh = int(LOGO.shape[1] * s), int(LOGO.shape[0] * s); lg = cv2.resize(LOGO, (lw, lh), interpolation=cv2.INTER_AREA)
+    x, y = (w - lw) // 2, (h - lh) // 2
+    tile[max(0, y):y + lh, max(0, x):x + lw] = lg[max(0, -y):max(0, -y) + min(h, lh), max(0, -x):max(0, -x) + min(w, lw)]
+    return tile
+
+
+# ---------------------------------------------------------------- the edit
+# full-frame shots: (start, clip, in s, speed, zoom, focus x, focus y)   each runs to the next start
+FULL = [
+    # the three hits on the opening hit (0.29 s)
+    (0.290, '0998', 2.0, 1.0, 1.05, .5, .45), (0.370, '0986', 1.5, 1.0, 1.0, .5, .5), (0.540, '1001', 1.5, 1.0, 1.0, .5, .5),
+    # 0.80-1.89 black (the reference's breath)
+    # the lightning tour on the second hit (1.89 s): outside -> inside -> detail, 2-6 frames each, on the reference's cuts
+    (1.890, '0901', 2.0, 1.0, 1.05, .5, .45), (1.970, '0905', 1.5, 1.0, 1.1, .5, .5), (2.100, '0909', 7.0, 1.0, 1.5, .5, .45),
+    (2.200, '0914', 3.0, 1.0, 1.0, .5, .5), (2.270, '0916', 2.0, 1.0, 1.0, .5, .5), (2.370, '0917', 2.0, 1.0, 1.05, .5, .5),
+    (2.540, '0942', 3.0, 1.0, 1.1, .5, .55), (2.600, '0921', 2.0, 1.0, 1.0, .5, .5), (2.740, '0927', 2.0, 1.0, 1.0, .5, .5),
+    (2.940, '0930', 1.0, 1.0, 1.0, .5, .5), (3.100, '0937', 1.0, 1.0, 1.05, .5, .5), (3.200, '0972', 2.0, 1.0, 1.0, .5, .5),
+    (3.340, '0979', 4.0, 1.0, 1.0, .5, .5), (3.400, '1006', 2.6, 1.0, 1.1, .5, .5), (3.540, '1011', 3.0, 1.0, 1.0, .5, .5),
+    # 3.67-8.67 the bento grids (below)
+    # full-frame beat cuts (every 0.44 s): the bright clinic, then the lights-on set from the music's lift (10.87 s)
+    (8.670, '0929', 1.0, 1.0, 1.0, .5, .5), (9.140, '0922', 2.0, 1.0, 1.0, .5, .5), (9.570, '0933', 1.0, 1.0, 1.05, .5, .5),
+    (9.970, '0939', 0.6, 1.0, 1.0, .5, .5), (10.440, '0976', 1.0, 1.0, 1.0, .5, .55), (10.870, '0997', 2.3, 1.0, 1.0, .5, .5),
+    (11.370, '0986', 1.2, 0.8, 1.0, .5, .5), (11.800, '1005', 1.5, 1.0, 1.05, .5, .5), (12.240, '1009', 2.0, 1.0, 1.05, .5, .5),
+    (12.670, '0978', 4.0, 1.0, 1.0, .5, .5), (13.070, '1000', 1.5, 1.0, 1.0, .5, .5), (13.540, '0993', 2.5, 1.0, 1.0, .5, .55),
+    (14.000, '0957', 35.0, 1.0, 1.08, .5, .42),
+    # the slower close: hands, the lamp, the light settling on the empty chair (the approved ending shot), then the card
+    (14.440, '1003', 0.86, 0.6, 1.05, .5, .5), (14.840, '0996', 0.55, 0.6, 1.0, .5, .5), (15.340, '0980', 1.0, 0.6, 1.0, .5, .5),
+    (15.800, '0991', 3.9, 1.6, 1.08, .5, .62),
+]
+BLACK = [(0.80, 1.89)]
+
+# bento layouts (x, y, w, h) on 1080x1920, measured off ref/design.mp4 (410x738: margins ~1.8 %, gutters ~2 %, radius ~3 % width)
+L, R_, CW = 20, 541, 519
+LAYOUT_A = dict(big=(L, 48, CW, 880), b=(R_, 48, CW, 286), c=(R_, 356, CW, 286), d=(R_, 664, CW, 791), e=(L, 950, CW, 505), logo=(L, 1477, 1040, 420))
+LAYOUT_B = dict(logo=(L, 48, 1040, 300), big=(R_, 370, CW, 900), u=(L, 370, CW, 439), v=(L, 831, CW, 439), wide=(L, 1292, 1040, 605))
+LAYOUT_C = dict(r1=(L, 48, 1040, 600), r2=(L, 670, 1040, 600), r3=(L, 1292, 1040, 605))
+# tiles: (layout key, pop time, [(from time, clip, in s, speed, focus x, focus y, zoom)])
+BENTO = [
+    ('O', 0.00, 0.29, LAYOUT_C, {   # the opening frame (the reference opens on a three-panel split before its first hit)
+        'r1': (0.0, [(0.0, '0901', 2.0, 1.0, .5, .42, 1.0)]),
+        'r2': (0.0, [(0.0, '0909', 7.0, 1.0, .5, .45, 1.6)]),
+        'r3': (0.0, [(0.0, '0917', 2.0, 1.0, .5, .5, 1.0)]),
+    }),
+    ('A', 3.67, 5.75, LAYOUT_A, {   # the drop: tiles pop on the beats like the design reference (0.3 / 0.8 / 1.5 / 1.8 s there)
+        'big': (3.67, [(3.67, '0957', 34.6, 0.75, .5, .42, 1.0)]),
+        'logo': (3.67, None),
+        'b': (4.16, [(4.16, '0930', 1.0, 1.0, .5, .5, 1.0)]),
+        'e': (4.16, [(4.16, '0989', 4.0, 1.0, .5, .45, 1.0)]),
+        'c': (4.62, [(4.62, '0924', 1.0, 1.0, .5, .55, 1.0)]),
+        'd': (4.84, [(4.84, '1004', 2.0, 0.75, .5, .5, 1.0)]),
+    }),
+    ('B', 5.75, 7.25, LAYOUT_B, {   # out of the flash: a different layout, logo on top
+        'logo': (5.75, None),
+        'big': (5.75, [(5.75, '0929', 1.0, 0.75, .5, .5, 1.0)]),
+        'u': (6.39, [(6.39, '0917', 2.0, 1.0, .5, .5, 1.0)]),
+        'v': (6.60, [(6.60, '0942', 3.0, 1.0, .5, .58, 1.1)]),
+        'wide': (6.82, [(6.82, '0905', 1.5, 1.0, .5, .45, 1.0)]),
+    }),
+    ('C', 7.25, 8.67, LAYOUT_C, {   # three stacked panels (the main reference's triptych) in the bento style; they change on the beats, cascading
+        'r1': (7.25, [(7.25, '0927', 2.0, 1.0, .5, .5, 1.0), (7.80, '0931', 1.0, 1.0, .5, .5, 1.0), (8.20, '1000', 1.5, 1.0, .5, .42, 1.0)]),
+        'r2': (7.25, [(7.25, '0937', 1.0, 1.0, .5, .5, 1.0), (7.867, '0972', 2.0, 1.0, .5, .5, 1.0), (8.267, '0986', 1.5, 1.0, .5, .45, 1.0)]),
+        'r3': (7.25, [(7.25, '0933', 1.0, 1.0, .5, .5, 1.0), (7.933, '0978', 4.0, 1.0, .5, .5, 1.0), (8.333, '1009', 2.0, 1.0, .5, .5, 1.0)]),
+    }),
+]
+FLASH = (5.00, 5.75, 6.12)   # white light-flash: ramps up over grid A, peaks at the switch, clears into grid B (the reference's 5.0-6.1)
+
+fi = lambda t: int(round(t * FPS))
+N = fi(T_CARD)
+
+
+def render():
+    out = np.zeros((N, H, W, 3), np.uint8)
+    # full shots
+    starts = sorted([s[0] for s in FULL] + [b[0] for b in BLACK] + [b[1] for b in BENTO] + [T_CARD])
+    for (t0, clip, tin, sp, z, cx, cy) in FULL:
+        t1 = min(x for x in starts if x > t0 + 1e-6); a, b = fi(t0), fi(t1); n = b - a
+        fr = frames(clip, tin, n, sp)
+        for k in range(n):
+            out[a + k] = warp(fr[k], z * (1 + 0.04 * k / max(n - 1, 1)), cx, cy)
+        print(f'{t0:6.2f}-{t1:6.2f} {clip} @{tin} x{sp} ({n} f)')
+    # bento grids
+    for name, t0, t1, lay, tiles in BENTO:
+        a, b = fi(t0), fi(t1)
+        canvas = np.zeros((b - a, H, W, 3), np.uint8)
+        for key, (tpop, src) in tiles.items():
+            x, y, w, h = lay[key]; m = rounded(w, h); p = fi(tpop)
+            if src is None:   # logo tile
+                for k in range(p, b): canvas[k - a, y:y + h, x:x + w] = (logo_tile(w, h, (k - p) / FPS) * m + canvas[k - a, y:y + h, x:x + w] * (1 - m)).astype(np.uint8)
+                continue
+            for j, (ts, clip, tin, sp, fx, fy, zz) in enumerate(src):
+                s0 = max(fi(ts), p); s1 = fi(src[j + 1][0]) if j + 1 < len(src) else b
+                fr = frames(clip, tin, s1 - s0, sp, TILE_LOW if int(clip) >= 980 else None)
+                for k in range(s0, s1):
+                    q = (k - s0) / max(s1 - s0 - 1, 1)
+                    tile = cover(fr[k - s0], w, h, fx, fy, zz * (1 + 0.05 * q))
+                    canvas[k - a, y:y + h, x:x + w] = (tile * m + canvas[k - a, y:y + h, x:x + w] * (1 - m)).astype(np.uint8)
+            print(f'  bento {name} tile {key} pops {tpop}')
+        out[a:b] = canvas
+    # the white light-flash between grid A and grid B
+    f0, fm, f1 = FLASH
+    for k in range(fi(f0), fi(f1)):
+        t = k / FPS
+        u = (t - f0) / (fm - f0) if t < fm else 1 - (t - fm) / (f1 - fm)
+        u = np.clip(u, 0, 1); e = u * u * (3 - 2 * u)
+        f = out[k].astype(np.float32)
+        if e > 0.02: f = cv2.GaussianBlur(f, (0, 0), 1 + 38 * e)
+        out[k] = np.clip(f * (1 - 0.88 * e) + 255 * 0.88 * e, 0, 255).astype(np.uint8)
+    return out
+
+
+if __name__ == '__main__':
+    os.makedirs('out', exist_ok=True)
+    pic = render()
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                            '-vf', 'cas=0.35', '-c:v', 'libx264', '-crf', '4', '-preset', 'slow', '-pix_fmt', 'yuv444p', 'out/picture.mp4'], stdin=subprocess.PIPE)
+    for f in pic: enc.stdin.write(f.tobytes())
+    enc.stdin.close(); enc.wait()
+    print('out/picture.mp4', len(pic), 'frames', len(pic) / FPS, 's')
