@@ -74,3 +74,6 @@ videos/oneloop-meme-reel/out/
 # OpenMotion self-host state (Postgres, Redis, S3 files)
 tools/openmotion-local/data/
 tools/openmotion-local/node_modules/
+videos/sushma-clinic-reel/ref/
+videos/sushma-clinic-reel/footage/
+videos/sushma-clinic-reel/out/
