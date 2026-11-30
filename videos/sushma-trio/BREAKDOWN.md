@@ -437,3 +437,24 @@ The user preferred the 0966 → 0967 performance: she works, turns her head, see
 - Master: CRF 6, preset slow (about 92 MB for 9.3 s).
 - Share copy: CRF 16, capped at 16 Mb/s.
 - No replicated edges in any frame.
+
+## v3.3: one continuous take; only the laptop picture changes (the user's notes, 1 Dec)
+
+The user didn't want any whole-frame switch between takes, even a morphed one. They wanted the screen image to change under her finger, then her finger taken away.
+
+**One take.** Everything is MVI_0966 (`tools_r3.py onetake`). There is no cut to another take.
+- **4.833 → 7.667 s, forward:** the B&W "before". She works, turns, raises her finger and touches the laptop's top edge on the 2.867 s beat.
+- **The swap.** On the touch, the "after" photo spreads out of her finger over the screen in 0.4 s.
+  - The photo is MVI_0967's screen, straightened from its four inner-bezel corners. It is a 9-frame median, sharpened to match 0966's detail.
+  - It is tracked to 0966's screen every frame: a homography on the old photo, with her blue glove masked out and kept in front.
+  - 0966's screen outline was measured on the inner bezel (top, left and bottom edges). The right edge is off-frame in every take, so it is placed at x = 1110 on those lines, consistent with 0967's view of the whole 16:10 display.
+- **Taking the hand away.** 0966 has no lift: her hand stays on the laptop until the clip ends. So the touch plays back in reverse:
+  - 7.70 → 8.20 s forward (her hand rests while the photo changes);
+  - back at 1.5× while her hand rests;
+  - 7.70 → 7.00 s reversed: the finger lifts and her hand returns;
+  - 7.00 → 5.93 s reversed: she is back at her instruments.
+- **Unchanged from v3.2:**
+  - the camera is locked to the far background;
+  - one centred push runs through the same warp;
+  - colour is the camera's own, and the colour comes back out of her fingertip;
+  - top-quality encodes.
