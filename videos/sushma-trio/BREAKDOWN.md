@@ -353,3 +353,39 @@ Intermediates are CRF 8 (10-bit). The MASTER is CRF 12 and the share copy CRF 18
   - R2: the reference simply runs on into its next loop.
   - R3: its groove bar repeats.
 - Each fades out.
+
+---
+
+## v3 changes (the user's notes, 1 Dec)
+
+**Smile Swap: a new pair of takes that match on the action.**
+- In v2 (0966 → 0967) her finger came too late and the takes didn't match, so the colour change read as nothing.
+- v3 uses **MVI_0960 → MVI_0961**, both shot from the same chair:
+  - **0960** has the "before" teeth on screen. She reaches over and puts her right hand on the laptop's top corner: the hand rises at 2.62 s and lands at 3.10–3.13 s.
+  - **0961** has the "after" teeth on screen. It opens on that same pose (right hand on the corner, left hand at the instruments), then she gestures at the screen (1.75–2.25 s) and turns back to her instruments.
+- **Cut on the touch.** 0960 starts at 0.263 s, so the hand lifts at 2.36 s (the reference lifts at 2.33 s) and lands on the cut frame (2.867 s). 0961 starts at 0.05 s.
+- **Alignment.** 0961 is warped onto 0960's framing with an ECC affine fit (room and doctor, screen masked; cc 0.928). Hand, body and laptop hold their places across the cut.
+- **Colour reveal.** Colour blooms out from her fingertip on the laptop corner in 0.3 s. The screen keeps a neutral grade, so the "after" teeth stay white.
+
+**Dental Engine: one press per rev.**
+- Inside the roar (2.97–5.80 s), the engine revs three times: surges peak at 3.30, 4.25 and 5.09 s on the 250–8000 Hz bands. MVI_0999 has only one press (0.95 → 1.42 s).
+- **Retiming.** The press is played three times, then a lift:
+  - Down at 1.5–1.8×, a short hold, then the same frames reversed to ease the foot back up. Every join continues on the frame where the last piece ended.
+  - Measured on the result: down 3.00 → 3.30, 3.97 → 4.24 and 4.88 → 5.11 s, then the foot lifts at 5.77–5.84 s as the roar cuts out.
+- **Reframe.** 1.25× from the bottom-right, so the whole shoe and the pedal are in shot. v2's 1.4× bottom-left framing cut the shoe off.
+- **Last shot.** MVI_0988 is only 3.74 s long, so v2 froze its last 0.3 s before the card. It now plays at 0.92×, which fills the slot.
+
+**End cards (all three): no music under the card.**
+- The reference music stops with the edit, at its own break:
+  - R1: the track's natural tail.
+  - R2: the phrase end at 10.2 s.
+  - R3: a 0.45 s fade under the card.
+- The card gets its usual sounds, the same three as `sushma-resolution-reel`, all real recordings placed with real-sfx (house library ids 56/65/61):
+
+  | Moment | Sound | Peak |
+  |---|---|---|
+  | Card pops up (+0.02 s) | whoosh | −12.4 dBFS |
+  | Logo lands (+0.32 s) | pop | −6.5 dBFS |
+  | BOOK AN APPOINTMENT lands (+1.12 s) | chime | −7.5 dBFS |
+
+- Masters measure −13.8 / −13.8 / −12.2 LUFS (R1 / R2 / R3), −1.5 dBTP.

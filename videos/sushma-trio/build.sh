@@ -10,8 +10,8 @@ F=../sushma-clinic-reel/footage; FPS=30; NP=$(npm root -g)
 REELS=${*:-1 2 3}
 
 # shot <out> <clip> <in s> <dur s> <speed> <zoom> <anchor x expr> <anchor y expr> <grade filter chain>
-shot() { local o=$1 c=$2 a=$3 d=$4 sp=$5 z=$6 ax=$7 ay=$8; shift 8; local g="$*"
-  ffmpeg -nostdin -v error -y -ss $a -i $F/MVI_$c.MP4 -an -vf "setpts=PTS/$sp,transpose=2,fps=$FPS,trim=duration=$d,setpts=PTS-STARTPTS,format=yuv420p10le,hqdn3d=2:1.5:5:4,$g,scale=w='1080*$z*(1+0.035*t/$d)':h='1920*$z*(1+0.035*t/$d)':eval=frame:flags=lanczos,crop=1080:1920:$ax:$ay,cas=0.45,setsar=1" \
+shot() { local o=$1 c=$2 a=$3 d=$4 sp=$5 z=$6 ax=$7 ay=$8; shift 8; local g="$*" src=$F/MVI_$c.MP4; [ -f "$c" ] && src=$c
+  ffmpeg -nostdin -v error -y -ss $a -i $src -an -vf "setpts=PTS/$sp,transpose=2,fps=$FPS,trim=duration=$d,setpts=PTS-STARTPTS,format=yuv420p10le,hqdn3d=2:1.5:5:4,$g,scale=w='1080*$z*(1+0.035*t/$d)':h='1920*$z*(1+0.035*t/$d)':eval=frame:flags=lanczos,crop=1080:1920:$ax:$ay,cas=0.45,setsar=1" \
     -c:v libx264 -crf 8 -preset fast -pix_fmt yuv420p10le -profile:v high10 $o; }
 C='(iw-1080)/2'; M='(ih-1920)/2'
 join() { local o=$1; shift; : > out/_list.txt; for s in "$@"; do echo "file '$(basename $s)'" >> out/_list.txt; done
@@ -28,6 +28,25 @@ endcard() { mkdir -p endcard/out; cp -n ../sushma-clinic-reel/endcard/out/logo.p
   ffmpeg -nostdin -v error -y -i $1 -i endcard/out/card.mp4 -filter_complex "[0:v]format=yuv420p10le[a];[1:v]fps=$FPS,setpts=PTS-STARTPTS,format=yuv420p10le[b];[a][b]concat=n=2:v=1:a=0" \
     -c:v libx264 -crf 8 -preset fast -pix_fmt yuv420p10le -profile:v high10 $2; }
 music() { ffmpeg -nostdin -v error -y -i ref/$1.mp4 -vn -af "$2,loudnorm=I=-14:TP=-1.5:LRA=11" -ar 48000 -ac 2 out/$1_music.wav; }
+# v3 (user): the reference music stops with the edit; nothing loops on under the card. The card gets its own sounds, the same three as on
+# every Dr. Sushma reel (sushma-resolution-reel): whoosh as the card pops up (+0.02 s), pop as the logo lands (+0.32), chime as
+# BOOK AN APPOINTMENT lands (+1.12). Real recordings from the house library (real-sfx ids 56/65/61, same map), placed by real-sfx.
+# cardmix <reel> <card start s> <total s>: out/<reel>_music.wav (body only) + card SFX -> out/<reel>_mix.wav
+cardmix() { local r=$1 tc=$2 dur=$3 REPO=$(cd ../.. && pwd); local W=$PWD/out/sfx_$1
+  mkdir -p $W/work $W/result; cp ../sushma-resolution-reel/sfx_map.json $W/map.json
+  python3 -c "import json; t=$tc; json.dump([{'t':round(t+.02,3),'type':'whoosh','g':.45,'note':'the clinic card pops up'},{'t':round(t+.32,3),'type':'pop','g':.5,'note':'the logo lands'},{'t':round(t+1.12,3),'type':'chime','g':.45,'note':'BOOK AN APPOINTMENT lands'}],open('$W/cues.json','w'),indent=1)"
+  ffmpeg -nostdin -v error -y -f lavfi -i anullsrc=r=48000:cl=stereo -t $dur -c:a pcm_f32le $W/silence.wav
+  ffmpeg -nostdin -v error -y -i out/${r}_full.mp4 -i $W/silence.wav -map 0:v -map 1:a -c:v copy -c:a pcm_s16le -shortest $W/_a.mov
+  (cd $REPO/.claude/skills/real-sfx && export REAL_SFX_CONFIG=$REPO/tools/real-sfx.config.json REAL_SFX_INDEX=$REPO/tools/real-sfx.index.json \
+    && python3 -I scripts/from_cues.py $W/cues.json --video $W/_a.mov --out $W/work/cues.json --ui library --map $W/map.json \
+    && python3 -I scripts/mix.py $W/work/cues.json --out $W/result/mix.mp4 --base-audio $W/silence.wav \
+    && { python3 -I scripts/critique.py $W/result/mix_resolved_cues.json $W/result/mix_sfx_track.wav > $W/result/critique.txt || true; }) 2>&1 \
+    | grep -v -E "distutils|_distutils_hack|frozen site|addpackage|Remainder|Traceback|File \"<|ModuleNotFound|^\s*$" | tail -2
+  # the card sounds at the house levels (sound playbook): whoosh about -12 dBFS peak, pop and chime (textures) about -6.5/-7.5; then a peak ceiling
+  ffmpeg -nostdin -v error -y -i out/${r}_music.wav -i $W/result/mix_sfx_track.wav -filter_complex \
+    "[0:a]aresample=48000,apad,atrim=0:$dur[m];[1:a]aresample=48000,apad,atrim=0:$dur,volume=${CARD_SFX_DB:-9}dB,volume=-5.5dB:enable='lt(t,$tc+0.30)',volume=4.5dB:enable='gte(t,$tc+0.30)'[s];[m][s]amix=inputs=2:normalize=0,alimiter=limit=0.84:level=0" \
+    -ar 48000 -ac 2 -c:a pcm_s24le out/${r}_mix.wav
+  ffmpeg -nostdin -hide_banner -i out/${r}_mix.wav -af "atrim=start=$tc,astats=measure_overall=Peak_level:measure_perchannel=0" -f null - 2>&1 | grep -E "Peak level" | sed "s/^.*Peak/  card peak/"; }
 
 # ---------- grades (measured targets in BREAKDOWN.md §7)
 LOWKEY="eq=contrast=1.45:brightness=-0.16:gamma=0.62:saturation=0.72,colorbalance=rs=0.02:bs=-0.01:rh=0.01,curves=all='0/0 0.18/0.02 0.6/0.42 1/0.95',vignette=angle=PI/3.3"
@@ -37,7 +56,7 @@ G2="eq=contrast=1.35:brightness=-0.11:gamma=0.72:saturation=0.75,curves=all='0/0
 G3="eq=contrast=1.25:brightness=-0.06:gamma=0.9:saturation=0.75,colorbalance=rh=0.04:gh=0.02:bh=-0.03,curves=all='0/0 0.22/0.05 0.65/0.57 1/0.97',vignette=angle=PI/3.2"
 G5="eq=contrast=1.35:brightness=-0.11:gamma=0.74:saturation=0.7,colorbalance=rs=-0.03:bs=0.06:rm=-0.02:bm=0.04,curves=all='0/0 0.22/0.04 0.68/0.58 1/0.97',vignette=angle=PI/3.0"
 G4="eq=contrast=1.4:brightness=-0.15:gamma=0.64:saturation=0.8,colorbalance=rs=-0.03:bs=0.07:rm=-0.02:bm=0.05,format=gbrp,geq=r=r(X\,Y)*clip((Y-240)/640\,0.1\,1):g=g(X\,Y)*clip((Y-240)/640\,0.1\,1):b=b(X\,Y)*clip((Y-240)/640\,0.1\,1),format=yuv420p10le,curves=all='0/0 0.2/0.02 0.6/0.42 1/0.96',vignette=angle=PI/3.3"
-PEDAL="eq=contrast=1.45:brightness=-0.16:gamma=0.66:saturation=0.75,curves=all='0/0 0.22/0.03 0.7/0.55 1/0.96',vignette=angle=PI/2.5:x0=w*0.3:y0=h*0.8,vignette=angle=PI/3.2"
+PEDAL="eq=contrast=1.45:brightness=-0.16:gamma=0.66:saturation=0.75,curves=all='0/0 0.22/0.03 0.7/0.55 1/0.96',vignette=angle=PI/2.5:x0=w*0.55:y0=h*0.8,vignette=angle=PI/3.2"
 SPOT="eq=contrast=1.45:brightness=-0.13:gamma=0.68:saturation=0.6,curves=all='0/0 0.22/0.03 0.7/0.56 1/0.96',vignette=angle=PI/2.4:x0=w*0.37:y0=h*0.52,vignette=angle=PI/3.2"
 BW="hue=s=0,eq=contrast=0.9:brightness=-0.08:gamma=0.92,curves=all='0/0.07 0.5/0.3 1/0.66',vignette=angle=PI/4.5"
 WARM="colorchannelmixer=rr=0.8:rg=0.26:rb=0.06:gr=0.2:gg=0.7:gb=0.06:br=0.12:bg=0.26:bb=0.48,eq=contrast=1.0:brightness=-0.03:gamma=0.95:saturation=1.38,colorbalance=rs=0.1:bs=-0.1:rm=0.1:gm=0.01:bm=-0.11:rh=0.06:bh=0.04,curves=all='0/0.05 0.5/0.35 1/0.78',vignette=angle=PI/4.5"
@@ -52,40 +71,61 @@ for R in $REELS; do case $R in
   (R=1 T1=7.384 SX=${SX:-540} SY=${SY:-760} OUT=out/r1_ov.mov NODE_PATH=$NP node render_overlay.cjs)
   ffmpeg -nostdin -v error -y -i out/r1_pic.mp4 -i out/r1_ov.mov -filter_complex "[0][1]overlay=format=auto,format=yuv420p10le" -c:v libx264 -crf 8 -preset fast -pix_fmt yuv420p10le -profile:v high10 out/r1_body.mp4
   endcard out/r1_body.mp4 out/r1_full.mp4
-  # music: the reference beat (95.7 bpm, beat 0.627 s) to its beat at 7.407 s, then 8 beats back (2.368 s, the big kick) under the card
-  ffmpeg -nostdin -v error -y -i ref/r1.mp4 -i ref/r1.mp4 -filter_complex "[0:a]atrim=0:7.43,asetpts=PTS-STARTPTS[a];[1:a]atrim=2.345:7.5,asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=0.045,atrim=0:11.184,afade=t=out:st=10.0:d=1.18,loudnorm=I=-14:TP=-1.5:LRA=11" -ar 48000 -ac 2 out/r1_music.wav
-  deliver DrSushma_WeAreCallingYou_1080x1920_30fps out/r1_full.mp4 out/r1_music.wav ;;
+  # music: the reference track as it is (its own tail dies away by 7.3 s), then the card's own sounds
+  music r1 "atrim=0:7.384"
+  cardmix r1 7.384 11.184
+  deliver DrSushma_WeAreCallingYou_1080x1920_30fps out/r1_full.mp4 out/r1_mix.wav ;;
 2) # ---------- Reference 2 (one pass of its 9.9 s loop): lamp ignites -> handpieces -> spray in the light, fixed title
   ffmpeg -nostdin -v error -y -f lavfi -i "color=c=black:s=1080x1920:r=$FPS:d=0.333,format=yuv420p10le" -c:v libx264 -crf 8 -pix_fmt yuv420p10le -profile:v high10 out/r2_s0.mp4
   shot out/r2_s1.mp4 0997 0.20 2.637 1.0 1.0 "$C" "$M" "$DARK2"         # lamp off -> flickers on at ~2.4 s (as the reference); cut on the roar onset (2.97 s)
-  shot out/r2_s2.mp4 0999 1.02 2.970 1.0 1.4 "0" "ih-1920" "$PEDAL"     # v2 (user): the foot presses the pedal as the engine roars (2.97-5.94 s) and lifts as it stops
-  shot out/r2_s3.mp4 0988 0.05 3.993 1.0 1.0 "$C" "$M" "$DARK2"         # gloved hand, handpiece spraying against the lamp
+  # v3 (user): the engine in the track revs three times inside the roar (2.97-5.80 s; surges peak at 3.30, 4.25 and 5.09 s, measured on
+  # the 250-8000 Hz bands) but MVI_0999 has only one press (the shoe goes down 0.95->1.42 s, yellow pedal area 7.0%->4.5%, and lifts at 3.8 s).
+  # So the press is played three times, one per rev: down (1.5-1.8x), a short hold, then the same frames reversed to ease the foot back up
+  # (every join continues on the frame where the last piece ended), and a quick lift (reversed, 3.2x) exactly as the roar cuts at 5.80 s.
+  #   seg: src in-out s, speed, direction        lands at (film time)
+  ffmpeg -nostdin -v error -y -i $F/MVI_0999.MP4 -an -filter_complex "[0:v]split=10[i0][i1][i2][i3][i4][i5][i6][i7][i8][i9];
+    [i0]trim=0.95:1.42,setpts=(PTS-STARTPTS)/1.5[p0];            [i1]trim=1.42:1.53,setpts=PTS-STARTPTS[p1];
+    [i2]trim=0.97:1.53,setpts=PTS-STARTPTS,reverse,setpts=(PTS-STARTPTS)/0.971[p2];
+    [i3]trim=0.97:1.42,setpts=(PTS-STARTPTS)/1.5[p3];            [i4]trim=1.42:1.50,setpts=PTS-STARTPTS[p4];
+    [i5]trim=0.97:1.50,setpts=PTS-STARTPTS,reverse[p5];
+    [i6]trim=0.97:1.42,setpts=(PTS-STARTPTS)/1.72[p6];           [i7]trim=1.42:1.7495,setpts=PTS-STARTPTS[p7];
+    [i8]trim=1.42:1.7495,setpts=PTS-STARTPTS,reverse[p8];        [i9]trim=0.97:1.42,setpts=PTS-STARTPTS,reverse,setpts=(PTS-STARTPTS)/3.2[p9];
+    [p0][p1][p2][p3][p4][p5][p6][p7][p8][p9]concat=n=10:v=1:a=0,fps=60000/1001,tpad=stop_mode=clone:stop_duration=0.15[v]" -map "[v]" -c:v libx264 -crf 4 -preset fast out/r2_pedal_src.mp4
+  # press 1 2.97->3.28 (rev 3.30), ease up 3.50-3.97, press 2 3.97->4.27 (rev 4.25), ease up 4.43-4.88, press 3 4.88->5.14 (rev 5.09), lift 5.80
+  # (the pieces round to 2.90 s, so the lifted last frame is held 2 frames; framed 1.25x from the bottom-right so the whole shoe and the pedal are in shot)
+  shot out/r2_s2.mp4 out/r2_pedal_src.mp4 0 2.970 1.0 1.25 "iw-1080" "ih-1920" "$PEDAL"
+  shot out/r2_s3.mp4 0988 0.03 3.993 0.92 1.0 "$C" "$M" "$DARK2"         # gloved hand, handpiece spraying against the lamp (v3: 0.92x so the 3.74 s clip fills the slot; v2 froze its last 0.3 s)
   join out/r2_pic.mp4 out/r2_s{0,1,2,3}.mp4
   (R=2 T1=9.933 OUT=out/r2_ov.mov NODE_PATH=$NP node render_overlay.cjs)
   ffmpeg -nostdin -v error -y -i out/r2_pic.mp4 -i out/r2_ov.mov -filter_complex "[0][1]overlay=format=auto,format=yuv420p10le" -c:v libx264 -crf 8 -preset fast -pix_fmt yuv420p10le -profile:v high10 out/r2_body.mp4
   endcard out/r2_body.mp4 out/r2_full.mp4
-  music r2 "atrim=0:13.733,afade=t=out:st=12.7:d=1.03"   # under the card the reference simply runs on into its next loop's opening stabs
-  deliver DrSushma_DentalEngine_1080x1920_30fps out/r2_full.mp4 out/r2_music.wav ;;
-3) # ---------- Reference 3 (the laptop swap), v2: a true match cut.
-  # The two takes are aligned (MVI_0967 warped onto MVI_0966's framing, ECC affine cc 0.915) and cut on the same action: her hand
-  # comes to rest on the laptop corner (0966 @ 7.40 s, hand moving to the laptop = 0967 @ 0.60 s, hand landing on it; torso aligned). Colour then spreads out from the laptop screen in 0.35 s,
-  # and the screen keeps a neutral grade so the 'after' teeth stay white. One continuous push (base 1.1x) runs across the cut.
+  music r2 "atrim=0:10.2,afade=t=out:st=10.0:d=0.2"   # v3: the phrase finishes at its own break (10.2 s, the loop seam) and stops; no next loop under the card
+  cardmix r2 9.933 13.733
+  deliver DrSushma_DentalEngine_1080x1920_30fps out/r2_full.mp4 out/r2_mix.wav ;;
+3) # ---------- Reference 3 (the laptop swap), v3: a new pair of takes that match on the action.
+  # v2 cut 0966 -> 0967; the user: her finger comes too late and the two takes don't match, so the colour change says nothing.
+  # v3 uses MVI_0960 ('before' teeth) -> MVI_0961 ('after' teeth), shot from the same chair: in 0960 she reaches over and puts her
+  # right hand on the laptop's top corner (rises 2.62 s, lands 3.10-3.13 s); 0961 opens on exactly that pose (hand on the corner,
+  # left hand at the instruments), holds, gestures to the screen (1.75-2.25 s) and turns back to her instruments.
+  # Cut on the touch: 0960 from 0.263 s so the hand lifts at 2.36 s (reference: 2.33 s) and lands on the cut (2.867 s).
+  # 0961 is warped onto 0960's framing (ECC affine on room + doctor, screen masked; cc 0.928), and the colour blooms out of her
+  # fingertip on the laptop corner in 0.3 s. The screen keeps a neutral grade so the 'after' teeth stay white.
   P1="scale=w='1080*1.1*(1+0.035*t/2.867)':h='1920*1.1*(1+0.035*t/2.867)':eval=frame:flags=lanczos,crop=1080:1920:(iw-1080)/2:(ih-1920)/2"
   P2="scale=w='1080*1.1*(1.035+0.035*t/2.867)':h='1920*1.1*(1.035+0.035*t/2.867)':eval=frame:flags=lanczos,crop=1080:1920:(iw-1080)/2:(ih-1920)/2"
-  ffmpeg -nostdin -v error -y -ss 4.533 -i $F/MVI_0966.MP4 -an -vf "transpose=2,fps=$FPS,trim=duration=2.867,setpts=PTS-STARTPTS,format=yuv420p10le,hqdn3d=2:1.5:5:4,$BW,$P1,cas=0.45,setsar=1" \
+  ffmpeg -nostdin -v error -y -ss 0.263 -i $F/MVI_0960.MP4 -an -vf "transpose=2,fps=$FPS,trim=duration=2.867,setpts=PTS-STARTPTS,format=yuv420p10le,hqdn3d=2:1.5:5:4,$BW,$P1,cas=0.45,setsar=1" \
     -c:v libx264 -crf 8 -preset fast -pix_fmt yuv420p10le -profile:v high10 out/r3_s1.mp4
   python3 tools_r3.py screenmask out/r3_screenmask.png
-  python3 tools_r3.py warp $F/MVI_0967.MP4 out/r3_0967_warp.mp4 0.60 2.7
+  python3 tools_r3.py warp $F/MVI_0961.MP4 out/r3_0961_warp.mp4 0.05 2.7
   NEUTRAL="eq=contrast=1.06:brightness=0.035:gamma=1.08:saturation=0.97,vignette=angle=PI/4.5"
-  RING="geq=r='255*clip((2300*pow(min(T/0.35\,1)\,1.25)-hypot(X-800\,Y-1150))/240\,0\,1)':g='255*clip((2300*pow(min(T/0.35\,1)\,1.25)-hypot(X-800\,Y-1150))/240\,0\,1)':b='255*clip((2300*pow(min(T/0.35\,1)\,1.25)-hypot(X-800\,Y-1150))/240\,0\,1)'"
-  ffmpeg -nostdin -v error -y -i out/r3_0967_warp.mp4 -loop 1 -i out/r3_screenmask.png -f lavfi -i "color=c=black:s=1080x1920:r=$FPS:d=2.6,format=gbrp" -filter_complex \
+  RING="geq=r='255*clip((2300*pow(min(T/0.3\,1)\,1.25)-hypot(X-820\,Y-1010))/240\,0\,1)':g='255*clip((2300*pow(min(T/0.3\,1)\,1.25)-hypot(X-820\,Y-1010))/240\,0\,1)':b='255*clip((2300*pow(min(T/0.3\,1)\,1.25)-hypot(X-820\,Y-1010))/240\,0\,1)'"
+  ffmpeg -nostdin -v error -y -i out/r3_0961_warp.mp4 -loop 1 -i out/r3_screenmask.png -f lavfi -i "color=c=black:s=1080x1920:r=$FPS:d=2.6,format=gbrp" -filter_complex \
     "[0:v]fps=$FPS,trim=duration=2.6,setpts=PTS-STARTPTS,format=yuv420p10le,hqdn3d=2:1.5:5:4,split=3[a][b][c];
      [a]$WARM,format=gbrp[w];[b]$NEUTRAL,format=gbrp[n];[1:v]format=gray,scale=1080:1920,format=gbrp,trim=duration=2.6,setpts=PTS-STARTPTS[sm];
      [w][n][sm]maskedmerge[col];[c]$BW,format=gbrp[bw];[2:v]$RING,format=gbrp[rm];[bw][col][rm]maskedmerge,format=yuv420p10le,$P2,cas=0.45,setsar=1[v]" \
     -map "[v]" -c:v libx264 -crf 8 -preset fast -pix_fmt yuv420p10le -profile:v high10 out/r3_s2.mp4
   join out/r3_pic.mp4 out/r3_s{1,2}.mp4
   endcard out/r3_pic.mp4 out/r3_full.mp4
-  # music: the reference track (0-8.21 s); under the longer card its groove bar (4.55-6.30) plays once more, crossfaded, then fades
-  ffmpeg -nostdin -v error -y -i ref/r3.mp4 -i ref/r3.mp4 -filter_complex "[0:a]atrim=0:7.6,asetpts=PTS-STARTPTS[a];[1:a]atrim=4.45:6.4,asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=0.25,atrim=0:9.267,afade=t=out:st=8.3:d=0.95,loudnorm=I=-14:TP=-1.5:LRA=11" -ar 48000 -ac 2 out/r3_music.wav
-  deliver DrSushma_SmileSwap_1080x1920_30fps out/r3_full.mp4 out/r3_music.wav ;;
+  music r3 "atrim=0:5.92,afade=t=out:st=5.467:d=0.45"   # v3: the reference track to the card, easing out under the card's whoosh; no repeat
+  cardmix r3 5.467 9.267
+  deliver DrSushma_SmileSwap_1080x1920_30fps out/r3_full.mp4 out/r3_mix.wav ;;
 esac; done
