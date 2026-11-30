@@ -12,21 +12,21 @@ REELS=${*:-1 2 3}
 # shot <out> <clip> <in s> <dur s> <speed> <zoom> <anchor x expr> <anchor y expr> <grade filter chain>
 shot() { local o=$1 c=$2 a=$3 d=$4 sp=$5 z=$6 ax=$7 ay=$8; shift 8; local g="$*" src=$F/MVI_$c.MP4; [ -f "$c" ] && src=$c
   ffmpeg -nostdin -v error -y -ss $a -i $src -an -vf "setpts=PTS/$sp,transpose=2,fps=$FPS,trim=duration=$d,setpts=PTS-STARTPTS,format=yuv420p10le,hqdn3d=2:1.5:5:4,$g,scale=w='1080*$z*(1+0.035*t/$d)':h='1920*$z*(1+0.035*t/$d)':eval=frame:flags=lanczos,crop=1080:1920:$ax:$ay,cas=0.45,setsar=1" \
-    -c:v libx264 -crf 8 -preset fast -pix_fmt yuv420p10le -profile:v high10 $o; }
+    -c:v libx264 -crf ${Q:-8} -preset fast -pix_fmt yuv420p10le -profile:v high10 $o; }
 C='(iw-1080)/2'; M='(ih-1920)/2'
 join() { local o=$1; shift; : > out/_list.txt; for s in "$@"; do echo "file '$(basename $s)'" >> out/_list.txt; done
-  ffmpeg -nostdin -v error -y -f concat -safe 0 -i out/_list.txt -c:v libx264 -crf 8 -preset fast -pix_fmt yuv420p10le -profile:v high10 -r $FPS $o; }
+  ffmpeg -nostdin -v error -y -f concat -safe 0 -i out/_list.txt -c:v libx264 -crf ${Q:-8} -preset fast -pix_fmt yuv420p10le -profile:v high10 -r $FPS $o; }
 deliver() { local name=$1 pic=$2 aud=$3
   O="-map 0:v -map 1:a -c:v libx264 -preset slow -pix_fmt yuv420p -profile:v high -colorspace bt709 -color_primaries bt709 -color_trc bt709 -r $FPS -movflags +faststart -shortest"
-  ffmpeg -nostdin -v error -y -i $pic -i $aud $O -crf 12 -c:a aac -b:a 320k out/${name}_MASTER.mp4
-  ffmpeg -nostdin -v error -y -i $pic -i $aud $O -crf 18 -maxrate 12M -bufsize 24M -c:a aac -b:a 256k out/${name}_share.mp4
+  ffmpeg -nostdin -v error -y -i $pic -i $aud $O -crf ${MCRF:-12} -c:a aac -b:a 320k out/${name}_MASTER.mp4
+  ffmpeg -nostdin -v error -y -i $pic -i $aud $O -crf ${SCRF:-18} -maxrate ${SMAX:-12M} -bufsize 32M -c:a aac -b:a 256k out/${name}_share.mp4
   for f in out/${name}_*.mp4; do echo "$f $(ffprobe -v error -count_frames -show_entries stream=nb_read_frames:format=duration,size -of csv=p=0 "$f" | tr '\n' ' ')"; done; }
 # endcard <picture in> <picture out>: the clinic card (same card.html as every Dr. Sushma reel) pops up over the last frame, 3.8 s
 endcard() { mkdir -p endcard/out; cp -n ../sushma-clinic-reel/endcard/out/logo.png endcard/out/ 2>/dev/null || true
   ffmpeg -nostdin -v error -y -sseof -0.04 -i $1 -frames:v 1 -update 1 endcard/out/last_frame.png
   (cd endcard && FPS=$FPS CARD_DUR=3.8 NODE_PATH=$NP node render.cjs | tail -1)
   ffmpeg -nostdin -v error -y -i $1 -i endcard/out/card.mp4 -filter_complex "[0:v]format=yuv420p10le[a];[1:v]fps=$FPS,setpts=PTS-STARTPTS,format=yuv420p10le[b];[a][b]concat=n=2:v=1:a=0" \
-    -c:v libx264 -crf 8 -preset fast -pix_fmt yuv420p10le -profile:v high10 $2; }
+    -c:v libx264 -crf ${Q:-8} -preset fast -pix_fmt yuv420p10le -profile:v high10 $2; }
 music() { ffmpeg -nostdin -v error -y -i ref/$1.mp4 -vn -af "$2,loudnorm=I=-14:TP=-1.5:LRA=11" -ar 48000 -ac 2 out/$1_music.wav; }
 # v3 (user): the reference music stops with the edit; nothing loops on under the card. The card gets its own sounds, the same three as on
 # every Dr. Sushma reel (sushma-resolution-reel): whoosh as the card pops up (+0.02 s), pop as the logo lands (+0.32), chime as
@@ -69,7 +69,7 @@ for R in $REELS; do case $R in
   shot out/r1_s4.mp4 0989 4.00 2.017 1.0 1.0 "$C" "$M" "$G5"            # YOUR APPOINTMENT!      v2 (user): the handpiece spraying water, the mist backlit by the lamp; no star
   join out/r1_pic.mp4 out/r1_s{1,2,3,4}.mp4
   (R=1 T1=7.384 SX=${SX:-540} SY=${SY:-760} OUT=out/r1_ov.mov NODE_PATH=$NP node render_overlay.cjs)
-  ffmpeg -nostdin -v error -y -i out/r1_pic.mp4 -i out/r1_ov.mov -filter_complex "[0][1]overlay=format=auto,format=yuv420p10le" -c:v libx264 -crf 8 -preset fast -pix_fmt yuv420p10le -profile:v high10 out/r1_body.mp4
+  ffmpeg -nostdin -v error -y -i out/r1_pic.mp4 -i out/r1_ov.mov -filter_complex "[0][1]overlay=format=auto,format=yuv420p10le" -c:v libx264 -crf ${Q:-8} -preset fast -pix_fmt yuv420p10le -profile:v high10 out/r1_body.mp4
   endcard out/r1_body.mp4 out/r1_full.mp4
   # music: the reference track as it is (its own tail dies away by 7.3 s), then the card's own sounds
   music r1 "atrim=0:7.384"
@@ -97,37 +97,37 @@ for R in $REELS; do case $R in
   shot out/r2_s3.mp4 0988 0.03 3.993 0.92 1.0 "$C" "$M" "$DARK2"         # gloved hand, handpiece spraying against the lamp (v3: 0.92x so the 3.74 s clip fills the slot; v2 froze its last 0.3 s)
   join out/r2_pic.mp4 out/r2_s{0,1,2,3}.mp4
   (R=2 T1=9.933 OUT=out/r2_ov.mov NODE_PATH=$NP node render_overlay.cjs)
-  ffmpeg -nostdin -v error -y -i out/r2_pic.mp4 -i out/r2_ov.mov -filter_complex "[0][1]overlay=format=auto,format=yuv420p10le" -c:v libx264 -crf 8 -preset fast -pix_fmt yuv420p10le -profile:v high10 out/r2_body.mp4
+  ffmpeg -nostdin -v error -y -i out/r2_pic.mp4 -i out/r2_ov.mov -filter_complex "[0][1]overlay=format=auto,format=yuv420p10le" -c:v libx264 -crf ${Q:-8} -preset fast -pix_fmt yuv420p10le -profile:v high10 out/r2_body.mp4
   endcard out/r2_body.mp4 out/r2_full.mp4
   music r2 "atrim=0:10.2,afade=t=out:st=10.0:d=0.2"   # v3: the phrase finishes at its own break (10.2 s, the loop seam) and stops; no next loop under the card
   cardmix r2 9.933 13.733
   deliver DrSushma_DentalEngine_1080x1920_30fps out/r2_full.mp4 out/r2_mix.wav ;;
-3) # ---------- Reference 3 (the laptop swap), v3: a new pair of takes that match on the action.
-  # v2 cut 0966 -> 0967; the user: her finger comes too late and the two takes don't match, so the colour change says nothing.
-  # v3 uses MVI_0960 ('before' teeth) -> MVI_0961 ('after' teeth), shot from the same chair: in 0960 she reaches over and puts her
-  # right hand on the laptop's top corner (rises 2.62 s, lands 3.10-3.13 s); 0961 opens on exactly that pose (hand on the corner,
-  # left hand at the instruments), holds, gestures to the screen (1.75-2.25 s) and turns back to her instruments.
-  # Cut on the touch: 0960 from 0.263 s so the hand lifts at 2.36 s (reference: 2.33 s) and lands on the cut (2.867 s); 0961 from 0.05 s.
-  # v3.1 (user): the cut still jumped (about 18 px sideways, the handheld drift turned from up-right to down) and the warm grade
-  # brightened the picture from luma 47 to 69 as it bloomed in, which read as a flicker. Now:
-  #  - both takes are locked to ONE still camera, the 0960 frame at the touch (tools_r3.py stab: ECC on the background, the
-  #    doctor and the screen masked), so nothing moves across the cut but her; one slow push (1.16x -> 1.24x) runs through both, inside the same warp
-  #    (the old ffmpeg scale+crop push slid off-centre: crop keeps its first-frame offset, about 22/39 px by the cut).
-  #  - the colour is the camera's own (a light clean-up only, no tint), and the 'before' is that same picture in B&W, so its
+3) # ---------- Reference 3 (the laptop swap), v3.2: the user's preferred performance (0966 -> 0967) with v3.1's locked camera.
+  # MVI_0966 from 4.833 s: she works with her instruments, turns her head, sees the laptop, raises her finger (7.40 s) and
+  # brings it down on the laptop's top corner (contact 7.65-7.70 s): that is the cut, on the reference's swap beat (2.867 s).
+  # MVI_0967 from 0.75 s: her hand rests on the corner, lifts (2.1 s) and she goes back to her instruments (2.6 s on).
+  # (v2 cut this pair at 0966 @ 7.40 s, with her finger still in the air, which is why the touch felt late.)
+  # Continuity:
+  #  - both takes are locked to ONE still camera, the 0966 frame at the touch (tools_r3.py stab: ECC on the background, the
+  #    doctor and the laptop masked; the 0967 take is then snapped onto 0966's last frame). One slow push (1.16x -> 1.24x)
+  #    runs through both inside the same Lanczos warp (an ffmpeg scale+crop push slides off-centre).
+  #  - a 5-frame morph cut: the two takes differ by about 35 px in her pose, so over 0.17 s both are warped toward each other
+  #    along dense optical flow and blended; her body glides into the new pose while the teeth change on screen.
+  #  - the colour is the camera's own (a light clean-up only, no tint); the 'before' is that same picture in B&W, so the
   #    exposure is identical and the only thing that changes at the touch is the colour coming back, out of her fingertip.
   python3 tools_r3.py stab $F out/r3_s1_stab.mp4 out/r3_s2_stab.mp4
   NAT="hqdn3d=2:1.5:5:4,eq=contrast=1.05:gamma=0.98:saturation=1.06,vignette=angle=PI/5"
   ffmpeg -nostdin -v error -y -i out/r3_s1_stab.mp4 -vf "fps=$FPS,setpts=PTS-STARTPTS,format=yuv420p10le,$NAT,hue=s=0,cas=0.4,setsar=1" \
-    -c:v libx264 -crf 8 -preset fast -pix_fmt yuv420p10le -profile:v high10 out/r3_s1.mp4
-  # colour reveal: a soft circle (400 px feather) grows from her fingertip on the laptop corner (820,1010), eased out over 0.45 s
-  RR="2300*(1-pow(1-min(T/0.45\,1)\,2))"; RV="255*clip(($RR-hypot(X-820\,Y-1010))/400\,0\,1)"
+    -c:v libx264 -crf ${Q:-8} -preset fast -pix_fmt yuv420p10le -profile:v high10 out/r3_s1.mp4
+  # colour reveal: a soft circle (400 px feather) grows from her fingertip on the laptop corner (795,905), eased out over 0.45 s
+  RR="2300*(1-pow(1-min(T/0.45\,1)\,2))"; RV="255*clip(($RR-hypot(X-795\,Y-905))/400\,0\,1)"
   ffmpeg -nostdin -v error -y -i out/r3_s2_stab.mp4 -f lavfi -i "color=c=black:s=1080x1920:r=$FPS:d=2.6,format=gbrp" -filter_complex \
     "[0:v]fps=$FPS,trim=duration=2.6,setpts=PTS-STARTPTS,format=yuv420p10le,$NAT,split=2[a][c];[a]format=gbrp[col];[c]hue=s=0,format=gbrp[bw];
      [1:v]geq=r='$RV':g='$RV':b='$RV',format=gbrp[rm];[bw][col][rm]maskedmerge,format=yuv420p10le,cas=0.4,setsar=1[v]" \
-    -map "[v]" -c:v libx264 -crf 8 -preset fast -pix_fmt yuv420p10le -profile:v high10 out/r3_s2.mp4
+    -map "[v]" -c:v libx264 -crf ${Q:-8} -preset fast -pix_fmt yuv420p10le -profile:v high10 out/r3_s2.mp4
   join out/r3_pic.mp4 out/r3_s{1,2}.mp4
   endcard out/r3_pic.mp4 out/r3_full.mp4
   music r3 "atrim=0:5.92,afade=t=out:st=5.467:d=0.45"   # v3: the reference track to the card, easing out under the card's whoosh; no repeat
   cardmix r3 5.467 9.267
-  deliver DrSushma_SmileSwap_1080x1920_30fps out/r3_full.mp4 out/r3_mix.wav ;;
+  MCRF=${MCRF:-6} SCRF=${SCRF:-16} SMAX=${SMAX:-16M} deliver DrSushma_SmileSwap_1080x1920_30fps out/r3_full.mp4 out/r3_mix.wav ;;   # v3.2: top quality
 esac; done
