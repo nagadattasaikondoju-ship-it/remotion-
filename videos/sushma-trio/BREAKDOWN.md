@@ -408,3 +408,32 @@ Intermediates are CRF 8 (10-bit). The MASTER is CRF 12 and the share copy CRF 18
 - **Colour.** The "after" is the camera's own colour, with only a light clean-up (denoise, contrast 1.05, saturation 1.06, soft vignette) and no tint. The "before" is the same picture in B&W.
   - Brightness holds at 87 → 85 across the reveal; only saturation changes (0 → 56).
   - The colour comes back from her fingertip on the laptop corner: a soft circle with a 400 px feather, eased out over 0.45 s.
+
+## v3.2: Smile Swap on the preferred performance (the user's notes, 1 Dec)
+
+The user preferred the 0966 → 0967 performance: she works, turns her head, sees the laptop, touches it, and after the swap takes her hand back and starts working. Its problem was continuity. v3.2 keeps that performance and fixes the continuity.
+
+**Cut on the real touch.**
+- 0966 runs from 4.833 s. Her finger rises at 7.40 s and comes down on the laptop's top corner at 7.65–7.70 s (motion energy on the corner, checked on 20 fps crops).
+- v2 cut at 7.40 s, with her finger still in the air.
+- 0967 runs from 0.75 s: hand resting, a lift at 2.1 s, then back to the instruments.
+
+**One camera.** Both takes are locked to the 0966 frame at the touch, with one continuous push inside the same Lanczos warp.
+- The takes were shot from slightly different positions, so the near chair and the far walls disagree (parallax).
+  - An affine fit over both squashed the frame by about 6%.
+  - The fit now uses only the far background (ceiling, AC and walls; rows above 860 px) and keeps the nearest similarity transform.
+  - The boundary snap is then 0.3% and about 8 px.
+
+**Morph cut (5 frames, 0.17 s).** Her pose differs by about 35 px between the takes.
+- Both takes are warped toward each other along dense optical flow (DIS) and blended with smoothstep weights.
+- Her body glides into the second pose, and the teeth change on screen at the same time.
+- Across those 5 frames the background moves about 3–4 px per frame (about 1% scale in total), then settles. v3.1 had a one-frame jump of about 37 px.
+
+**Colour and exposure.** The "after" is the camera's own colour. The "before" is the same picture in B&W. The colour comes back from her fingertip (795, 905).
+
+**Quality.**
+- Each output frame is resampled once.
+- Intermediates: x264 CRF 4 at 4:4:4, then 10-bit CRF 4.
+- Master: CRF 6, preset slow (about 92 MB for 9.3 s).
+- Share copy: CRF 16, capped at 16 Mb/s.
+- No replicated edges in any frame.
