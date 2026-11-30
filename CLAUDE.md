@@ -19,6 +19,7 @@ Video editing workspace: Remotion app (`src/`, `pipeline/`) plus HyperFrames pro
   but still deliver the cue sheet/breakdown alongside the result.
 - Always send the finished video as a file (share copy + high-bitrate 1080×1920 master).
   They can't receive files on their desktop directly; they download from the app.
+- For revisions, send a quick low-quality preview first (fast encode, about 2 min) so the user can approve the edit; render the full-quality master after (user, 1 Dec 2026).
 - **Naga Datta's cloned voice (One Loop founder; approved by them 28 Nov 2026 for their own One Loop content).** Whenever a One Loop video needs Naga Datta's voice, use this clone. Don't use it for anyone else's words or brand without asking.
   - Profile: `tools/voice-clone/voices/naga-datta/voice.json` (settings exaggeration 0.4, cfg 0.35, seed 2: the take Naga liked best). Speak with `tools/voice-clone/.venv/bin/python tools/voice-clone/say.py naga-datta OUT.wav "text"`, one sentence per call, numbers written as words.
   - The audio (`ref.wav`, source note) is private and gitignored. In a fresh container, download `ref.wav` from the Drive folder "One Loop - Naga Datta voice (private)" (file id in `voice.json`) into that folder; check its sha256.
