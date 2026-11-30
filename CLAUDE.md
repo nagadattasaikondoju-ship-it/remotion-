@@ -6,6 +6,7 @@ Video editing workspace: Remotion app (`src/`, `pipeline/`) plus HyperFrames pro
 ## House standards (read before any edit or sound work)
 - Sound design: @docs/playbook/sound-design.md
 - Short-form editing brief (captions, hooks, animations): @docs/playbook/short-form-editing.md
+- Kallaway style (talking head → 72% full-screen animation; 5 fundamentals, 17 scene types, plan-first workflow): `docs/playbook/kallaway-style.md`
 - One Loop brand, palette, logo and client-portfolio data: @docs/playbook/oneloop-brand.md
 - One Loop B-roll (Drive): every clip described, renamed in Drive, best picks by job: `docs/playbook/oneloop-broll-catalogue.md`
 - Kennel shoot (Tarun's Drive folder, MVI_0768–0838, dogs): every clip described, cute picks starred: `docs/playbook/kennel-shoot-catalogue.md`
