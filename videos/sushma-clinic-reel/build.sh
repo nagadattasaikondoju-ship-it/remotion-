@@ -8,18 +8,20 @@ F=footage; FPS=30; CARD=4.0; T_CARD=9.567
 dark() { echo "eq=brightness=$1:contrast=1.35:gamma=$2:saturation=0.85,colorbalance=rs=-0.06:gs=0.02:bs=0.10:rm=-0.04:bm=0.05,vignette=angle=PI/3.2"; }
 # clip in-point duration grade
 SHOTS=(
-  "0987 2.00 3.833 $(dark -0.20 0.62)"
+  "1003 0.86 3.833 $(dark -0.16 0.66)"   # v2: the glove touches the handpieces on the piano notes (0.14, 1.14, ~3.0 s)
   "1006 2.60 1.100 $(dark -0.02 0.90)"
   "0996 0.55 0.567 $(dark -0.16 0.70)"
   "0980 1.00 0.600 $(dark -0.14 0.72)"
   "0997 2.12 0.767 $(dark -0.08 0.85)"
   "1002 4.40 1.033 $(dark -0.12 0.75)"
-  "0960 0.90 1.667 eq=contrast=1.06:saturation=1.08:gamma=1.02,colorbalance=rh=0.03:bh=-0.02"
+  "0957 36.60 1.667 eq=contrast=1.06:saturation=1.08:gamma=1.02,colorbalance=rh=0.03:bh=-0.02"   # v2: Dr. Sushma reaches for the lamp to start work (no monitor in frame)
 )
 i=0; : > out/list.txt
 for s in "${SHOTS[@]}"; do set -- $s; c=$1 a=$2 d=$3; shift 3; g="$*"
   # 9:16 from the upright 1080x1920 frame, slow 4% push like the reference's drifting camera
-  ffmpeg -nostdin -v error -y -ss $a -i $F/MVI_$c.MP4 -an -t $d -vf "transpose=2,fps=$FPS,$g,scale=w='1080*(1+0.04*t/$d)':h='1920*(1+0.04*t/$d)':eval=frame,crop=1080:1920,setsar=1" \
+  Z=1; X='(iw-1080)/2'; Y='(ih-1920)/2'
+  [ $c = 1003 ] && { Z=1.12; X='iw-1080'; Y='ih-1920'; }   # 1003: push in from the bottom-right so the screen in the top-left corner stays out
+  ffmpeg -nostdin -v error -y -ss $a -i $F/MVI_$c.MP4 -an -t $d -vf "transpose=2,fps=$FPS,$g,scale=w='1080*$Z*(1+0.04*t/$d)':h='1920*$Z*(1+0.04*t/$d)':eval=frame,crop=1080:1920:$X:$Y,setsar=1" \
     -c:v libx264 -crf 12 -preset fast -pix_fmt yuv420p out/s$i.mp4
   echo "file 's$i.mp4'" >> out/list.txt; i=$((i+1)); done
 ffmpeg -nostdin -v error -y -f concat -safe 0 -i out/list.txt -c:v libx264 -crf 10 -preset fast -pix_fmt yuv420p -r $FPS out/edit.mp4
@@ -33,7 +35,7 @@ END=$(python3 -c "print(round($T_CARD+$CARD,3))")
 ffmpeg -nostdin -v error -y -i ref/reference.mp4 -i ref/reference.mp4 -filter_complex \
  "[0:a]atrim=0:10.0,asetpts=PTS-STARTPTS[a];[1:a]atrim=0.08:5.0,asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=0.45:c1=tri:c2=tri,atrim=0:$END,afade=t=out:st=$(python3 -c "print($END-1.4)"):d=1.4,loudnorm=I=-14:TP=-1.5:LRA=11" \
  -ar 48000 -ac 2 out/music.wav
-N=DrSushma_LightsOn_1080x1920_30fps
+N=DrSushma_LightsOn_v2_1080x1920_30fps
 O="-map 0:v -map 1:a -c:v libx264 -preset slow -pix_fmt yuv420p -profile:v high -colorspace bt709 -color_primaries bt709 -color_trc bt709 -r $FPS -movflags +faststart -shortest"
 ffmpeg -nostdin -v error -y -i out/picture.mp4 -i out/music.wav $O -crf 12 -c:a aac -b:a 320k out/${N}_MASTER.mp4
 ffmpeg -nostdin -v error -y -i out/picture.mp4 -i out/music.wav $O -crf 18 -maxrate 12M -bufsize 24M -c:a aac -b:a 256k out/${N}_share.mp4

@@ -11,7 +11,7 @@
 - *Observed* = measured or seen in the frames.
 - *Likely / possibly* = inference.
 
-The remake, `DrSushma_LightsOn_1080x1920_30fps_*`, is built by `build.sh` in this folder.
+The remake, `DrSushma_LightsOn_v2_1080x1920_30fps_*`, is built by `build.sh` in this folder.
 
 ---
 
@@ -80,7 +80,11 @@ The remake, `DrSushma_LightsOn_1080x1920_30fps_*`, is built by `build.sh` in thi
 - **Removing it** would lose the dark-to-light arc.
 - **Difficulty:** easy.
 - **Recreate notes:** expose for the highlight on the glove and let the room go black. Grade blacks to 0 and add a vignette.
-- **Remake:** MVI_0987 from 2.0 s, gloved hand holding the high-speed handpiece by the lamp. Graded low-key: brightness −0.20, gamma 0.62, contrast 1.35, cool shadows, vignette.
+- **Remake (v2, the user's pick):** MVI_1003 from 0.86 s, the glove resting on and tapping the handpieces in their holder.
+  - The in-point puts the glove's grip and touch on the piano notes at 0.14 s and 1.14 s, with a third touch near the 3.2 s note, so touch and note arrive together as in the reference.
+  - It's pushed in 12% from the bottom-right so the screen in the top-left corner stays out of frame.
+  - Graded low-key: brightness −0.16, gamma 0.66, contrast 1.35, cool shadows, vignette.
+  - v1 used MVI_0987.
 
 **SHOT 2** · 03.83–04.93 · 1.10 s
 - **Framing:** insert of a gloved hand touching a row of instruments/burs on a tray in a hard, bright rectangular spot. The pool is teal and white (#78CAD5); the surround is black (#02070C, 89%).
@@ -115,7 +119,10 @@ The remake, `DrSushma_LightsOn_1080x1920_30fps_*`, is built by `build.sh` in thi
 - **Framing:** MS of a masked dentist working on a patient. Normal, warm-neutral grade (#8B7A70 skin and wall, teal chair #419C9E).
 - **Camera:** eye level, slight handheld.
 - **Purpose:** payoff: people, care, a working clinic.
-- **Remake:** MVI_0960 from 0.9 s, Dr. Sushma in a white coat, cap and mask, gloved, preparing at the chair beside the teeth monitor. It's seen from the patient's side, so the viewer is "in the chair".
+- **Remake (v2):** MVI_0957 from 36.6 s. Dr. Sushma, in a white coat, cap, mask and gloves, reaches up for the operatory lamp to start work, seen from the patient's chair.
+  - There's no monitor or laptop in frame. The user asked for that, because the teeth-screen shots belong to another reel.
+  - Her reaching for the light pays off the film's "lights on" idea.
+  - v1 used MVI_0960.
 
 **SHOT 8** · 09.57–10.03 · 0.46 s
 - **Framing:** white end card with a blue tooth logo, "SMILE & TEETH / DENTAL AESTHETICS" (#FAFBFB ground, #2189CD logo).
