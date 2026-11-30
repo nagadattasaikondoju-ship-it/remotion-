@@ -1048,5 +1048,59 @@
   "from": "mcdenil-skills/AutoMontage-Agent",
   "original_name": "reel-turnkey",
   "licensed": true
+ },
+ {
+  "skill": "openmotion",
+  "from": "nexu-io/openmotion",
+  "original_name": "openmotion",
+  "licensed": true
+ },
+ {
+  "skill": "openmotion-design",
+  "from": "nexu-io/openmotion",
+  "original_name": "openmotion-design",
+  "licensed": true
+ },
+ {
+  "skill": "openmotion-director",
+  "from": "nexu-io/openmotion",
+  "original_name": "openmotion-director",
+  "licensed": true
+ },
+ {
+  "skill": "openmotion-game",
+  "from": "nexu-io/openmotion",
+  "original_name": "openmotion-game",
+  "licensed": true
+ },
+ {
+  "skill": "openmotion-media",
+  "from": "nexu-io/openmotion",
+  "original_name": "openmotion-media",
+  "licensed": true
+ },
+ {
+  "skill": "openmotion-production",
+  "from": "nexu-io/openmotion",
+  "original_name": "openmotion-production",
+  "licensed": true
+ },
+ {
+  "skill": "openmotion-recreate",
+  "from": "nexu-io/openmotion",
+  "original_name": "openmotion-recreate",
+  "licensed": true
+ },
+ {
+  "skill": "openmotion-template-to-video",
+  "from": "nexu-io/openmotion",
+  "original_name": "openmotion-template-to-video",
+  "licensed": true
+ },
+ {
+  "skill": "openmotion-video-to-template",
+  "from": "nexu-io/openmotion",
+  "original_name": "openmotion-video-to-template",
+  "licensed": true
  }
 ]

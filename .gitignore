@@ -27,6 +27,23 @@ tools/pw-compat/
 
 tools/models/
 
+
+# Downloaded third-party content for research (other brands own it): keep out of git
+research/
+
+# local voice-cloning venv (Chatterbox, re-create per container)
+tools/voice-clone/.venv/
+
+# user voice samples and clones (private, never commit)
+voice-test/
+tools/voice-clone/voices/**/*.wav
+tools/voice-clone/voices/**/*.ogg
+tools/voice-clone/voices/**/*.mp3
+videos/oneloop-meme-reel/ref/
+videos/oneloop-meme-reel/vo/
+videos/oneloop-meme-reel/broll/
+videos/oneloop-meme-reel/out/
+
 # Skills from repos without a licence: used locally, not re-published (python3 tools/install_skill_repos.py)
 .claude/skills/ai-audio-sound-design/
 .claude/skills/arcads-broll/
@@ -53,19 +70,3 @@ tools/models/
 .claude/skills/video-edit-pipeline/
 .claude/skills/video-qa/
 .claude/skills/video-review-canvas/
-
-# Downloaded third-party content for research (other brands own it): keep out of git
-research/
-
-# local voice-cloning venv (Chatterbox, re-create per container)
-tools/voice-clone/.venv/
-
-# user voice samples and clones (private, never commit)
-voice-test/
-tools/voice-clone/voices/**/*.wav
-tools/voice-clone/voices/**/*.ogg
-tools/voice-clone/voices/**/*.mp3
-videos/oneloop-meme-reel/ref/
-videos/oneloop-meme-reel/vo/
-videos/oneloop-meme-reel/broll/
-videos/oneloop-meme-reel/out/

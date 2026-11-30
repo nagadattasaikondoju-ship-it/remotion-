@@ -1,6 +1,6 @@
 # Skills knowledge base
 
-Generated 2026-11-20 by `python3 tools/build_skills_kb.py` from every `.claude/skills/*/SKILL.md` in this repo. **210 project skills.** Re-run the script after installing or removing skills.
+Generated 2026-11-30 by `python3 tools/build_skills_kb.py` from every `.claude/skills/*/SKILL.md` in this repo. **194 project skills.** Re-run the script after installing or removing skills.
 
 ## How the skills fit together (house rules win)
 
@@ -62,7 +62,7 @@ Generated 2026-11-20 by `python3 tools/build_skills_kb.py` from every `.claude/s
 
 ## Index by job
 
-### After Effects, Blender and desktop apps (6)
+### After Effects, Blender and desktop apps (5)
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -70,10 +70,9 @@ Generated 2026-11-20 by `python3 tools/build_skills_kb.py` from every `.claude/s
 | [`aftereffects-motion`](#aftereffects-motion) | Use this skill whenever Adobe After Effects is the working tool. | LobzyJay/motion-design-with-claude |
 | [`blender`](#blender) | 3D scenes, character acting and product shots from a shot spec, rendered in Blender, as a finished film, as clips for any other build (moviepy, a video job, an editor), … | digitalsamba/claude-code-video-toolkit |
 | [`blender-motion`](#blender-motion) | Use this skill whenever Blender is the working tool. | LobzyJay/motion-design-with-claude |
-| [`capcut-export`](#capcut-export) | Export a finished layered edit (footage + graphic cards + alpha fx overlay + captions + SFX/music/VO) into a CapCut desktop draft where EVERY element stays editable — fo… | krusemediallc/video-editor-agent |
 | [`figma`](#figma) | Import Figma content into a HyperFrames composition — rendered assets, brand tokens, components, storyboard sections → reconstructed motion (frames read as states, not s… | earlier install |
 
-### Footage editing: cuts, ffmpeg, scenes, beat sync (14)
+### Footage editing: cuts, ffmpeg, scenes, beat sync (12)
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -87,9 +86,7 @@ Generated 2026-11-20 by `python3 tools/build_skills_kb.py` from every `.claude/s
 | [`dsk-ffmpeg`](#dsk-ffmpeg) | Video and audio processing with FFmpeg. | digitalsamba/claude-code-video-toolkit |
 | [`ecc-video-editing`](#ecc-video-editing) | AI-assisted video editing workflows for cutting, structuring, and augmenting real footage. | KirttiVushan/claude-code |
 | [`editing-videos`](#editing-videos) | Gives an editor's judgment, with sourced numbers, for cutting and pacing, J and L cuts, jump cuts, b-roll, hooks and retention, captions, on-screen text and graphics, zo… | kmilo93sd/agent-video-editor |
-| [`edl-tighten`](#edl-tighten) | - Surgically remove awkward pauses, dead air, and long silences from a FINISHED voiceover-driven cut while keeping video, VO audio, word-synced captions, SFX hits, and t… | krusemediallc/video-editor-agent |
 | [`ffmpeg-skill`](#ffmpeg-skill) | Edit video and audio with local FFmpeg: cut, join, reframe, speed, captions, overlays, silence removal, sync, loudness, HDR to SDR, platform exports and checks. | kajisho5/ffmpeg-skill |
-| [`jhonty-video-editing`](#jhonty-video-editing) | Make and edit short-form videos (Reels, TikToks, Shorts, video ads, explainers, VSLs) with Remotion, ElevenLabs and 21st.dev. | JhontyBarreto/video-editing-skill |
 | [`remotion-ffmpeg-skill`](#remotion-ffmpeg-skill) | Make motion graphics on real footage with Remotion, driven by measurements from ffmpeg-skill: animated captions timed from an SRT/VTT file, automatic jump cuts that drop… | kajisho5/remotion-ffmpeg-skill |
 
 ### End-to-end motion-graphics video pipelines (14)
@@ -102,8 +99,8 @@ Generated 2026-11-20 by `python3 tools/build_skills_kb.py` from every `.claude/s
 | [`hyperframes-motion-reel`](#hyperframes-motion-reel) | ショーリール品質（Behance / OFFF / Awwwards級）のモーショングラフィックス動画を HyperFrames（HTML + GSAP + SVG + Canvas、Apache-2.0）で制作する。remotion-motion-reel の HyperFrames 版で、Remotion の Company Lic… | Sunwood-ai-labs/hyperframes-motion-reel-skill |
 | [`motion-reel`](#motion-reel) | Make motion-graphics videos rendered entirely from code — product ads, brand promos, launch videos, showreels, animated explainers, 抖音/视频号/小红书 竖屏广告, 宣传片, 片头, 动态海报视频 — wi… | 10291124jcjc-dotcom/motion-reel |
 | [`motion-video`](#motion-video) | Produce beat-synced 1080p motion-graphic videos in HyperFrames (HTML + GSAP) with an AI voice-over, Vietnamese karaoke captions, SFX and generated music, in one of two p… | bestagentkits/motion-video-skill |
-| [`motion-video-director`](#motion-video-director) | Plan, direct, and produce code-drawn 2D/3D motion graphics and edited videos (reels, hooks, SaaS/product explainers, talking-head edits) on the user's local machine thro… | mattypark/Motion-graphics-skill |
 | [`motion-video-production`](#motion-video-production) | Plan, build and verify 15–90 second motion graphics, promo and character videos. | unclejobs-ai/motion-video-skill |
+| [`openmotion-video-to-template`](#openmotion-video-to-template) | Rebuild a reference video (pure motion graphics or mixed media with products, people, or audio) into a reusable editable OpenMotion template with source files, assets, p… | nexu-io/openmotion |
 | [`parody-short`](#parody-short) | Comedy shorts about a group's own life - a team's launch, quarter end, office move or leaving do; a club's season; a class's year; a family's Christmas - or about a shar… | digitalsamba/claude-code-video-toolkit |
 | [`remotion-video`](#remotion-video) | This skill should be used when the user asks to "make a video with Remotion", "create a programmatic/data-driven video in React", "render an MP4/GIF from code", "animate… | iart-ai/motion-design-skills |
 | [`remotion-video-director`](#remotion-video-director) | Interactive guide for creating Remotion videos - from strategic concept to rendered MP4. | BayramAnnakov/remotion-video-director |
@@ -111,57 +108,43 @@ Generated 2026-11-20 by `python3 tools/build_skills_kb.py` from every `.claude/s
 | [`video-production`](#video-production) | End-to-end narrated video production with research, source extraction, storyboard/script, Manim/ffmpeg visuals, TTS voiceover, QC, archival backups, and optional local/T… | Aaryan-Kapoor/video-production-skill |
 | [`video-shotcraft`](#video-shotcraft) | Create cinematic product videos from frontend projects or webpages with Remotion, real page captures, shot cards, the Ink Press template, beat sync and sound design. | Vincentwei1021/video-shotcraft |
 
-### Delivery, export and QA (5)
+### Delivery, export and QA (3)
 
 | Skill | What it does | Source |
 |---|---|---|
 | [`reel-export`](#reel-export) | Turn any horizontal or square motion video into a 1080 x 1920 Instagram Reel or TikTok that uploads cleanly. | charlie947/motion-graphics-skills |
 | [`video-delivery-specs`](#video-delivery-specs) | This skill should be used when the user asks "what are the specs for Instagram Reels / TikTok / YouTube / broadcast", "export settings for social", "what aspect ratio an… | iart-ai/freelance-motion-skills |
-| [`video-qa`](#video-qa) | - Four-layer QA for a rendered video edit — run it on any .mp4/.mov you or a pipeline just produced. | krusemediallc/video-editor-agent |
-| [`video-review-canvas`](#video-review-canvas) | Publish a finished (or draft) video cut to a frame.io-style review canvas on here.now — a player with a frame-accurate scrubber, persistent timeline notes, version compa… | krusemediallc/video-editor-agent |
 | [`youtube-stats`](#youtube-stats) | How published videos are doing on YouTube, and what to learn from it. | digitalsamba/claude-code-video-toolkit |
 
-### Sound, music and audio QA (11)
+### Sound, music and audio QA (9)
 
 | Skill | What it does | Source |
 |---|---|---|
 | [`acestep`](#acestep) | AI music generation with ACE-Step 1.5 — background music, vocal tracks, covers, stem extraction, audio repainting, and continuation for video production. | digitalsamba/claude-code-video-toolkit |
-| [`ai-audio-sound-design`](#ai-audio-sound-design) | Rebuild the audio of an AI-generated video (Arcads / AI actors / UGC-gen / any clip whose voices sound like sterile studio AI) so every scene sounds like it was really f… | krusemediallc/video-editor-agent |
 | [`audiogram`](#audiogram) | This skill should be used when the user asks to "make an audiogram", "turn a podcast into a video", "create a waveform video", "make a podcast clip video", "convert audi… | iart-ai/youtube-video-skills |
 | [`dsk-elevenlabs`](#dsk-elevenlabs) | Generate AI voiceovers, sound effects, and music using ElevenLabs APIs. | digitalsamba/claude-code-video-toolkit |
 | [`earshot`](#earshot) | Listen with earshot whenever you must judge, choose, trim, verify or compare sound you cannot hear - picking a sound effect, music or ambience from candidates, finding t… | earlier install |
 | [`hyperframes-audio`](#hyperframes-audio) | Use when audio already placed in a HyperFrames composition needs to be mixed: fade-in/fade-out, crossfade, track gain or volume, volume automation, ducking, a music bed … | earlier install |
-| [`km-sound-design`](#km-sound-design) | Generate and mix the full audio pass for a video edit with ElevenLabs — an SFX kit (whooshes, pops, impacts, count-ups, sub-drops, risers) generated, audited for the ~1/… | krusemediallc/video-editor-agent |
 | [`music-to-video`](#music-to-video) | Turn a music track (an audio file, a video to pull audio from, or a track generated from a mood brief) into a beat-synced video — lyric video, slideshow, or kinetic prom… | earlier install |
 | [`real-sfx`](#real-sfx) | Sound design for motion videos with REAL recorded sounds from the user's own libraries (a sorted main pack of whooshes, hits, risers, pops, chimes, keystrokes, foley, am… | earlier install |
 | [`real-sound`](#real-sound) | Build premium, realistic soundtracks for code-made videos and animations from real licensed recordings - launch films, product and feature videos, UI walkthroughs, logo … | earlier install |
 | [`soundtrack`](#soundtrack) | This skill should be used when the user asks to "add music to the animation", "make the music in code", "synthesize a soundtrack", "compose background music that fits th… | iart-ai/javascript-animation-skills |
 
-### Talking-head and short-form reel editing (23)
+### Talking-head and short-form reel editing (13)
 
 | Skill | What it does | Source |
 |---|---|---|
-| [`arcads-video-edit`](#arcads-video-edit) | Turn a creator's multi-take product-demo recordings (each take = screen recording + camera video + mic WAV, usually the creator walking through Arcads) into a finished 9… | krusemediallc/video-editor-agent |
-| [`branded-ad-edit`](#branded-ad-edit) | Turn a RAW talking-head video into a FINISHED, branded, motion-graphics ad for any brand or industry — a designed motion graphic on every spoken line, the brand's real c… | krusemediallc/video-editor-agent |
-| [`edits-hook-overlay`](#edits-hook-overlay) | Put Instagram's NATIVE text hook (the Edits app's own font, boxes and styling) on many videos without opening each one in Edits. | krusemediallc/video-editor-agent |
 | [`general-video`](#general-video) | Author or edit a custom HyperFrames composition when no specialized workflow fits, or when BRIEF.md sets flow: companion. | earlier install |
-| [`hook-splitter`](#hook-splitter) | - Split ONE long recording that contains many separate hooks/takes into a set of standalone videos — one per hook — and tighten each so there is no dead air, no stumble,… | krusemediallc/video-editor-agent |
-| [`hook-variations`](#hook-variations) | - Combine ONE finished body cut with MANY hook clips to produce one standalone video per hook — the hook A/B batch you upload as separate ad creatives. | krusemediallc/video-editor-agent |
 | [`makemyclip-editor`](#makemyclip-editor) | AI-native video editor for any agent. | MakeMyClip/editor |
 | [`media-use`](#media-use) | Agent Media OS, the single skill for every media need in a HyperFrames project. | earlier install |
 | [`reel-editor`](#reel-editor) | Edit talking-head / selfie videos into finished Instagram Reels, TikToks and YouTube Shorts with code-rendered motion graphics - face layouts that morph (split screen, p… | sunithvs/video-agent-skill |
 | [`reel-from-donor`](#reel-from-donor) | - Превращает полезный разговорный Reels, Short или TikTok в авторский Reels с живыми, конкретными карточками: сначала разбирает донорский материал и проверяет факты, сна… | mcdenil-skills/AutoMontage-Agent |
-| [`reel-recut`](#reel-recut) | - Recut a raw vertical talking-head reel into a finished short-form edit: a persistent title banner, word-synced karaoke captions, callout boxes for asides and comment-k… | krusemediallc/video-editor-agent |
-| [`reel-style-clone`](#reel-style-clone) | - Reverse-engineer a reference reel's editing style frame-by-frame into a replicable STYLE GUIDE plus per-line BUILD DIRECTIVES, then apply that style to the user's own … | krusemediallc/video-editor-agent |
 | [`reel-turnkey`](#reel-turnkey) | - Собирает ролик под ключ в AutoMontage-Agent: проверяет исходник, транскрибирует речь, показывает автору черновую нарезку своей съёмки без графики, готовит один полный … | mcdenil-skills/AutoMontage-Agent |
 | [`short-form-video`](#short-form-video) | This skill should be used when the user asks to "make a Reels/TikTok/YouTube Shorts video", "build a short-form video template", "write a hook for a short", "edit for re… | iart-ai/tiktok-video-skills |
 | [`talking-head`](#talking-head) | Create an AI talking head from the user's own photos plus a voice sample, or from a self-recorded video by extracting face frames and speech. | iart-ai/talking-head-skills |
 | [`talking-head-b-roll`](#talking-head-b-roll) | Add b-roll motion graphics to a talking-head video. | iart-ai/b-roll-skills |
-| [`talking-head-image-overlays`](#talking-head-image-overlays) | - Edit a talking-head video in the "uncut take + stacked image overlays" style: ONE continuous take that is never cut, with the entire sense of pace carried by hard-cut … | krusemediallc/video-editor-agent |
 | [`talking-head-recut`](#talking-head-recut) | Package an existing talking-head / interview / podcast video with timed, designed GRAPHIC OVERLAY cards — kinetic titles, lower-thirds, data callouts, quotes, side panel… | earlier install |
 | [`ten-styles-reel`](#ten-styles-reel) | One 5-second shot drawn in ten art styles (Madhubani, Ink Wash, Shadow Puppet, Paper Cut-out, Stained Glass, Anime, Warli, Blueprint, Ukiyo-e, Pahari Miniature), each a … | earlier install |
-| [`tenfold-video-edit`](#tenfold-video-edit) | Turns raw 9:16 talking-head clips into a finished, premium Instagram reel end to end: picks the cleanest take of every line across your clips, cuts dead air, punches in … | tenfoldmarc/video-edit-skill |
-| [`video-edit-pipeline`](#video-edit-pipeline) | MASTER orchestration skill for producing a finished short-form video from raw talking-head footage. | krusemediallc/video-editor-agent |
 | [`video_toolkit`](#video_toolkit) | Make short explainer videos from a brief with claude-code-video-toolkit — submit a scene spec, poll a job, get a QC-checked MP4. | digitalsamba/claude-code-video-toolkit |
 | [`youtube-editor`](#youtube-editor) | Edit full-length horizontal YouTube videos (5-60 min talking heads, explainers, tutorials, screen recordings) into finished 1920x1080 uploads - automatic jump cuts that … | sunithvs/video-agent-skill |
 
@@ -199,6 +182,7 @@ Generated 2026-11-20 by `python3 tools/build_skills_kb.py` from every `.claude/s
 | [`milestone-reveal`](#milestone-reveal) | Make a 12-second looping milestone clip in code with Claude Code. | charlie947/motion-graphics-skills |
 | [`model-showdown`](#model-showdown) | Give the same motion brief to three AI models, keep each first try, render all three the same way and stack them into one comparison video with model names and logos. | charlie947/motion-graphics-skills |
 | [`newsletter-promo`](#newsletter-promo) | Turn a newsletter edition into a 12-20 second promo clip for LinkedIn, Instagram or X that drives people to read and subscribe. | charlie947/motion-graphics-skills |
+| [`openmotion-production`](#openmotion-production) | Execute local edits, asset or audio replacements, previews, technical troubleshooting, exports, and delivery on an existing OpenMotion project under established creative… | nexu-io/openmotion |
 | [`photo-slideshow`](#photo-slideshow) | This skill should be used when the user asks to "make a photo slideshow", "turn photos into a video", "create a photo montage video", "make a picture slideshow with musi… | iart-ai/ecommerce-video-skills |
 | [`pr-to-video`](#pr-to-video) | Turn a GitHub pull request (a PR URL, owner/repo#N, or 'this PR' in a checked-out repo) into a code-change explainer video — changelog, feature reveal, fix, or refactor … | earlier install |
 | [`presentation-video`](#presentation-video) | This skill should be used when the user asks to "make an animated presentation", "turn a pitch deck into a video", "convert slides/a deck to video", "make a presentation… | iart-ai/data-animation-skills |
@@ -206,20 +190,18 @@ Generated 2026-11-20 by `python3 tools/build_skills_kb.py` from every `.claude/s
 | [`product-film`](#product-film) | Make a showreel-grade product film (landing-page loop, launch video, promo, demo reel, social cut) in code with Remotion, built on the product's own design system, compo… | earlier install |
 | [`product-launch-video`](#product-launch-video) | Turn a product or marketing URL, pasted script, or brief into a product launch / promo video — SaaS promos, feature reveals, product demos, app and company launches. | earlier install |
 | [`promo-video`](#promo-video) | This skill should be used when the user asks to "make a sale video", "create a promo video", "build a discount/percentage-off reveal", "animate a was→now price with a st… | iart-ai/ecommerce-video-skills |
-| [`recap-video`](#recap-video) | - Edit an event, conference, summit, trip, or behind-the-scenes recap from spoken takes and supplied B-roll. | krusemediallc/video-editor-agent |
 | [`slideshow`](#slideshow) | Author a HyperFrames slideshow — a presentation, pitch deck, or interactive deck with discrete slides, fragment reveals, branching, hotspot navigation, and built-in pres… | earlier install |
 | [`take-one`](#take-one) | Turn a short request into a finished short film rendered from code, working like a studio team of twelve jobs (strategist, creative director, writer, voice director, art… | talsiach/take-one |
 | [`testimonial-video`](#testimonial-video) | This skill should be used when the user asks to "make an animated testimonial", "create a quote video", "build a review video", "turn a customer testimonial into a graph… | iart-ai/ad-video-skills |
 | [`wrapped-video`](#wrapped-video) | This skill should be used when the user asks to "make a Spotify Wrapped style video", "build a year in review / year-in-review video", "create a personalized data video"… | iart-ai/explainer-video-skills |
 | [`youtube-intro-outro`](#youtube-intro-outro) | This skill should be used when the user asks to "make a YouTube intro", "create a channel intro", "build a logo sting/bumper", "design an outro / end screen / end card",… | iart-ai/youtube-video-skills |
 
-### Explainers, data, charts and maps (13)
+### Explainers, data, charts and maps (12)
 
 | Skill | What it does | Source |
 |---|---|---|
 | [`animated-chart`](#animated-chart) | Make a looping animated chart for LinkedIn or a newsletter in code with Claude Code. | charlie947/motion-graphics-skills |
 | [`animated-infographic`](#animated-infographic) | This skill should be used when the user asks to "make an animated infographic", "create an infographic video", "build an infographic animation", "animate an explainer in… | iart-ai/data-animation-skills |
-| [`arthur-explainer-video`](#arthur-explainer-video) | Make a 30-60s motion-graphics explainer or product demo video entirely in code (Remotion + React for picture, numpy synth for music and sound design), rendered to mp4 on… | arthurkatcher/explainer-video |
 | [`chart-animation`](#chart-animation) | This skill should be used when the user asks to "make a bar chart race", "turn a CSV into a video", "build an animated data visualization", "create an animated statistic… | iart-ai/data-animation-skills |
 | [`diagram-animation`](#diagram-animation) | This skill should be used when the user asks to "animate this diagram", "build a flowchart that reveals step by step", "animate an architecture/sequence diagram", "make … | iart-ai/explainer-video-skills |
 | [`explainer-video`](#explainer-video) | This skill should be used when the user asks to "make an explainer video", "turn this into a short explainer", "write a script and storyboard for a product video", "prod… | iart-ai/explainer-video-skills |
@@ -231,12 +213,11 @@ Generated 2026-11-20 by `python3 tools/build_skills_kb.py` from every `.claude/s
 | [`vox-explainer`](#vox-explainer) | Make a short Vox-style documentary explainer (30-60 seconds) entirely in code with Claude Code. | charlie947/motion-graphics-skills |
 | [`whiteboard-animation`](#whiteboard-animation) | This skill should be used when the user asks to "make a whiteboard animation", "draw-on explainer", "VideoScribe style", "hand-drawn explainer video", "animate a sketch … | iart-ai/explainer-video-skills |
 
-### App demos, UI and screen capture (5)
+### App demos, UI and screen capture (4)
 
 | Skill | What it does | Source |
 |---|---|---|
 | [`argo-guide`](#argo-guide) | Guide for using Argo to create polished product demo videos from Playwright scripts with AI voiceover and animated overlays. | shreyaskarnik/argo |
-| [`broll-capture`](#broll-capture) | Capture website B-roll and screenshots for a video edit: full-page screenshots of real pages (for shot-cards and "proof" beats), smooth scripted-scroll screen recordings… | krusemediallc/video-editor-agent |
 | [`micro-interaction`](#micro-interaction) | This skill should be used when the user asks to "add a hover/press effect", "animate a toggle or switch", "build an animated like button", "make a toast/snackbar slide i… | iart-ai/web-animation-skills |
 | [`playwright-recording`](#playwright-recording) | Record browser interactions as video using Playwright. | digitalsamba/claude-code-video-toolkit |
 | [`synthetic-ui-demo`](#synthetic-ui-demo) | Product demo and release-notes videos with no screen recording. | digitalsamba/claude-code-video-toolkit |
@@ -299,15 +280,12 @@ Generated 2026-11-20 by `python3 tools/build_skills_kb.py` from every `.claude/s
 | [`remotion-bits`](#remotion-bits) | Animation components and utilities for Remotion video projects. | av/remotion-bits |
 | [`remotion-to-hyperframes`](#remotion-to-hyperframes) | Port an existing Remotion (React) composition''s source to HyperFrames HTML. | earlier install |
 
-### AI generation and B-roll (paid APIs: ask first) (6)
+### AI generation and B-roll (paid APIs: ask first) (3)
 
 | Skill | What it does | Source |
 |---|---|---|
-| [`arcads-broll`](#arcads-broll) | GENERATE B-roll and motion-graphic elements for an edit with AI video/image models via the Arcads external API (Seedance, Sora 2, Veo 3.1, Kling, Grok Video, Nano Banana… | krusemediallc/video-editor-agent |
-| [`generative-illustration`](#generative-illustration) | This skill should be used when the user asks to "make an animated illustration", "animate an illustration", "make a generative motion piece" / "动态平面", "turn AI-generated… | iart-ai/generative-illustration-skills |
 | [`ideogram4`](#ideogram4) | Prompting patterns for Ideogram 4 text-to-image — best-in-class in-image text rendering and exact color/layout control via structured JSON captions. | digitalsamba/claude-code-video-toolkit |
 | [`ltx2`](#ltx2) | AI video generation with LTX-2.3 22B — text-to-video, image-to-video clips for video production. | digitalsamba/claude-code-video-toolkit |
-| [`openart-broll`](#openart-broll) | GENERATE B-roll, talking-head clips, and screen-blend motion-graphic overlays for an edit through the OpenArt MCP (Seedance, Kling, Wan, Gemini Omni, Grok Imagine, Nano … | krusemediallc/video-editor-agent |
 | [`runpod`](#runpod) | Cloud GPU processing via RunPod serverless. | digitalsamba/claude-code-video-toolkit |
 
 ### Motion principles, art direction and critique (18)
@@ -328,7 +306,7 @@ Generated 2026-11-20 by `python3 tools/build_skills_kb.py` from every `.claude/s
 | [`motion-design-critique`](#motion-design-critique) | Use this skill when something has gone wrong, looks wrong, or needs a second opinion. | LobzyJay/motion-design-with-claude |
 | [`motion-effects`](#motion-effects) | Build any of 16 premium motion effects from scratch in your own brand, as one 8-second looping HTML file with window.seek(seconds) so it exports frame-exact to MP4 or GI… | charlie947/motion-graphics-skills |
 | [`motion-graphics`](#motion-graphics) | A short, design-led motion graphic where motion is the message — kinetic typography, stat count-up, chart/data-viz hit, logo sting / brand lockup, lower-third / callout … | earlier install |
-| [`naming-convention`](#naming-convention) | - Name a batch of video deliverables so each filename says what the file actually is — subject, variant axis, and treatment — instead of `render-final-v3.mp4`. | krusemediallc/video-editor-agent |
+| [`openmotion-design`](#openmotion-design) | - Create, revise, version, annotate, import and export HTML Design Studio projects (interactive web/app prototypes, 16:9 slide decks with speaker notes, print-ready docu… | nexu-io/openmotion |
 | [`shot-composition`](#shot-composition) | This skill should be used when the user asks to "compose a frame", "set up a grid", "plan shot composition", "place the focal point", "decide where elements enter and ex… | iart-ai/motion-design-skills |
 | [`video-design`](#video-design) | Visual design for videos - colour by act, type scale, chart and layout rules for 16:9 and 9:16 scenes, a design.md handoff that any design skill can fill, and a contact-… | digitalsamba/claude-code-video-toolkit |
 | [`video-director`](#video-director) | Direct, build and verify short videos that are written as code and rendered frame by frame (HTML/Canvas/SVG/Three.js, GSAP or Remotion → MP4 or a live page). | win4r/video-director |
@@ -344,7 +322,7 @@ Generated 2026-11-20 by `python3 tools/build_skills_kb.py` from every `.claude/s
 | [`motion-pricing`](#motion-pricing) | This skill should be used when the user asks to "quote a motion project", "estimate this animation job", "how much should I charge for this video", "what's my day rate",… | iart-ai/freelance-motion-skills |
 | [`motion-prompt-writer`](#motion-prompt-writer) | Write a complete 8-part Claude Motion prompt (The bar, Format, The one rule, Look, Motion, Never, Before you finish, The scene) for one short looping motion graphic, in … | charlie947/motion-graphics-skills |
 
-### Other (13)
+### Other (19)
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -356,6 +334,12 @@ Generated 2026-11-20 by `python3 tools/build_skills_kb.py` from every `.claude/s
 | [`directing-stickman-videos`](#directing-stickman-videos) | Turn topics, requirements, articles or scripts into stickman videos. | kaomei/stickman-video-director |
 | [`free247editor`](#free247editor) | The user's personal video editor in this free247editor folder. | riecodes/free247editor |
 | [`motion-doctrine`](#motion-doctrine) | GATEWAY — load FIRST before composing any HyperFrames animation or video. | heygen-com/hyperframes |
+| [`openmotion`](#openmotion) | Create and edit videos with OpenMotion, recreate a reference video, or adapt an editable template. | nexu-io/openmotion |
+| [`openmotion-director`](#openmotion-director) | Plan and create original motion videos and motion graphics with OpenMotion, including esports recaps, explainers, product demos, and brand films, or first planning how a… | nexu-io/openmotion |
+| [`openmotion-game`](#openmotion-game) | Build, remix, validate and locally publish playable browser games through the OpenMotion game tools, including deterministic server-authoritative multiplayer rooms and a… | nexu-io/openmotion |
+| [`openmotion-media`](#openmotion-media) | - Generate, poll and inspect individual image, video, speech or music assets through openmotion_assets_use after openmotion_media_use discovery (configured Atlas Cloud, … | nexu-io/openmotion |
+| [`openmotion-recreate`](#openmotion-recreate) | - Recreate a reference video (a link or file) as the user's own film with OpenMotion: rebuild it as an editable OpenMotion project and hand it over open in the editor, k… | nexu-io/openmotion |
+| [`openmotion-template-to-video`](#openmotion-template-to-video) | Browse, compare and recommend OpenMotion catalog templates with a visible library preview, or make a video from an existing editable template, project folder, ZIP or sel… | nexu-io/openmotion |
 | [`oversized-cursor`](#oversized-cursor) | House-style oversized macOS cursor technique for HyperFrames launch videos. | heygen-com/hyperframes |
 | [`reverse-any-video`](#reverse-any-video) | Rebuild any video file as an editable HyperFrames project - motion graphics, talking heads, live action or AI-generated footage - checked against the original frame by f… | heygen-com/hyperframes |
 | [`seam-craft`](#seam-craft) | Render-correctness doctrine for scene-to-scene seams in HyperFrames launch videos — the prerequisites that make transitions composite correctly on the master timeline. | heygen-com/hyperframes |
@@ -430,14 +414,6 @@ This skill should be used when the user asks anything about Adobe After Effects 
 
 Use this skill whenever Adobe After Effects is the working tool. Triggers on "After Effects", "AE", ".aep", "ExtendScript", "JSX", "composition", "comp", "keyframe in AE", "AE expression", "render queue", "wiggle", "loopOut", "Trim Paths", or any AE-driven motion graphics task. Also triggers when the user is mid-session with the AE MCP bridge active (mcp-bridge-auto.jsx), or mentions "Higgsfield", "remove background", "reframe", "upscale", "Draw to Edit", or "generate footage" in an AE context. Pair with motion-design (foundation skill) for principles, timing, and taste. AE MCP server: TheLlamainator/after-effects-mcp. Optional Higgsfield Bridge MCP: bridge.higgsfield.ai/mcp.
 
-### ai-audio-sound-design
-- **Job:** Sound, music and audio QA
-- **Source:** krusemediallc/video-editor-agent
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/ai-audio-sound-design/` (3 files, SKILL.md 154 lines, with scripts/tools)
-
-Rebuild the audio of an AI-generated video (Arcads / AI actors / UGC-gen / any clip whose voices sound like sterile studio AI) so every scene sounds like it was really filmed in the location shown — location-matched ambience beds, room-matched convolution reverb, outdoor distance treatment, censor bleeps over swears, removal of the AI high-frequency watermark whine, and a social loudness master, all with the video stream untouched. Use whenever someone says clips "sound AI / fake / sterile / like a voiceover", asks to "add ambient sounds / background noise", "make it sound like the location they're in", "add reverb to match the room", "bleep the swears / curse words", or hands over AI-actor footage for an audio pass — even if they never say "sound design". Also for revision rounds on an existing pass ("make the lawnmower louder", "add a car driving by", "make it sound like it's outside"). NOT for captions (embedded-captions), cutting footage (reel-recut), or full branded motion-graphic edits (branded-ad-edit).
-
 ### ai-promo
 - **Job:** Launch, product, ad and promo films
 - **Source:** mcdenil-skills/AutoMontage-Agent
@@ -494,22 +470,6 @@ This skill should be used when the user asks to "make this animation feel natura
 
 Rebuild an Apple-style Mac launch film entirely in code with Claude Code. A thin menu bar, the black notch growing into widgets one scene at a time, full-screen gradient wallpapers and one short caption per scene. No screen recording, no After Effects. Use when someone says "Apple-style launch", "Mac launch video", "notch animation", "make it look like an Apple keynote", "macOS UI launch film" or wants a product launch that looks like native Mac interface.
 
-### arcads-broll
-- **Job:** AI generation and B-roll (paid APIs: ask first)
-- **Source:** krusemediallc/video-editor-agent
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/arcads-broll/` (1 files, SKILL.md 96 lines)
-
-GENERATE B-roll and motion-graphic elements for an edit with AI video/image models via the Arcads external API (Seedance, Sora 2, Veo 3.1, Kling, Grok Video, Nano Banana) — product b-roll clips, scene beats, UGC-style inserts, shot-card stills, and screen-blend motion-graphic overlays. Use when an edit needs footage that cannot be captured: "generate b-roll of the product", "make an AI clip for this beat", "motion graphic overlay for this line", "AI insert shot". NOT for capturing real websites/screens (broll-capture) or authoring composition cards (branded-ad-edit).
-
-### arcads-video-edit
-- **Job:** Talking-head and short-form reel editing
-- **Source:** krusemediallc/video-editor-agent
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/arcads-video-edit/` (22 files, SKILL.md 166 lines, with scripts/tools)
-
-Turn a creator's multi-take product-demo recordings (each take = screen recording + camera video + mic WAV, usually the creator walking through Arcads) into a finished 9:16 ad: an EDL-driven base cut rotating three layouts (the speaker full screen / split with the screen on top / full-screen product with the speaker in a circle), every pause cut so they talk over their own pauses, retakes dropped; then a HyperFrames motion-graphics pass with full-screen takeovers, the base video moving into splits and circles, real generated footage in cards and montages, word-synced captions, SFX and music, reviewed on a here.now canvas and gated by a copy review and the 4-layer video QA. Use whenever the user hands over a folder of takes and says "edit these together", "make the base edit", "cut this into an ad", "add motion graphics / takeovers / captions / music", or leaves timeline notes on an Arcads-style edit, even if they never say Arcads or multicam. Not for reel-recut, embedded-captions, or a talking head with no screen footage (branded-ad-edit).
-
 ### argo-guide
 - **Job:** App demos, UI and screen capture
 - **Source:** shreyaskarnik/argo
@@ -517,14 +477,6 @@ Turn a creator's multi-take product-demo recordings (each take = screen recordin
 - **Folder:** `.claude/skills/argo-guide/` (9 files, SKILL.md 596 lines)
 
 Guide for using Argo to create polished product demo videos from Playwright scripts with AI voiceover and animated overlays. Use this skill whenever the user mentions Argo, demo videos, product demos, screen recordings with narration, Playwright video demos, voiceover generation, or wants to automate creating marketing/sales/onboarding videos from a web app. Also use when you see imports from '@argo-video/cli', files named '*.demo.ts' or '*.scenes.json', or an 'argo.config.js' in the project. Even if the user just says "record a demo" or "make a video of my app", this skill applies.
-
-### arthur-explainer-video
-- **Job:** Explainers, data, charts and maps
-- **Source:** arthurkatcher/explainer-video
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/arthur-explainer-video/` (10 files, SKILL.md 29 lines, with scripts/tools)
-
-Make a 30-60s motion-graphics explainer or product demo video entirely in code (Remotion + React for picture, numpy synth for music and sound design), rendered to mp4 on a laptop. Use when asked for an explainer, demo video, launch video, animated "how X works", or motion graphics.
 
 ### article-highlights
 - **Job:** Captions, kinetic type and titles
@@ -646,22 +598,6 @@ The setup step every other skill in this pack reads. A short interview plus 3 to
 
 This skill should be used when the user asks to "write motion guidelines", "create a brand motion system", "define easing and timing tokens", "document our animation principles", "build a motion language like Slack/IBM/Klarna", "set up entrance/exit/transition rules", or "add a reduced-motion / accessibility section". It outputs a fill-in-ready brand motion guidelines document.
 
-### branded-ad-edit
-- **Job:** Talking-head and short-form reel editing
-- **Source:** krusemediallc/video-editor-agent
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/branded-ad-edit/` (10 files, SKILL.md 216 lines, with scripts/tools)
-
-Turn a RAW talking-head video into a FINISHED, branded, motion-graphics ad for any brand or industry — a designed motion graphic on every spoken line, the brand's real colors/logo/screenshots, word-synced karaoke captions, ElevenLabs SFX + a low music bed, website B-roll in browser frames, dramatic full-bleed cuts, and optional hook A/B variants. Renders 9:16 MP4s via HyperFrames. Use this whenever someone hands over raw talking-head footage plus a brand and wants "the full edit", "motion graphics on every line", "make it look like their winning ads", "the brand-deal edit", "edit this like that winning ad", or an ad-ready version of a talking video — even if they never say "motion graphics". NOT for plain subtitles (embedded-captions), a personal signature reel style (reel-recut), or unbranded overlay cards (talking-head-recut) — this skill owns the brand-research → design → sound-design → A/B pipeline end to end.
-
-### broll-capture
-- **Job:** App demos, UI and screen capture
-- **Source:** krusemediallc/video-editor-agent
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/broll-capture/` (2 files, SKILL.md 136 lines, with scripts/tools)
-
-Capture website B-roll and screenshots for a video edit: full-page screenshots of real pages (for shot-cards and "proof" beats), smooth scripted-scroll screen recordings, and high-fidelity Screen Studio recordings of the user's real browser for sites that block automation. Use whenever an edit needs real screenshots, a screen recording of a website/app, "capture the site", or B-roll of a product. NOT for generating graphics (branded-ad-edit cards) or editing footage.
-
 ### canopy-part-title
 - **Job:** Captions, kinetic type and titles
 - **Source:** installed before the manifest (see CLAUDE.md)
@@ -669,14 +605,6 @@ Capture website B-roll and screenshots for a video edit: full-page screenshots o
 - **Folder:** `.claude/skills/canopy-part-title/` (5 files, SKILL.md 70 lines)
 
 Leaves sweep through the frame and part to reveal the headline. HyperFrames block, 1920×1080, 12s, 11 variables.
-
-### capcut-export
-- **Job:** After Effects, Blender and desktop apps
-- **Source:** krusemediallc/video-editor-agent
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/capcut-export/` (2 files, SKILL.md 173 lines, with scripts/tools)
-
-Export a finished layered edit (footage + graphic cards + alpha fx overlay + captions + SFX/music/VO) into a CapCut desktop draft where EVERY element stays editable — footage segments split at zoom boundaries, per-card graphic clips, a true-alpha fx overlay, native text captions, per-hit SFX clips, and separate music/VO tracks. Use when someone says "export to CapCut", "make this editable in CapCut", "CapCut draft", "hand the edit off to a human editor", "open my render in CapCut with layers", or mentions pyJianYingDraft / JianYing drafts / draft_content.json / draft_info.json / root_meta_info.json. Builds the draft via pyJianYingDraft, then applies a work-in-progress schema patch for modern CapCut (~181.x) and registers the draft. NOT for rendering the video itself (that is the edit skill's job) — this consumes an already-finished layered edit and its render passes.
 
 ### caption-animation
 - **Job:** Captions, kinetic type and titles
@@ -870,22 +798,6 @@ AI-assisted video editing workflows for cutting, structuring, and augmenting rea
 
 Gives an editor's judgment, with sourced numbers, for cutting and pacing, J and L cuts, jump cuts, b-roll, hooks and retention, captions, on-screen text and graphics, zoom and punch-in, audio levels in LUFS, music ducking, sound effects, basic color, thumbnails, titles, chapters and licensing. Use it when planning, scripting, editing, reviewing or publishing any video for YouTube, Shorts, Reels or TikTok: a talking head, a vlog, a podcast or interview, a screen tutorial, an explainer or a vertical clip from a long video, or when looking for royalty-free sound effects, music, animated graphics or a meme to recreate. Works with any tool (Premiere Pro, DaVinci Resolve, Final Cut Pro, CapCut, ffmpeg, Remotion, HyperFrames). Ships recipes per video type, a review checklist, a CC0 sound library, a CC0 graphics kit for HyperFrames, a meme reference with Content ID risk, and tested templates for narrated screen tutorials.
 
-### edits-hook-overlay
-- **Job:** Talking-head and short-form reel editing
-- **Source:** krusemediallc/video-editor-agent
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/edits-hook-overlay/` (6 files, SKILL.md 127 lines, with scripts/tools)
-
-Put Instagram's NATIVE text hook (the Edits app's own font, boxes and styling) on many videos without opening each one in Edits. Type each hook once in Edits on a USB-connected iPhone over a black/white plate, export it, lift the text out as an exact transparent PNG (difference matte), and burn it onto any number of videos, keeping HDR (HLG) phone footage untouched. Use for "put my IG text hook on these videos", "native Instagram title on all of these", "same hook overlay on 100 clips", "make the Edits text once and reuse it", "hook text in my feed style on this batch", or a batch of clips that each need a native-looking title. Not for animated text, auto-captions (use the platform's own captions), posting, or designed motion-graphic titles (branded-ad-edit / reel-recut).
-
-### edl-tighten
-- **Job:** Footage editing: cuts, ffmpeg, scenes, beat sync
-- **Source:** krusemediallc/video-editor-agent
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/edl-tighten/` (2 files, SKILL.md 315 lines, with scripts/tools)
-
-- Surgically remove awkward pauses, dead air, and long silences from a FINISHED voiceover-driven cut while keeping video, VO audio, word-synced captions, SFX hits, and the composition timeline in sync. Use when asked to "tighten the cut", "remove the pause at 0:41", "cut the dead air", "the gap between sentences is too long", "shave the silences", "it drags here", or when a revision round adds new cuts to an already-tightened edit. Finds gaps two ways (silencedetect + RMS envelope), chooses frame-quantized cut windows that never clip speech onsets, masks splices at cuts or attention magnets, executes ONE trim/concat filtergraph per stream from the original source, remaps the transcript through the EDL with scripts/remap-transcript.py (never re-whisper), and verifies with a re-scan plus frame extraction. Needs ffmpeg/ffprobe + python3 only. Not for building the edit itself (branded-ad-edit / talking-head-recut) or QA of a render you didn't cut (video-qa).
-
 ### embedded-captions
 - **Job:** Captions, kinetic type and titles
 - **Source:** installed before the manifest (see CLAUDE.md)
@@ -930,7 +842,7 @@ Turn arbitrary text — an article, notes, a topic, a brief — into a faceless 
 - **Job:** Footage editing: cuts, ffmpeg, scenes, beat sync
 - **Source:** kajisho5/ffmpeg-skill
 - **Licence:** licensed
-- **Folder:** `.claude/skills/ffmpeg-skill/` (85 files, SKILL.md 218 lines, with scripts/tools)
+- **Folder:** `.claude/skills/ffmpeg-skill/` (72 files, SKILL.md 218 lines, with scripts/tools)
 
 Edit video and audio with local FFmpeg: cut, join, reframe, speed, captions, overlays, silence removal, sync, loudness, HDR to SDR, platform exports and checks. Use whenever the user mentions a video or audio file (mp4, mov, wav, m4a), footage, captions, a reel or short, YouTube/TikTok delivery, LUFS or ffmpeg, even without saying "edit". Needs FFmpeg 6.1+ and Python 3.10+; stdlib only, no cloud.
 
@@ -966,14 +878,6 @@ An orbiting camera follows an ice logo as it breaks apart, reforms into two text
 
 Author or edit a custom HyperFrames composition when no specialized workflow fits, or when BRIEF.md sets flow: companion. Use for longer or multi-scene pieces, brand and sizzle reels, montages, static loops, static title cards, footage remixes, and freeform builds. Use motion-graphics instead for a short unnarrated motion-first unit, including an animated title. Route fresh creation through hyperframes before using this skill.
 
-### generative-illustration
-- **Job:** AI generation and B-roll (paid APIs: ask first)
-- **Source:** iart-ai/generative-illustration-skills
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/generative-illustration/` (4 files, SKILL.md 120 lines)
-
-This skill should be used when the user asks to "make an animated illustration", "animate an illustration", "make a generative motion piece" / "动态平面", "turn AI-generated art into something that moves", "make a poetic or ambient motion piece / motion poem", "make a visual metaphor", or "combine AI-generated visuals with code-driven motion". Covers generating isolated illustration assets with AI, compositing them as sprites, frame-accurate deterministic rendering, and the craft of expressive, concept-driven motion. NOT for data charts (use chart-animation), pure text (use kinetic-typography), or 3D/particles (use webgl-animation).
-
 ### glass-shard-title
 - **Job:** Captions, kinetic type and titles
 - **Source:** installed before the manifest (see CLAUDE.md)
@@ -997,22 +901,6 @@ This skill should be used when the user asks to "add a glassmorphism effect", "f
 - **Folder:** `.claude/skills/gsap-web/` (6 files, SKILL.md 225 lines)
 
 This skill should be used when the user asks to "build a scroll animation", "add ScrollTrigger", "pin a section while scrolling", "scrub an animation to scroll", "create a hero timeline", "do a horizontal scroll section", "split text and animate words", "animate a layout change with GSAP Flip", "sync ScrollTrigger with Lenis", "Lenis smooth scroll jittery", "ScrollTrigger markers drift", "ScrollTrigger pins break with Lenis/Locomotive", or "set up smooth scroll with GSAP pinning". Covers GSAP timelines, ScrollTrigger, SplitText, Flip, and Lenis/Locomotive smooth-scroll sync for code-driven web motion.
-
-### hook-splitter
-- **Job:** Talking-head and short-form reel editing
-- **Source:** krusemediallc/video-editor-agent
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/hook-splitter/` (18 files, SKILL.md 98 lines, with scripts/tools)
-
-- Split ONE long recording that contains many separate hooks/takes into a set of standalone videos — one per hook — and tighten each so there is no dead air, no stumble, and nothing said twice. Use whenever the user hands over a single long file and wants the pieces cut out: "split these hooks out", "there are 20+ hooks in here, make them each their own video", "cut these into individual clips", "one video per example", "chop this composite up", "tighten these and send them to me". Also use for the follow-up rounds — reading the reviewer's timeline notes back off the review canvas and applying them. Built for the prompt→result demo shape (the creator sets up a prompt, plays an AI-generated video, reacts) but the machinery is general: any long recording of repeated takes. NOT for styling a single finished reel with banners/captions (reel-recut), NOT for a brand-deal graphics edit (branded-ad-edit), and NOT the canvas itself for a single cut (video-review-canvas — this skill ships its own 21-up gallery variant).
-
-### hook-variations
-- **Job:** Talking-head and short-form reel editing
-- **Source:** krusemediallc/video-editor-agent
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/hook-variations/` (8 files, SKILL.md 226 lines, with scripts/tools)
-
-- Combine ONE finished body cut with MANY hook clips to produce one standalone video per hook — the hook A/B batch you upload as separate ad creatives. Use whenever someone wants to "add all these hooks to this body", "combine this video with every hook in that folder", "make 21 versions with different openers", "swap the hook", "build hook variants", "test these hooks against the same body", or hands over one body file plus a folder of hooks and expects N finished videos out. Also use for the same shape with different words: intro variants, opener tests, cold-open A/B sets, or re-running an existing variant batch against a NEW cut of the body. Joins losslessly (body frames stay bit-identical), matches hook loudness to the body so the seam does not jump, and verifies with AVFoundation because an ffmpeg-only check cannot catch the parameter-set freeze that makes these files play fine in ffmpeg and stall in QuickTime. Do NOT use for editing a single video, adding captions, or cutting the hooks themselves out of a longer recording.
 
 ### howseen-motion-design
 - **Job:** Motion principles, art direction and critique
@@ -1134,14 +1022,6 @@ This skill should be used when the user asks to "make an isometric animation", "
 
 This skill should be used when the user asks to "draw every frame in JavaScript", "make an animation with no image assets", "animate this in code / on a canvas", "make a hand-drawn style animated video", "turn this into a short animated film", "make an animated explainer drawn in code", "make an animated story / picture book of my photos", or "make a zero-asset animation like the Opus 5.5 ones". Produces a single self-contained HTML file whose frames are computed on an HTML canvas (seekable, deterministic), renders it to MP4, and self-checks the result. Pairs with the soundtrack skill for code-synthesized music. NOT for charts from data (use chart-animation) or 3D/WebGL (use threejs-animation / shader-glsl from webgl-animation-skills); pure text motion and depth drawn by projection on the 2D canvas are in scope.
 
-### jhonty-video-editing
-- **Job:** Footage editing: cuts, ffmpeg, scenes, beat sync
-- **Source:** JhontyBarreto/video-editing-skill
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/jhonty-video-editing/` (26 files, SKILL.md 82 lines, with scripts/tools)
-
-Make and edit short-form videos (Reels, TikToks, Shorts, video ads, explainers, VSLs) with Remotion, ElevenLabs and 21st.dev. Covers the script, ElevenLabs voiceover with word timestamps, a speech-to-text check of every take, ElevenLabs music beds and sound effects, 21st.dev UI components and brand logos ported into Remotion scenes, captions synced to the voice, rendering, loudness normalising to -14 LUFS and a QA pass. Use when someone asks to make, edit, re-cut, resize or render a reel, short, video ad, VSL or any Remotion video, or to add a voiceover, captions, music or sound effects to one.
-
 ### kinetic-typography
 - **Job:** Captions, kinetic type and titles
 - **Source:** iart-ai/kinetic-typography-skills
@@ -1149,14 +1029,6 @@ Make and edit short-form videos (Reels, TikToks, Shorts, video ads, explainers, 
 - **Folder:** `.claude/skills/kinetic-typography/` (3 files, SKILL.md 156 lines)
 
 This skill should be used when the user asks to "animate a headline", "make a kinetic typography video", "do a split-text reveal", "stagger text by character/word/line", "make a lyric or caption video", "animate a variable font weight", "put text on a path", or "create an animated title card". Covers reveal techniques in CSS, GSAP SplitText, Framer Motion, and Remotion.
-
-### km-sound-design
-- **Job:** Sound, music and audio QA
-- **Source:** krusemediallc/video-editor-agent
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/km-sound-design/` (5 files, SKILL.md 218 lines, with scripts/tools)
-
-Generate and mix the full audio pass for a video edit with ElevenLabs — an SFX kit (whooshes, pops, impacts, count-ups, sub-drops, risers) generated, audited for the ~1/3 near-silent duds, and peak-normalized to −3dB; a music bed prompted by style descriptors (optionally style-matched to a reference track via spectrogram + BPM estimation); and the proven mix levels + ffmpeg verification recipe to sit it all under a spoken voiceover. Use when the user asks for "sound design", "SFX", "sound effects on this edit", "a music bed", "background music under the VO", "add whooshes/impacts", "a sub drop opener", "make the music feel like this track", or "mix/verify the audio" — and as the sound pass inside larger edit skills (branded-ad-edit, cinematic edits). Produces audited audio files + mix numbers; voiceover generation and clip placement live in the edit skills.
 
 ### lead-magnet
 - **Job:** Briefs, pricing and client work
@@ -1382,14 +1254,6 @@ Make motion-graphics videos rendered entirely from code — product ads, brand p
 
 Produce beat-synced 1080p motion-graphic videos in HyperFrames (HTML + GSAP) with an AI voice-over, Vietnamese karaoke captions, SFX and generated music, in one of two proven styles (glass keynote or Spider-Verse-style comic). Use when the user asks for a launch/release/feature video, motion graphic, animated explainer or promo clip, or a restyle of an existing one.
 
-### motion-video-director
-- **Job:** End-to-end motion-graphics video pipelines
-- **Source:** mattypark/Motion-graphics-skill
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/motion-video-director/` (6 files, SKILL.md 440 lines, with scripts/tools)
-
-Plan, direct, and produce code-drawn 2D/3D motion graphics and edited videos (reels, hooks, SaaS/product explainers, talking-head edits) on the user's local machine through any coding agent that has terminal + file access (Claude Code, Codex, Cursor, Claude Desktop, VS Code agents, etc.). Workflow: explain the process → user gives references + story → write a paste-ready ElevenLabs voiceover script → user generates and returns the MP3 → build, preview, render. Uses Canvas/SVG/p5.brush/Three.js/GSAP rendered in headless Chrome, Motion Canvas/Revideo, ffmpeg, small local AI models (cutout, transcription), plus LottieFiles, Freesound, Pexels/Pixabay, Firecrawl and ElevenLabs MCPs, and the Playwright MCP to browse any website visually (Pinterest, Behance, Dribbble, brand sites) and grab image/video assets by itself. Use when the user asks to make, edit, animate, caption, voice, or sound-design a video.
-
 ### motion-video-production
 - **Job:** End-to-end motion-graphics video pipelines
 - **Source:** unclejobs-ai/motion-video-skill
@@ -1414,14 +1278,6 @@ Python video composition with moviepy 2.x — overlaying deterministic text on A
 
 Turn a music track (an audio file, a video to pull audio from, or a track generated from a mood brief) into a beat-synced video — lyric video, slideshow, or kinetic promo. The music drives all pacing; any user-supplied images/videos are cut onto the same beat grid, and a complete video needs zero assets. Narrated pieces → the input-matched workflow (see /hyperframes). Unclear → /hyperframes.
 
-### naming-convention
-- **Job:** Motion principles, art direction and critique
-- **Source:** krusemediallc/video-editor-agent
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/naming-convention/` (3 files, SKILL.md 171 lines, with scripts/tools)
-
-- Name a batch of video deliverables so each filename says what the file actually is — subject, variant axis, and treatment — instead of `render-final-v3.mp4`. Use whenever more than two files are being handed over, and whenever someone says "rename these", "give these descriptive names", "I can't tell these apart", "name them so I know which is which", "put the product in the filename", "which one is the captioned version?", or is about to deliver a folder of variants, renders, exports, or cutdowns. Also use when naming a NEW batch before it ships, not just fixing an existing one — deciding the pattern up front is the cheap moment. Covers choosing the axes that vary, verifying the facts in a name before baking them into 40 files, keeping the subject map as data, and renaming idempotently without breaking a review canvas that already points at the old names.
-
 ### newsletter-promo
 - **Job:** Launch, product, ad and promo films
 - **Source:** charlie947/motion-graphics-skills
@@ -1430,13 +1286,77 @@ Turn a music track (an audio file, a video to pull audio from, or a track genera
 
 Turn a newsletter edition into a 12-20 second promo clip for LinkedIn, Instagram or X that drives people to read and subscribe. Hook question, three proof frames from the edition, then the newsletter name and where to read it. Use when someone says "promo for my newsletter", "trailer for this edition", "get people to my Substack", "teaser video" or "promote this issue".
 
-### openart-broll
-- **Job:** AI generation and B-roll (paid APIs: ask first)
-- **Source:** krusemediallc/video-editor-agent
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/openart-broll/` (1 files, SKILL.md 101 lines)
+### openmotion
+- **Job:** Other
+- **Source:** nexu-io/openmotion
+- **Licence:** licensed
+- **Folder:** `.claude/skills/openmotion/` (1 files, SKILL.md 46 lines)
 
-GENERATE B-roll, talking-head clips, and screen-blend motion-graphic overlays for an edit through the OpenArt MCP (Seedance, Kling, Wan, Gemini Omni, Grok Imagine, Nano Banana and more) — identity-referenced talking heads from a reference video, product/scene beats, and flat-black overlay clips generated per spoken line. Use when an edit needs generated footage or overlays and the OpenArt MCP is connected ("openart", "seedance", "generate an overlay/b-roll clip", "AI clip of me saying X"). NOT for capturing real websites (broll-capture), Arcads-backed generation (arcads-broll), or hand-authored composition cards (branded-ad-edit).
+Create and edit videos with OpenMotion, recreate a reference video, or adapt an editable template. Connect to the OpenMotion Cloud Streamable HTTP MCP service and complete OAuth 2.1 login and onboarding when missing, then continue through the matching production workflow. Use for OpenMotion setup and first use; an already-selected specialist continues directly. Repository development does not trigger video production.
+
+### openmotion-design
+- **Job:** Motion principles, art direction and critique
+- **Source:** nexu-io/openmotion
+- **Licence:** licensed
+- **Folder:** `.claude/skills/openmotion-design/` (6 files, SKILL.md 45 lines)
+
+- Create, revise, version, annotate, import and export HTML Design Studio projects (interactive web/app prototypes, 16:9 slide decks with speaker notes, print-ready documents, website clones, data-backed live artifacts and WebGL2 experiences) through openmotion_design_catalog, openmotion_design_project, openmotion_design_edit and openmotion_design_comments. OpenMotion runs no internal design agent: external Agents author and iterate over MCP while Design Studio previews, annotates and exports.
+
+### openmotion-director
+- **Job:** Other
+- **Source:** nexu-io/openmotion
+- **Licence:** licensed
+- **Folder:** `.claude/skills/openmotion-director/` (7 files, SKILL.md 69 lines)
+
+Plan and create original motion videos and motion graphics with OpenMotion, including esports recaps, explainers, product demos, and brand films, or first planning how a video should be presented. Also use for narrative, motion, or sound redesign and creative review. Execute established edits/exports with openmotion-production, editable templates with openmotion-template-to-video, reference reconstruction with openmotion-recreate, and reusable templates with openmotion-video-to-template. Repository development does not trigger video production.
+
+### openmotion-game
+- **Job:** Other
+- **Source:** nexu-io/openmotion
+- **Licence:** licensed
+- **Folder:** `.claude/skills/openmotion-game/` (16 files, SKILL.md 38 lines)
+
+Build, remix, validate and locally publish playable browser games through the OpenMotion game tools, including deterministic server-authoritative multiplayer rooms and a consistent art direction.
+
+### openmotion-media
+- **Job:** Other
+- **Source:** nexu-io/openmotion
+- **Licence:** licensed
+- **Folder:** `.claude/skills/openmotion-media/` (13 files, SKILL.md 44 lines)
+
+- Generate, poll and inspect individual image, video, speech or music assets through openmotion_assets_use after openmotion_media_use discovery (configured Atlas Cloud, fal.ai, WaveSpeedAI or OpenDesign Cloud BYOK providers, or a signed-in OpenDesign account), either when delegated by an OpenMotion film workflow or for a standalone asset-generation request. Native-only tasks with no new speech or music stay outside generation unless explicitly requested. Not a whole-film entry point: creating, recreating, templating, editing or exporting a whole video belongs to the OpenMotion video entries.
+
+### openmotion-production
+- **Job:** Launch, product, ad and promo films
+- **Source:** nexu-io/openmotion
+- **Licence:** licensed
+- **Folder:** `.claude/skills/openmotion-production/` (18 files, SKILL.md 50 lines)
+
+Execute local edits, asset or audio replacements, previews, technical troubleshooting, exports, and delivery on an existing OpenMotion project under established creative decisions. Use openmotion-director for narrative, motion, or audiovisual redesign; openmotion-template-to-video for existing templates; openmotion-recreate for recreating a reference video; and openmotion-video-to-template for reusable templates. Repository development and documentation maintenance do not trigger video production.
+
+### openmotion-recreate
+- **Job:** Other
+- **Source:** nexu-io/openmotion
+- **Licence:** licensed
+- **Folder:** `.claude/skills/openmotion-recreate/` (12 files, SKILL.md 93 lines, with scripts/tools)
+
+- Recreate a reference video (a link or file) as the user's own film with OpenMotion: rebuild it as an editable OpenMotion project and hand it over open in the editor, keeping the original content or swapping in the user's copy, brand and assets. This includes small edits to the user's own finished video when no editable project for it exists. "Make one like this" and "I want this feel" both count as recreation. In a workspace with the user's product material, a bare link alone means "make one like this for us". References that also contain portraits, product photography, live-action or AI footage, narration or music are in scope: those parts use configured media generation while the structure stays editable. Not for only analysing or discussing a video. Use openmotion-director when the reference is only inspiration for an original film, openmotion-template-to-video for an existing template, openmotion-production for edits to an existing editable OpenMotion project, and openmotion-video-to-template for a reusable template package.
+
+### openmotion-template-to-video
+- **Job:** Other
+- **Source:** nexu-io/openmotion
+- **Licence:** licensed
+- **Folder:** `.claude/skills/openmotion-template-to-video/` (8 files, SKILL.md 78 lines, with scripts/tools)
+
+Browse, compare and recommend OpenMotion catalog templates with a visible library preview, or make a video from an existing editable template, project folder, ZIP or selected gallery source. Preserve agreed motion and content; resume existing work. Video-only references use openmotion-recreate; reusable template production uses openmotion-video-to-template.
+
+### openmotion-video-to-template
+- **Job:** End-to-end motion-graphics video pipelines
+- **Source:** nexu-io/openmotion
+- **Licence:** licensed
+- **Folder:** `.claude/skills/openmotion-video-to-template/` (6 files, SKILL.md 46 lines)
+
+Rebuild a reference video (pure motion graphics or mixed media with products, people, or audio) into a reusable editable OpenMotion template with source files, assets, preview, editing guide, and folder or ZIP delivery. Use only when a reusable template is requested; use openmotion-recreate for a single film recreation, openmotion-template-to-video for adapting an existing template, and openmotion-director for original videos.
 
 ### orbit-card
 - **Job:** Web, SVG, Lottie and code animation
@@ -1562,7 +1482,7 @@ AI image editing prompting patterns for Qwen-Image (Qwen-Image-Edit-2511 by defa
 - **Job:** Sound, music and audio QA
 - **Source:** installed before the manifest (see CLAUDE.md)
 - **Licence:** see the skill folder
-- **Folder:** `.claude/skills/real-sfx/` (1945 files, SKILL.md 498 lines, with scripts/tools)
+- **Folder:** `.claude/skills/real-sfx/` (1944 files, SKILL.md 498 lines, with scripts/tools)
 
 Sound design for motion videos with REAL recorded sounds from the user's own libraries (a sorted main pack of whooshes, hits, risers, pops, chimes, keystrokes, foley, ambiences plus fallback libraries) and UI cues from uisfx, never synthesized. Finds the moments from the project's own cue list or from the synthesizer script that makes its sound, from a HyperFrames composition, from a screen recording (regions: typing, toasts, scrolls, clicks) or from the picture itself, picks and processes the sounds, places them on the exact frame at the level the author's own sounds had, keeps the music and voice, takes a synthesized layer baked into the render OUT instead of doubling it, and returns a new MP4, a separate SFX WAV track, a cue report and a self-critique scoreboard. Use whenever the user asks to add sound effects or SFX, sound-design, "озвучь", "добавь звуки", "сфх", whoosh/hit/riser/click/typing sounds, UI sounds, to replace synthesized or generated sounds with real ones, or to make a motion graphic, promo, explainer, UI animation, screencast, HyperFrames render, After Effects or Premiere project sound better, or complains the sound is synthetic, generic or out of sync, even if they do not say "skill" or name a library.
 
@@ -1578,17 +1498,9 @@ Build premium, realistic soundtracks for code-made videos and animations from re
 - **Job:** Copy and clone a reference
 - **Source:** NiazMorshed2007/reanimate
 - **Licence:** licensed
-- **Folder:** `.claude/skills/reanimate/` (439 files, SKILL.md 105 lines, with scripts/tools)
+- **Folder:** `.claude/skills/reanimate/` (19 files, SKILL.md 105 lines, with scripts/tools)
 
 Clone a section, widget, page or animation from any reference (a live website URL, a screen recording, an mp4/mov/webm, a gif, a Lottie file, a prototype export) frame by frame into the user's own codebase, then record the clone and verify it against the reference frame by frame, iterating until timing, easing, sequence and layout match. Use whenever the user wants to clone, copy, replicate, recreate, reverse-engineer, port or "steal" a hero, section, widget, marquee, carousel, hover effect, page transition, loader, scroll animation or interaction from a site or video, says "make it look/feel/move like this", "same animation as", "match this exactly", or hands over a gif/video and asks to build it, including when they also want to add their own content, colours or extra features on top, or only want part of the reference (one section, one widget, a few seconds). Covers canvas, WebGL, WebGPU and three.js / 3D scenes (shaders, particles, globes, glTF models) as well as CSS and JS motion. Pixel-level matching of fonts, colours and spacing is done only when they ask for it.
-
-### recap-video
-- **Job:** Launch, product, ad and promo films
-- **Source:** krusemediallc/video-editor-agent
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/recap-video/` (8 files, SKILL.md 131 lines, with scripts/tools)
-
-- Edit an event, conference, summit, trip, or behind-the-scenes recap from spoken takes and supplied B-roll. Choose the strongest take for each line, remove pauses and restarts, match footage to the narration, mix full-screen and split layouts, add captions and selective graphics, then render, verify and revise. Use for "recap video", "event recap", or "edit this summit like this reference"; not for a text summary or a product screen-demo edit.
 
 ### reel-editor
 - **Job:** Talking-head and short-form reel editing
@@ -1613,22 +1525,6 @@ Turn any horizontal or square motion video into a 1080 x 1920 Instagram Reel or 
 - **Folder:** `.claude/skills/reel-from-donor/` (5 files, SKILL.md 316 lines)
 
 - Превращает полезный разговорный Reels, Short или TikTok в авторский Reels с живыми, конкретными карточками: сначала разбирает донорский материал и проверяет факты, сначала предлагает готовый стиль, уникальный Creative Motion или монтаж по референсу, согласует CTA, дизайн и формат, затем показывает тексты карточек и лишь после утверждения создаёт анимацию и монтаж. Используй, когда пользователь даёт ссылку, видео или транскрипт чужого ролика и просит адаптировать, переделать, разобрать в карточки, сделать лайфхаки или ролик по донору.
-
-### reel-recut
-- **Job:** Talking-head and short-form reel editing
-- **Source:** krusemediallc/video-editor-agent
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/reel-recut/` (10 files, SKILL.md 200 lines, with scripts/tools)
-
-- Recut a raw vertical talking-head reel into a finished short-form edit: a persistent title banner, word-synced karaoke captions, callout boxes for asides and comment-keyword CTAs, and tight silence-cut "talking over myself" pacing — all described in ONE JSON spec and rendered deterministically. Use when the user supplies a talking-head video and wants it edited, styled, or "made to match my other videos / this reference reel" — including "add my captions", "put the banner on it", "tighten the cuts / make it punchier", "cut the dead air", "add a callout when I say X", or "fix the part where I trip over my words". Also use to revise a reel-recut edit (change banner text, add/move a callout, remove a stumble, re-time captions), and for a graphics-free raw cut (pacing only) on brand-deal footage a client's editor will finish. Not for plain subtitles on untouched footage (embedded-captions), overlay graphic cards with the clip untouched (talking-head-recut), or a fully branded motion-graphics ad (branded-ad-edit).
-
-### reel-style-clone
-- **Job:** Talking-head and short-form reel editing
-- **Source:** krusemediallc/video-editor-agent
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/reel-style-clone/` (2 files, SKILL.md 144 lines)
-
-- Reverse-engineer a reference reel's editing style frame-by-frame into a replicable STYLE GUIDE plus per-line BUILD DIRECTIVES, then apply that style to the user's own footage. Use whenever someone hands over (or points at) an existing short-form video and says "edit mine like this", "clone this editing style", "match this reel", "why does this edit feel so good — copy it", "break down how this video is edited", "steal this creator's style", or "make my video look like [reference]". The output is analysis + a build plan, not a rendered video — the actual edit is built by branded-ad-edit (or reel-recut for the simple banner/caption look) from the directives this skill produces. Not for cloning a STATIC image ad (image-ad-clone), plain subtitles (embedded-captions), or an edit with no reference to match.
 
 ### reel-turnkey
 - **Job:** Talking-head and short-form reel editing
@@ -1666,7 +1562,7 @@ Animation components and utilities for Remotion video projects. Use when buildin
 - **Job:** Footage editing: cuts, ffmpeg, scenes, beat sync
 - **Source:** kajisho5/remotion-ffmpeg-skill
 - **Licence:** licensed
-- **Folder:** `.claude/skills/remotion-ffmpeg-skill/` (76 files, SKILL.md 89 lines, with scripts/tools)
+- **Folder:** `.claude/skills/remotion-ffmpeg-skill/` (75 files, SKILL.md 89 lines, with scripts/tools)
 
 Make motion graphics on real footage with Remotion, driven by measurements from ffmpeg-skill: animated captions timed from an SRT/VTT file, automatic jump cuts that drop the silences ffmpeg-skill measured (with punch-in zooms and captions re-timed), and motion that hits on measured audio peaks and scene cuts. Every composition takes its length, fps and frame size from the probed source; every render is verified (frame count, fps, size, audio) and inspected with a contact sheet, then delivered through ffmpeg-skill templates (YouTube, Reels, TikTok, Shorts, X) and its compliance check. Use this skill when the user wants Remotion, React video, motion graphics, animated captions or titles over a video, jump cuts / silence removal with motion, audio-reactive or beat-synced graphics, or a programmatic video built from a real recording -- even when they do not say "Remotion". Needs Node.js and ffmpeg-skill; local, no API keys.
 
@@ -1814,14 +1710,6 @@ Create an AI talking head from the user's own photos plus a voice sample, or fro
 
 Add b-roll motion graphics to a talking-head video. Transcribes the recording with word timings, decides line by line when the speaker is shown, when a graphic is laid over them and when a full-frame graphic covers them, draws each graphic from what is actually said (numbers, comparisons, steps, key words) in JavaScript on a canvas, and renders the finished MP4 with the original sound, plus the b-roll alone with alpha for an editor. Use when someone has a recording of a person talking to camera (a talking head, a spoken explainer, a course lesson, an ad read, a podcast clip) and wants it more engaging to watch, wants b-roll, or wants motion graphics added to it.
 
-### talking-head-image-overlays
-- **Job:** Talking-head and short-form reel editing
-- **Source:** krusemediallc/video-editor-agent
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/talking-head-image-overlays/` (5 files, SKILL.md 115 lines, with scripts/tools)
-
-- Edit a talking-head video in the "uncut take + stacked image overlays" style: ONE continuous take that is never cut, with the entire sense of pace carried by hard-cut overlays landing on content nouns — a short serif title plate, found-footage rectangles above the eyeline, opaque full-frame skeleton-UI cards, raw prompt text on black, word-by-word karaoke captions, and a CTA banner that arrives early and never leaves. Use when someone says "edit this like that reel where images pop up while he talks", "add image overlays to my talking head", "make the cards that build themselves", "that style where a graphic appears on every keyword", "uncut talking head with graphics", or hands over a reference reel in this style. Also use to add a single act of it (just the cards, just the inserts) to existing footage. NOT for plain subtitles (embedded-captions), a banner + karaoke reel (reel-recut), unbranded overlay cards on untouched footage (talking-head-recut), or a fully branded motion-graphics ad (branded-ad-edit).
-
 ### talking-head-recut
 - **Job:** Talking-head and short-form reel editing
 - **Source:** installed before the manifest (see CLAUDE.md)
@@ -1837,14 +1725,6 @@ Package an existing talking-head / interview / podcast video with timed, designe
 - **Folder:** `.claude/skills/ten-styles-reel/` (1 files, SKILL.md 94 lines)
 
 One 5-second shot drawn in ten art styles (Madhubani, Ink Wash, Shadow Puppet, Paper Cut-out, Stained Glass, Anime, Warli, Blueprint, Ukiyo-e, Pahari Miniature), each a canvas animation that is a pure function of time, then cut into a ~26 s 9:16 listicle reel (title, numbered list, card wiping every 2 s, comment CTA, voiceover). Use when the user asks for "10 animation styles", "same shot in different art styles", "Jatayu / Pushpak Viman reel", "Indian folk art styles animation", a style-showcase or "comment X for the prompts" reel, or any one of these ten looks on its own.
-
-### tenfold-video-edit
-- **Job:** Talking-head and short-form reel editing
-- **Source:** tenfoldmarc/video-edit-skill
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/tenfold-video-edit/` (43 files, SKILL.md 169 lines, with scripts/tools)
-
-Turns raw 9:16 talking-head clips into a finished, premium Instagram reel end to end: picks the cleanest take of every line across your clips, cuts dead air, punches in from 4K, cuts you out of the background for words behind your head, applies one of three designed looks (bold kinetic words, cool girl, cool dude), builds animated UI inserts with parallel sub-agents, adds subtle sound design, and checks every cut frame by frame inside the Reels safe zone. Trigger with /video-edit or phrases like 'edit these clips', 'I dropped clips in my downloads', 'cut this into a reel', 'make this reel look fire'.
 
 ### terminal-inserts
 - **Job:** Captions, kinetic type and titles
@@ -1934,14 +1814,6 @@ Visual design for videos - colour by act, type scale, chart and layout rules for
 
 Direct, build and verify short videos that are written as code and rendered frame by frame (HTML/Canvas/SVG/Three.js, GSAP or Remotion → MP4 or a live page). Covers motion graphics, product launch films, promos, explainers, kinetic typography, data stories, lyric and music videos, character and illustrated shorts, animated loops and social reels. Use this skill whenever someone asks to make, animate, storyboard, prompt for, review or fix a video, trailer, reel, intro, launch film, animated explainer or "motion graphics", even from a one-line request like "make a 15s video for my app" that never mentions code. Also use it when an existing coded video feels slow, out of sync, hard to read, or like generic AI output. It does not cover editing live-action footage or prompting pixel video models, though its story and timing principles still apply to those.
 
-### video-edit-pipeline
-- **Job:** Talking-head and short-form reel editing
-- **Source:** krusemediallc/video-editor-agent
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/video-edit-pipeline/` (2 files, SKILL.md 320 lines)
-
-MASTER orchestration skill for producing a finished short-form video from raw talking-head footage. Use for ANY request to edit, produce, recut, or "make an ad/reel out of" talking-head footage — with or without a style reference — including "edit this video", "edit this like the reference reel", "turn this clip into a finished reel", "do the full edit", "make this look like their winning ads", or a revision request on a previously delivered edit. It routes every stage to the right specialist skill (reel-style-clone, branded-ad-edit, reel-recut, arcads-video-edit, recap-video, talking-head-image-overlays, hook-splitter, edits-hook-overlay, sound-design, ai-audio-sound-design, video-qa, video-review-canvas, edl-tighten, hook-variations, naming-convention, capcut-export) and owns the intake → style → edit → QA → deliver → revise loop end to end. Do NOT use for plain captions on untouched footage or single generated clips.
-
 ### video-motion-craft
 - **Job:** End-to-end motion-graphics video pipelines
 - **Source:** vibegameengine/video-motion-craft
@@ -1957,22 +1829,6 @@ Create and edit video with cinematic motion — Remotion (React video) for motio
 - **Folder:** `.claude/skills/video-production/` (7 files, SKILL.md 148 lines, with scripts/tools)
 
 End-to-end narrated video production with research, source extraction, storyboard/script, Manim/ffmpeg visuals, TTS voiceover, QC, archival backups, and optional local/Tailscale hosting. Use when the user asks to make, create, generate, render, or produce a video, explainer, paper walkthrough, product demo, briefing, daily summary video, Manim animation, or narrated presentation.
-
-### video-qa
-- **Job:** Delivery, export and QA
-- **Source:** krusemediallc/video-editor-agent
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/video-qa/` (8 files, SKILL.md 273 lines, with scripts/tools)
-
-- Four-layer QA for a rendered video edit — run it on any .mp4/.mov you or a pipeline just produced. Use when asked to QA / check / verify / audit a render or export, hunt clipped words, duplicate dialogue at cuts, dead air, splice clicks, black / frozen / flash frames, loudness (LUFS) or clipping problems, confirm a fix after a re-render, or build an inspection packet (contact sheet + waveform + transcript) for a suspect timestamp. L1 = ffmpeg/ffprobe technical checks, L2 = transcript edit-boundary checks mapped through the EDL, LF = optional per-frame rule checks (text in the platform-UI zones of a vertical video, a graphic covering a face, likeness against a reference photo for AI clones), L3 = optional Gemini watch+listen pass on a 480p proxy, L4 = targeted inspection packets. Needs only ffmpeg/ffprobe; whisper, TYPESAFE_API_KEY and GEMINI_API_KEY unlock the deeper layers.
-
-### video-review-canvas
-- **Job:** Delivery, export and QA
-- **Source:** krusemediallc/video-editor-agent
-- **Licence:** no licence: local use only, git-ignored
-- **Folder:** `.claude/skills/video-review-canvas/` (9 files, SKILL.md 296 lines, with scripts/tools)
-
-Publish a finished (or draft) video cut to a frame.io-style review canvas on here.now — a player with a frame-accurate scrubber, persistent timeline notes, version comparison, replies, resolution and evidence, and a clickable beat map — then read those notes back before the next cut. Use this to DELIVER any video edit for review: reel recuts, brand-deal edits, motion-graphics ads, carousel videos, YouTube cuts, sizzle reels. Trigger whenever a cut is ready to show, or on "send me the video", "put this on a canvas", "let me leave notes on the timeline", "frame.io style", "get me a link to review this", "publish the new version", or "what notes did I leave?" — even if the canvas is never named. Delivering a cut as a bare file attachment or a local preview link instead of a canvas link is the failure this skill exists to prevent. NOT for image or slide galleries (plain here-now publish), and not for making the video itself (branded-ad-edit / hyperframes).
 
 ### video-shotcraft
 - **Job:** End-to-end motion-graphics video pipelines

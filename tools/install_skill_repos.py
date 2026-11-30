@@ -67,6 +67,13 @@ REPOS = [  # (owner/repo, commit, prefix, licensed)
     ("dev-isaacmello/extreme-motion-design", "5ae5883", "emd", True, None, {"sparse": ["/skills/", "/LICENSE"]}),
     ("adunext/adu-motion-video", "4ae737a", "adu", True, None, {"sparse": ["/*", "!/assets/demos/", "!/assets/tutorials/", "!/assets/cover.*"]}),
     ("av/remotion-bits", "de35fda", "rbits", True, {"remotion-bits"}, {"sparse": ["/skills/", "/LICENSE*", "/package.json"]}),   # MIT per package.json
+    # Nov 30 2026: OpenMotion (Apache-2.0), agentic studio that recreates reference videos as editable HTML projects. Full clone:
+    # its local Studio/MCP runtime runs from it (npm ci && npm run build:studio && npm start). Only the 9 core skills under
+    # skills/ are installed; the 104 template-style skills in library/skills/ stay in the clone for reference.
+    ("nexu-io/openmotion", "ff8f564", "openmotion", True, None, {"skills_under": "skills/",
+        "note": "OpenMotion's clone is `tools/skill-repos/nexu-io_openmotion` (local Studio + MCP: `npm start` there). In this repo, use the "
+                "local runtime by default. The Cloud MCP / OAuth route below uploads media to OpenMotion's servers, and its GPT Image / "
+                "Seedance / Suno / Eleven routes are paid: ask the user first. House rules (sound pipeline, captions, One Loop brief) still win."}),
     ("BayramAnnakov/remotion-video-director", "c16a3a0", "bayram", True, None, {"sparse": ["/*", "!/promo.*"]}),   # MIT per README
     ("Aaryan-Kapoor/video-production-skill", "662738c", "aaryan", True, None, {"sparse": ["/skills/", "/LICENSE"]}),
     ("arthurkatcher/explainer-video", "833c20e", "arthur", False, None, {"sparse": ["/*"]}),
