@@ -107,21 +107,23 @@ for R in $REELS; do case $R in
   # v3 uses MVI_0960 ('before' teeth) -> MVI_0961 ('after' teeth), shot from the same chair: in 0960 she reaches over and puts her
   # right hand on the laptop's top corner (rises 2.62 s, lands 3.10-3.13 s); 0961 opens on exactly that pose (hand on the corner,
   # left hand at the instruments), holds, gestures to the screen (1.75-2.25 s) and turns back to her instruments.
-  # Cut on the touch: 0960 from 0.263 s so the hand lifts at 2.36 s (reference: 2.33 s) and lands on the cut (2.867 s).
-  # 0961 is warped onto 0960's framing (ECC affine on room + doctor, screen masked; cc 0.928), and the colour blooms out of her
-  # fingertip on the laptop corner in 0.3 s. The screen keeps a neutral grade so the 'after' teeth stay white.
-  P1="scale=w='1080*1.1*(1+0.035*t/2.867)':h='1920*1.1*(1+0.035*t/2.867)':eval=frame:flags=lanczos,crop=1080:1920:(iw-1080)/2:(ih-1920)/2"
-  P2="scale=w='1080*1.1*(1.035+0.035*t/2.867)':h='1920*1.1*(1.035+0.035*t/2.867)':eval=frame:flags=lanczos,crop=1080:1920:(iw-1080)/2:(ih-1920)/2"
-  ffmpeg -nostdin -v error -y -ss 0.263 -i $F/MVI_0960.MP4 -an -vf "transpose=2,fps=$FPS,trim=duration=2.867,setpts=PTS-STARTPTS,format=yuv420p10le,hqdn3d=2:1.5:5:4,$BW,$P1,cas=0.45,setsar=1" \
+  # Cut on the touch: 0960 from 0.263 s so the hand lifts at 2.36 s (reference: 2.33 s) and lands on the cut (2.867 s); 0961 from 0.05 s.
+  # v3.1 (user): the cut still jumped (about 18 px sideways, the handheld drift turned from up-right to down) and the warm grade
+  # brightened the picture from luma 47 to 69 as it bloomed in, which read as a flicker. Now:
+  #  - both takes are locked to ONE still camera, the 0960 frame at the touch (tools_r3.py stab: ECC on the background, the
+  #    doctor and the screen masked), so nothing moves across the cut but her; one slow push (1.16x -> 1.24x) runs through both, inside the same warp
+  #    (the old ffmpeg scale+crop push slid off-centre: crop keeps its first-frame offset, about 22/39 px by the cut).
+  #  - the colour is the camera's own (a light clean-up only, no tint), and the 'before' is that same picture in B&W, so its
+  #    exposure is identical and the only thing that changes at the touch is the colour coming back, out of her fingertip.
+  python3 tools_r3.py stab $F out/r3_s1_stab.mp4 out/r3_s2_stab.mp4
+  NAT="hqdn3d=2:1.5:5:4,eq=contrast=1.05:gamma=0.98:saturation=1.06,vignette=angle=PI/5"
+  ffmpeg -nostdin -v error -y -i out/r3_s1_stab.mp4 -vf "fps=$FPS,setpts=PTS-STARTPTS,format=yuv420p10le,$NAT,hue=s=0,cas=0.4,setsar=1" \
     -c:v libx264 -crf 8 -preset fast -pix_fmt yuv420p10le -profile:v high10 out/r3_s1.mp4
-  python3 tools_r3.py screenmask out/r3_screenmask.png
-  python3 tools_r3.py warp $F/MVI_0961.MP4 out/r3_0961_warp.mp4 0.05 2.7
-  NEUTRAL="eq=contrast=1.06:brightness=0.035:gamma=1.08:saturation=0.97,vignette=angle=PI/4.5"
-  RING="geq=r='255*clip((2300*pow(min(T/0.3\,1)\,1.25)-hypot(X-820\,Y-1010))/240\,0\,1)':g='255*clip((2300*pow(min(T/0.3\,1)\,1.25)-hypot(X-820\,Y-1010))/240\,0\,1)':b='255*clip((2300*pow(min(T/0.3\,1)\,1.25)-hypot(X-820\,Y-1010))/240\,0\,1)'"
-  ffmpeg -nostdin -v error -y -i out/r3_0961_warp.mp4 -loop 1 -i out/r3_screenmask.png -f lavfi -i "color=c=black:s=1080x1920:r=$FPS:d=2.6,format=gbrp" -filter_complex \
-    "[0:v]fps=$FPS,trim=duration=2.6,setpts=PTS-STARTPTS,format=yuv420p10le,hqdn3d=2:1.5:5:4,split=3[a][b][c];
-     [a]$WARM,format=gbrp[w];[b]$NEUTRAL,format=gbrp[n];[1:v]format=gray,scale=1080:1920,format=gbrp,trim=duration=2.6,setpts=PTS-STARTPTS[sm];
-     [w][n][sm]maskedmerge[col];[c]$BW,format=gbrp[bw];[2:v]$RING,format=gbrp[rm];[bw][col][rm]maskedmerge,format=yuv420p10le,$P2,cas=0.45,setsar=1[v]" \
+  # colour reveal: a soft circle (400 px feather) grows from her fingertip on the laptop corner (820,1010), eased out over 0.45 s
+  RR="2300*(1-pow(1-min(T/0.45\,1)\,2))"; RV="255*clip(($RR-hypot(X-820\,Y-1010))/400\,0\,1)"
+  ffmpeg -nostdin -v error -y -i out/r3_s2_stab.mp4 -f lavfi -i "color=c=black:s=1080x1920:r=$FPS:d=2.6,format=gbrp" -filter_complex \
+    "[0:v]fps=$FPS,trim=duration=2.6,setpts=PTS-STARTPTS,format=yuv420p10le,$NAT,split=2[a][c];[a]format=gbrp[col];[c]hue=s=0,format=gbrp[bw];
+     [1:v]geq=r='$RV':g='$RV':b='$RV',format=gbrp[rm];[bw][col][rm]maskedmerge,format=yuv420p10le,cas=0.4,setsar=1[v]" \
     -map "[v]" -c:v libx264 -crf 8 -preset fast -pix_fmt yuv420p10le -profile:v high10 out/r3_s2.mp4
   join out/r3_pic.mp4 out/r3_s{1,2}.mp4
   endcard out/r3_pic.mp4 out/r3_full.mp4

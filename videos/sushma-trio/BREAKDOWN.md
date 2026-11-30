@@ -389,3 +389,22 @@ Intermediates are CRF 8 (10-bit). The MASTER is CRF 12 and the share copy CRF 18
   | BOOK AN APPOINTMENT lands (+1.12 s) | chime | −7.5 dBFS |
 
 - Masters measure −13.8 / −13.8 / −12.2 LUFS (R1 / R2 / R3), −1.5 dBTP.
+
+## v3.1: Smile Swap continuity and natural colour (the user's notes, 1 Dec)
+
+**What was wrong at the touch (measured on v3):**
+- **Camera jump.** The picture jumped about 18 px sideways on the cut frame.
+- **Drift flipped.** The handheld drift turned from up-right before the cut to down after it.
+- **Flicker.** The warm grade lifted mean brightness from 47 to 69 (out of 255) as it bloomed in.
+- **Root cause of the jump.** The push was done with ffmpeg `scale` (per-frame size) + `crop`, and `crop` keeps its first-frame offset. So the "before" push slid about 22 px and 39 px off-centre by the cut, while the "after" shot started centred. v2 had the same bug.
+
+**Fix:**
+- **One still camera.** Both takes are locked to the 0960 frame at the touch (`tools_r3.py stab`).
+  - Each frame is aligned by ECC (affine) on the background only: walls, ceiling, AC and the chair in front. The doctor and the screen are masked.
+  - The fits are smoothed over 5 frames.
+  - The "after" take is then snapped onto the "before" take's last frame.
+  - Frame-to-frame motion across the cut now matches the push on either side (about 1.5 px per frame, scale 1.001), apart from a residual of under 1% and a few px. In a blend of the two frames, walls, AC and chair overlay exactly.
+- **One push.** The slow push (1.16× → 1.24×, centred, running through both takes) is built into the same warp: one resample per frame, no crop drift. No replicated edges in any frame.
+- **Colour.** The "after" is the camera's own colour, with only a light clean-up (denoise, contrast 1.05, saturation 1.06, soft vignette) and no tint. The "before" is the same picture in B&W.
+  - Brightness holds at 87 → 85 across the reveal; only saturation changes (0 → 56).
+  - The colour comes back from her fingertip on the laptop corner: a soft circle with a 400 px feather, eased out over 0.45 s.
