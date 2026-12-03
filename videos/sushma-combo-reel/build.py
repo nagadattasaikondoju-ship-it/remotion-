@@ -77,12 +77,12 @@ FULL = [
     (0.290, '0998', 2.0, 1.0, 1.05, .5, .45), (0.540, '0986', 1.5, 1.0, 1.0, .5, .5),
     # 0.80-1.89 black (the reference's breath)
     # the tour on the second hit (1.89 s), one shot per half-beat: outside -> door -> inside -> the rooms
-    (1.890, '0901', 2.0, 1.0, 1.35, .5, .22), (2.125, '0910', 6.6, 1.0, 1.25, .5, .45), (2.345, '0914', 3.0, 1.0, 1.0, .5, .5),
+    (1.890, '0901', 2.0, 1.0, 1.6, .5, .08), (2.125, '0910', 6.6, 1.0, 1.25, .5, .45), (2.345, '0914', 3.0, 1.0, 1.0, .5, .5),
     (2.578, '0916', 2.0, 1.0, 1.0, .5, .5), (2.810, '0941', 1.0, 1.0, 1.05, .5, .5), (3.030, '0942', 3.0, 1.0, 1.1, .5, .55),
     (3.251, '0925', 1.5, 1.0, 1.0, .5, .5), (3.470, '0937', 1.0, 1.0, 1.05, .5, .5),
     # 3.67-8.67 the bento grids A, B, C (below)
     # every second beat: the operatories
-    (8.670, '0929', 1.0, 0.75, 1.0, .5, .5), (9.497, '0948', 10.5, 0.75, 1.0, .5, .5), (10.379, '0946', 0.6, 1.0, 1.0, .5, .5),
+    (8.670, '0929', 1.0, 0.75, 1.0, .5, .5), (9.497, '0932', 1.0, 0.75, 1.0, .5, .5), (10.379, '0946', 0.6, 1.0, 1.0, .5, .5),
     # 10.80 the drop again: grids D, E (below); then the work, one shot per two beats, slow motion from the 60p source
     (7.25 + D, '0975', 0.5, 0.75, 1.05, .5, .55), (8.15 + D, '0977', 0.6, 0.75, 1.15, .5, .62),
     (9.03 + D, '0926', 0.8, 0.75, 1.0, .5, .5), (9.91 + D, '0939', 0.6, 0.75, 1.05, .5, .5),
@@ -91,9 +91,13 @@ FULL = [
     (12.58 + D, '1005', 1.5, 1.0, 1.05, .5, .5), (13.47 + D, '0957', 35.0, 0.75, 1.08, .5, .42),
     # the slow close: the glove on the handpieces, then the light settling on the empty chair (the approved ending shot)
     (14.44 + D, '1003', 0.86, 0.6, 1.05, .5, .5), (15.32 + D, '0991', 3.6, 1.2, 1.08, .5, .62),
+    # v2.1 (user: "end card only 2-3 s, fill it with more good shots of the whole clinic"): the reference's logo hit
+    # (16.585 + D) now opens a slow walk through the bright clinic, one shot per two beats, until the card on the beat at 27.23
+    (16.59 + D, '0948', 10.2, 0.6, 1.0, .5, .5), (17.47 + D, '0941', 0.8, 0.6, 1.05, .5, .5),
+    (18.35 + D, '0944', 0.8, 0.6, 1.0, .5, .5), (19.23 + D, '0930', 0.8, 0.6, 1.0, .5, .5),
 ]
 BLACK = [(0.80, 1.89)]
-T_CARD = 16.50 + D                 # the reference's logo reveal, after the repeat -> our clinic card (30.0 s in all)
+T_CARD = 27.23                     # v2.1: the card on the beat at 27.23, 2.77 s to 30.0 (was 6.4 s)
 
 # bento layouts (x, y, w, h) on 1080x1920, measured off ref/design.mp4 (410x738: margins ~1.8 %, gutters ~2 %, radius ~3 % width)
 L, R_, CW = 20, 541, 519
@@ -153,14 +157,30 @@ def render():
     out = np.zeros((N, H, W, 3), np.uint8)
     # full shots
     starts = sorted([s[0] for s in FULL] + [b[0] for b in BLACK] + [b[1] for b in BENTO] + [T_CARD])
-    for (t0, clip, tin, sp, z, cx, cy) in FULL:
+    from concurrent.futures import ThreadPoolExecutor
+    def shot(sh):
+        t0, clip, tin, sp, z, cx, cy = sh
         t1 = min(x for x in starts if x > t0 + 1e-6); a, b = fi(t0), fi(t1); n = b - a
         fr = frames(clip, tin, n, sp)
         for k in range(n):
             out[a + k] = warp(fr[k], z * (1 + 0.04 * k / max(n - 1, 1)), cx, cy)
-        print(f'{t0:6.2f}-{t1:6.2f} {clip} @{tin} x{sp} ({n} f)')
-    # bento grids
-    for name, t0, t1, lay, tiles in BENTO:
+        print(f'{t0:6.2f}-{t1:6.2f} {clip} @{tin} x{sp} ({n} f)', flush=True)
+    with ThreadPoolExecutor(4) as ex:
+        list(ex.map(shot, FULL)); list(ex.map(lambda g: render_grid(out, g), BENTO))
+    # the white light-flashes between the grids
+    for f0, fm, f1 in FLASHES:
+        for k in range(fi(f0), fi(f1)):
+            t = k / FPS
+            u = (t - f0) / (fm - f0) if t < fm else 1 - (t - fm) / (f1 - fm)
+            u = np.clip(u, 0, 1); e = u * u * (3 - 2 * u)
+            f = out[k].astype(np.float32)
+            if e > 0.02: f = cv2.GaussianBlur(f, (0, 0), 1 + 38 * e)
+            out[k] = np.clip(f * (1 - 0.88 * e) + 255 * 0.88 * e, 0, 255).astype(np.uint8)
+    return out
+
+
+def render_grid(out, g):
+        name, t0, t1, lay, tiles = g
         a, b = fi(t0), fi(t1)
         canvas = np.zeros((b - a, H, W, 3), np.uint8)
         for key, (tpop, src) in tiles.items():
@@ -177,16 +197,6 @@ def render():
                     canvas[k - a, y:y + h, x:x + w] = (tile * m + canvas[k - a, y:y + h, x:x + w] * (1 - m)).astype(np.uint8)
             print(f'  bento {name} tile {key} pops {tpop}')
         out[a:b] = canvas
-    # the white light-flashes between the grids
-    for f0, fm, f1 in FLASHES:
-        for k in range(fi(f0), fi(f1)):
-            t = k / FPS
-            u = (t - f0) / (fm - f0) if t < fm else 1 - (t - fm) / (f1 - fm)
-            u = np.clip(u, 0, 1); e = u * u * (3 - 2 * u)
-            f = out[k].astype(np.float32)
-            if e > 0.02: f = cv2.GaussianBlur(f, (0, 0), 1 + 38 * e)
-            out[k] = np.clip(f * (1 - 0.88 * e) + 255 * 0.88 * e, 0, 255).astype(np.uint8)
-    return out
 
 
 def storyboard(path='out/storyboard.png'):
@@ -219,7 +229,7 @@ if __name__ == '__main__':
     if sys.argv[1:] == ['storyboard']: storyboard(); sys.exit()
     pic = render()
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                            '-vf', 'cas=0.35', '-c:v', 'libx264', '-crf', '4', '-preset', 'slow', '-pix_fmt', 'yuv444p', 'out/picture.mp4'], stdin=subprocess.PIPE)
+                            '-vf', 'cas=0.35', '-c:v', 'libx264', '-crf', '14' if os.environ.get('DRAFT') else '4', '-preset', 'veryfast' if os.environ.get('DRAFT') else 'slow', '-pix_fmt', 'yuv444p', 'out/picture.mp4'], stdin=subprocess.PIPE)
     for f in pic: enc.stdin.write(f.tobytes())
     enc.stdin.close(); enc.wait()
     print('out/picture.mp4', len(pic), 'frames', len(pic) / FPS, 's')

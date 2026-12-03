@@ -5,7 +5,7 @@
 # itself at 20.6 s under the card, as in the reference. Card: the same clinic end card as every Dr. Sushma reel, with its
 # usual three sounds (whoosh, logo pop, chime; real recordings, house library ids 56/65/61, placed by real-sfx).
 set -euo pipefail; cd "$(dirname "$0")"; REPO=$(cd ../.. && pwd); NP=$(npm root -g)
-FPS=30; D=7.12; TC=23.62; DUR=30.0; CARD=$(python3 -c "print(round($DUR-$TC,3))"); N=DrSushma_ClinicTour_BentoReel_30s_1080x1920_30fps
+FPS=30; D=7.12; TC=27.23; DUR=30.0; CARD=$(python3 -c "print(round($DUR-$TC,3))"); N=DrSushma_ClinicTour_BentoReel_30s_1080x1920_30fps
 [ -f out/picture.mp4 ] || python3 build.py
 # end card over the edit's last frame
 ffmpeg -nostdin -v error -y -sseof -0.04 -i out/picture.mp4 -frames:v 1 -update 1 endcard/out/last_frame.png
