@@ -273,3 +273,37 @@ Columns are condensed to what changes. Every time is in seconds of the reference
 | Lens and focal-length feel | Low–Medium | inferred from perspective |
 | Ramp curves of r3's whips | Medium | blur frames visible; exact easing not measurable at this resolution |
 | Our footage can match the references' production value | Medium | the space is clean and bright, but handheld; the simulated glides close most of the gap, a gimbal reshoot would close the rest |
+
+## v2 (3 Dec, after the previews)
+
+**User's notes:**
+- C's transitions don't look like the reference ("swap"). Make it calmer, more cinematic, and use more of the dark and light clips.
+- Drop the paper nameplate.
+- Show only Dr. Sushma's part of the building, not the pet clinic below.
+- B: shorten the closing door and get to the card sooner.
+- Master all three at the highest quality.
+
+**Ref 3's transition, re-measured at 30 fps:**
+
+| Cut | Outgoing shot, last frames | The cut | Incoming shot |
+|---|---|---|---|
+| 1.67 | The sign shot's own move speeds up over about 6 frames and drifts; motion blur only on the last 3 (1.57–1.63) | clean hard cut | the building, already moving slowly, decelerating; no blur |
+| 3.63 | The entrance push accelerates; 2 frames of strong zoom blur (3.57–3.60) | hard cut | the interior dolly, settling |
+| 5.63 | The operatory shot ramps; 3 blurred frames (5.50–5.60) | hard cut | holders, clean |
+
+- The picture never slides off-screen and there's no dissolve. My v1 whips translated the frame by 55% of its width, which is what read as a "swap".
+
+**Rebuilt as `ramp` (build.py, `render_shot`):**
+- **Outgoing shot:** its own footage time-ramps up to 4× over its last 7 frames, blending every source frame it skips (real motion blur from the shot's own movement). The push accelerates by +20% zoom (plus a 6% lateral drift for `rampL` / `rampR`), with zoom blur on the last 3 frames.
+- **Incoming shot:** arrives at 3× with +12% zoom and settles over 7 frames.
+- **The cut:** a clean hard cut between them.
+
+**C v2:**
+- **Intro:** the intro cuts sit on the reference's measured transition frames (1.67, 3.63, 5.63) and its accents (7.43, 9.20, 10.68, 12.19, 13.70, 15.05, 16.21). Every shot plays at 0.6× (calmer).
+  - signboard 0905 → building 0902, cropped to Dr. Sushma's floors and sign → etched glass door 0915 → operatory 0929 → reception 0941 → waiting 0916 → idol 0942 → basin room 0925 → handpiece holder 0933 → wide through the glass 0947 → instruments 0972
+- **The breath** (17.43): a slow pan across the operatory, 0931.
+- **Calm section:** water filling the cup 0993 (rack focus) → the light glides onto the chair 0990 → shade guide in its spotlight 1006 (rack) → gloved hand and instruments under the lamp 1002 → the mirror in silhouette 0980.
+- **After the bar edit:** the lamp ignites 0998 → the tooth model turns 1011 → Dr. Sushma at the lamp 0957 → glove on the handpieces 1003 → tooth model 1009 → the light settles on the chair 0991 → card at 31.60.
+- The nameplate (0910) is out.
+
+**B v2:** the closing door is 0.77 s (2 beats), so the card comes in on the beat at 15.74 and runs 3.46 s.
