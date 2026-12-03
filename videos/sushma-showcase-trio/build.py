@@ -72,11 +72,11 @@ REELS = {
     (11.10, '0926', 0.8, 0.75, 1.00, 1.06, .5, .5, 0, 0, 'airy', 'cut'),      # operatory, side angle
     (12.53, '0977', 0.4, 0.75, 1.15, 1.21, .5, .62, 0, 0, 'airy', 'cut'),     # instruments laid out
     (13.87, '0948', 10.4, 0.75, 1.00, 1.06, .5, .5, 0, 0, 'airy', 'cut'),    # through the door into the operatory
-    (14.93, '0915', 1.4, 0.55, 1.00, 1.08, .5, .5, 0, 0, 'airy', 'cut'),     # the etched glass door with the clinic's tooth logo
+    (14.93, '0915', 0.3, 0.55, 1.00, 1.08, .5, .5, 0, 0, 'airy', 'cut'),     # the etched glass door with the clinic's tooth logo
  ]),
  'B': dict(ref='r2', card=16.49, white=None, shots=[
     # ref 2: quiet intro (3 shots), a 2-3-frame stutter into the drop (4.40-5.17), then a cut every 2 beats (0.745 s)
-    (0.00, '0915', 1.6, 0.75, 1.00, 1.06, .5, .5, 0, 0, 'warm', 'cut'),      # looking in through the etched glass door
+    (0.00, '0915', 0.2, 0.75, 1.00, 1.06, .5, .5, 0, 0, 'warm', 'cut'),      # looking in through the etched glass door
     (1.63, '0941', 0.8, 0.75, 1.00, 1.06, .5, .5, -25, 0, 'warm', 'cut'),    # reception
     (3.20, '0910', 6.6, 0.75, 1.30, 1.36, .5, .45, 0, 0, 'warm', 'cut'),    # the nameplate (ref: logo wall)
     (4.40, '0942', 2.0, 1.0, 1.05, 1.05, .5, .55, 0, 0, 'warm', 'cut'), (4.47, '0916', 2.0, 1.0, 1.0, 1.0, .5, .5, 0, 0, 'warm', 'cut'),
@@ -103,7 +103,7 @@ REELS = {
     # intro (ref 0-17.4): shots joined by speed-ramp whips and push-throughs
     (0.00, '0905', 1.6, 0.75, 1.55, 1.70, .5, .30, 0, 0, 'ext', 'cut'),     # the clinic's signboard
     (1.60, '0902', 3.0, 0.75, 1.30, 1.40, .5, .25, 0, 0, 'ext', 'whipR'),   # the building, looking up
-    (3.50, '0915', 1.6, 0.75, 1.00, 1.12, .5, .5, 0, 0, 'teal', 'push'),    # through the etched glass door
+    (3.50, '0915', 0.1, 0.75, 1.00, 1.12, .5, .5, 0, 0, 'teal', 'push'),    # through the etched glass door
     (5.60, '0929', 1.0, 0.75, 1.00, 1.06, .5, .5, -30, 0, 'teal', 'push'),  # operatory
     (7.50, '0933', 2.0, 0.75, 1.05, 1.12, .5, .45, 0, 0, 'teal', 'whipL'),  # handpiece holder
     (9.00, '0919', 1.0, 0.75, 1.00, 1.05, .5, .5, 0, 0, 'teal', 'whipR'),   # reception desk
