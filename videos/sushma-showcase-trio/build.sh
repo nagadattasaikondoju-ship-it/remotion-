@@ -14,10 +14,10 @@ case $R in
 esac
 N=${NAME}_1080x1920_30fps; CARD=$(python3 -c "print(round($DUR-$TC,3))")
 [ -f out/${R}_picture.mp4 ] || python3 build.py $R
-mkdir -p endcard/out
-ffmpeg -nostdin -v error -y -sseof -0.04 -i out/${R}_picture.mp4 -frames:v 1 -update 1 endcard/out/last_frame.png
-(cd endcard && FPS=$FPS CARD_DUR=$CARD NODE_PATH=$NP node render.cjs | tail -1)
-ffmpeg -nostdin -v error -y -i out/${R}_picture.mp4 -i endcard/out/card.mp4 -filter_complex "[0:v]format=yuv444p,setpts=PTS-STARTPTS[a];[1:v]fps=$FPS,setpts=PTS-STARTPTS,format=yuv444p[b];[a][b]concat=n=2:v=1:a=0" \
+EC=out/endcard_$R; rm -rf "${EC:?}"; cp -r endcard $EC; mkdir -p $EC/out   # a copy per reel, so reels can render in parallel
+ffmpeg -nostdin -v error -y -sseof -0.04 -i out/${R}_picture.mp4 -frames:v 1 -update 1 $EC/out/last_frame.png
+(cd $EC && FPS=$FPS CARD_DUR=$CARD NODE_PATH=$NP node render.cjs | tail -1)
+ffmpeg -nostdin -v error -y -i out/${R}_picture.mp4 -i $EC/out/card.mp4 -filter_complex "[0:v]scale=1080:1920:flags=lanczos,format=yuv444p,setpts=PTS-STARTPTS[a];[1:v]fps=$FPS,setpts=PTS-STARTPTS,format=yuv444p[b];[a][b]concat=n=2:v=1:a=0" \
   -c:v libx264 -crf 4 -preset ${PRESET:-slow} -pix_fmt yuv444p out/${R}_full.mp4
 if [ "$MF" = SEAM ]; then
   ffmpeg -nostdin -v error -y -i ref/$REF.mp4 -filter_complex "[0:a]asplit[x][y];[x]atrim=0:25.6613,asetpts=PTS-STARTPTS[p];[y]atrim=45.6613,asetpts=PTS-STARTPTS[q];[p][q]acrossfade=d=0.004:c1=tri:c2=tri,apad,atrim=0:$DUR,loudnorm=I=-14:TP=-1.5:LRA=11" -ar 48000 -ac 2 out/${R}_music.wav

@@ -18,7 +18,8 @@ import subprocess, sys, os
 import numpy as np, cv2
 from concurrent.futures import ThreadPoolExecutor
 
-F = '../sushma-clinic-reel/footage'; FPS = 30; W, H = 1080, 1920
+F = '../sushma-clinic-reel/footage'; FPS = 30
+W, H = (540, 960) if os.environ.get('DRAFT') else (1080, 1920)   # DRAFT: half-res preview, ~4x faster
 DN = "hqdn3d=2:1.5:5:4"
 GR = {
     # A: bright, airy, pastel-warm (ref 1: cream walls, soft daylight, lifted blacks, low saturation)
@@ -34,7 +35,7 @@ GR = {
 
 
 def frames(clip, t_in, n, speed, grade):
-    vf = f"setpts=PTS/{speed},transpose=2,fps={FPS},{GR[grade]},format=bgr24"
+    vf = f"setpts=PTS/{speed},transpose=2,fps={FPS},scale={W}:{H}:flags=bicubic,{GR[grade]},format=bgr24"
     p = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(t_in), '-i', f'{F}/MVI_{clip}.MP4', '-an', '-vf', vf, '-frames:v', str(n),
                         '-f', 'rawvideo', '-'], capture_output=True, check=True)
     a = np.frombuffer(p.stdout, np.uint8).reshape(-1, H, W, 3)
@@ -144,7 +145,7 @@ def render_shot(i, shots, t_end, n_handle=0):
     out = np.empty_like(fr)
     for k in range(n):
         u = ease(k / max(n - 1, 1)) if n > 8 else k / max(n - 1, 1)
-        out[k] = warp(fr[k], z0 + (z1 - z0) * u, cx, cy, dx * (u - .5), dy * (u - .5))
+        out[k] = warp(fr[k], z0 + (z1 - z0) * u, cx, cy, dx * (u - .5) * W / 1080, dy * (u - .5) * W / 1080)
     print(f'{t0:6.2f}-{t1:6.2f} {clip} @{tin} x{sp} {g} ({n} f)', flush=True)
     return out
 
@@ -188,7 +189,7 @@ def transition(a, b, kind, n=5):
     elif kind == 'rack':
         m = 18
         for j in range(min(m, len(b))):
-            s = 14 * (1 - ease(j / m))
+            s = 14 * W / 1080 * (1 - ease(j / m))
             if s > .3: b[j] = cv2.GaussianBlur(b[j], (0, 0), s)
 
 
