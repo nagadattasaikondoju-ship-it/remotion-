@@ -41,7 +41,7 @@ if [ "${PREVIEW:-0}" = 1 ]; then
   ffmpeg -nostdin -v error -y -i out/${R}_full.mp4 -i out/${R}_mix.wav -map 0:v -map 1:a -vf scale=720:1280 -c:v libx264 -preset veryfast -crf 24 -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart -t $DUR out/${N}_PREVIEW.mp4
   echo "out/${N}_PREVIEW.mp4"; exit 0; fi
 O="-map 0:v -map 1:a -c:v libx264 -preset slow -pix_fmt yuv420p -profile:v high -colorspace bt709 -color_primaries bt709 -color_trc bt709 -r $FPS -movflags +faststart -t $DUR"
-ffmpeg -nostdin -v error -y -i out/${R}_full.mp4 -i out/${R}_mix.wav $O -crf 6 -c:a aac -b:a 320k out/${N}_MASTER.mp4
+ffmpeg -nostdin -v error -y -i out/${R}_full.mp4 -i out/${R}_mix.wav $O -crf ${MCRF:-6} -c:a aac -b:a 320k out/${N}_MASTER.mp4
 ffmpeg -nostdin -v error -y -i out/${R}_full.mp4 -i out/${R}_mix.wav $O -crf 16 -maxrate 16M -bufsize 32M -c:a aac -b:a 256k out/${N}_share.mp4
 for f in out/${N}_*.mp4; do echo "$f $(ffprobe -v error -count_frames -show_entries stream=nb_read_frames:format=duration,size -of csv=p=0 "$f" | tr '\n' ' ')"; done
 ffmpeg -nostdin -hide_banner -i out/${N}_share.mp4 -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I|Peak):" | tr -s ' ' | tr '\n' ' '; echo

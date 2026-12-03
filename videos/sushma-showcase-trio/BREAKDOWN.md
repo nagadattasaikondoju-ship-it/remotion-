@@ -307,3 +307,14 @@ Columns are condensed to what changes. Every time is in seconds of the reference
 - The nameplate (0910) is out.
 
 **B v2:** the closing door is 0.77 s (2 beats), so the card comes in on the beat at 15.74 and runs 3.46 s.
+
+**Delivered (3 Dec):**
+
+| Reel | Length | MASTER | share |
+|---|---|---|---|
+| A Calm | 20.6 s | 254 MB, CRF 6 | 36 MB |
+| B Warm | 19.2 s | 243 MB, CRF 6 | 34 MB |
+| C Cinematic | 35.35 s | 339 MB, CRF 8 | 57 MB |
+
+- C's master at CRF 6 was 421 MB, over the app's 400 MB upload limit, so it was re-encoded at CRF 8 (`MCRF=8 bash build.sh C`). It's still visually lossless.
+- Loudness: −12.4 to −13.6 LUFS, −1.5 dBTP.
