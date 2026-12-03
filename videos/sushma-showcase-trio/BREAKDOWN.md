@@ -318,3 +318,17 @@ Columns are condensed to what changes. Every time is in seconds of the reference
 
 - C's master at CRF 6 was 421 MB, over the app's 400 MB upload limit, so it was re-encoded at CRF 8 (`MCRF=8 bash build.sh C`). It's still visually lossless.
 - Loudness: −12.4 to −13.6 LUFS, −1.5 dBTP.
+
+**Compact masters (user: smaller files without losing quality):**
+- Encoded from the same lossless edit with x264, CRF 12, preset slower, AAC at 320 kb/s.
+- Sizes: A 92 MB (was 254), B 93 MB (was 243), C 153 MB (was 339).
+- Measured against the lossless edit:
+
+| Reel | Compact master | Original master |
+|---|---|---|
+| A | PSNR 49.7 dB, SSIM 0.992 | 55.3 dB, 0.998 |
+| C | PSNR 49.5 dB, SSIM 0.992 | 52.9 dB, 0.996 |
+
+- Above about 45 dB the difference can't be seen.
+
+Files: `*_MASTER_compact.mp4`.
