@@ -68,3 +68,41 @@
   - The main reference's own track, untouched apart from loudness.
   - The card's usual three sounds (whoosh, logo pop, chime; house library ids 56/65/61, placed by real-sfx) sit under it at house levels.
   - −15.1 LUFS, −1.5 dBTP.
+
+## v2.1 (3 Dec): 30 s, slower, card 2.8 s
+
+**Note from Dr. Sushma (via the user):** it felt too short and too fast for the music. Make it 30 s with the ending, more good clinic shots, longer holds. Then: the end card only 2–3 s, fill the time with slow shots of the whole clinic.
+
+**Output:** `DrSushma_ClinicTour_BentoReel_30s_1080x1920_30fps_{MASTER,share}.mp4`, 30.0 s. v1 (22.37 s) stays in git history.
+
+**Music:**
+- The reference's 4-bar section from the drop (3.685 s) to the lift (10.805 s) plays twice, so everything from the lift on moves 7.12 s later.
+- Both seam points are the same kind of hit after the same build (−34 dB into −14 dB). The cut is 8 ms before each transient with a 4 ms crossfade, and the beat grid runs straight through (10.368 → 10.805 → 11.264).
+- After that the track plays to its natural end (about 27.7 s), into the card.
+
+**Pace:**
+- Full-frame cuts land on every second beat (0.88 s) instead of every beat.
+- The opening tour cuts on half-beats (7 frames) instead of 2–6 frames.
+- Most new shots play in slow motion (0.6–0.75×, from the 60p source).
+
+**Timeline (reel s):**
+
+| Time | What |
+|---|---|
+| 0–10.8 | As v1 (grids A, B, C), with the slower tour and operatory cuts |
+| 10.80 | The drop again: **grid D** (wide hero over a pair and a strip), Dr. Sushma at work: 0957 @ 37.4 (no monitor in frame), 1001, 0969, 0987 |
+| 12.0–13.2 | Second white light-flash |
+| 12.87 | **Grid E** (2×2 over a logo strip): 0925, 0941, 0947, 0916 |
+| 14.37–17.92 | The work, two beats each: 0975 (gauze), 0977 (instruments), 0926, 0939 |
+| 17.92 | The lift: lights on: 0997, 0986, 1005, 0957 at the lamp, 1003, 0991 |
+| 23.71 | The reference's logo hit opens a slow walk through the bright clinic: 0948, 0941, 0944, 0930 |
+| 27.23–30.0 | The clinic end card (2.77 s), on the beat, with its usual three sounds |
+
+**Fixes found on the storyboard:**
+- The neighbour's "PETWELL CLINIC" sign is cropped out of 0901.
+- 0938 (a person in the background) is swapped for 0939.
+
+**Tools:**
+- `python3 build.py storyboard`: one still per shot with its time, in about 30 s, before any render.
+- `DRAFT=1 python3 build.py && PREVIEW=1 bash build.sh`: a 720p preview in about 2 min.
+- The render runs shots and grids in parallel.
