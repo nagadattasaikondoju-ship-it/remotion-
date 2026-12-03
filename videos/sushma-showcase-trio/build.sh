@@ -9,7 +9,7 @@
 set -euo pipefail; cd "$(dirname "$0")"; REPO=$(cd ../.. && pwd); NP=$(npm root -g); FPS=30; R=$1
 case $R in
   A) REF=r1; TC=17.77; DUR=20.6;  NAME=DrSushma_ClinicTour_Calm;      MF="atrim=0:$DUR" ;;
-  B) REF=r2; TC=16.49; DUR=19.2;  NAME=DrSushma_ClinicTour_Warm;      MF="atrim=0:$DUR" ;;
+  B) REF=r2; TC=15.74; DUR=19.2;  NAME=DrSushma_ClinicTour_Warm;      MF="atrim=0:$DUR" ;;
   C) REF=r3; TC=31.60; DUR=35.35; NAME=DrSushma_ClinicTour_Cinematic; MF="SEAM" ;;
 esac
 N=${NAME}_1080x1920_30fps; CARD=$(python3 -c "print(round($DUR-$TC,3))")

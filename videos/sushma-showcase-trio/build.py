@@ -75,7 +75,7 @@ REELS = {
     (13.87, '0948', 10.4, 0.75, 1.00, 1.06, .5, .5, 0, 0, 'airy', 'cut'),    # through the door into the operatory
     (14.93, '0915', 0.3, 0.55, 1.00, 1.08, .5, .5, 0, 0, 'airy', 'cut'),     # the etched glass door with the clinic's tooth logo
  ]),
- 'B': dict(ref='r2', card=16.49, white=None, shots=[
+ 'B': dict(ref='r2', card=15.74, white=None, shots=[
     # ref 2: quiet intro (3 shots), a 2-3-frame stutter into the drop (4.40-5.17), then a cut every 2 beats (0.745 s)
     (0.00, '0915', 0.2, 0.75, 1.00, 1.06, .5, .5, 0, 0, 'warm', 'cut'),      # looking in through the etched glass door
     (1.63, '0941', 0.8, 0.75, 1.00, 1.06, .5, .5, -25, 0, 'warm', 'cut'),    # reception
@@ -101,35 +101,33 @@ REELS = {
     (14.97, '0914', 0.3, 0.6, 1.08, 1.00, .5, .5, 0, 0, 'warm', 'cut'),      # pull back from the glass door (ref's closing pull-back)
  ]),
  'C': dict(ref='r3', card=31.60, white=None, shots=[
-    # intro (ref 0-17.4): shots joined by speed-ramp whips and push-throughs
-    (0.00, '0905', 1.6, 0.75, 1.55, 1.70, .5, .30, 0, 0, 'ext', 'cut'),     # the clinic's signboard
-    (1.60, '0902', 3.0, 0.75, 1.30, 1.40, .5, .25, 0, 0, 'ext', 'whipR'),   # the building, looking up
-    (3.50, '0915', 0.1, 0.75, 1.00, 1.12, .5, .5, 0, 0, 'teal', 'push'),    # through the etched glass door
-    (5.60, '0929', 1.0, 0.75, 1.00, 1.06, .5, .5, -30, 0, 'teal', 'push'),  # operatory
-    (7.50, '0933', 2.0, 0.75, 1.05, 1.12, .5, .45, 0, 0, 'teal', 'whipL'),  # handpiece holder
-    (9.00, '0919', 1.0, 0.75, 1.00, 1.05, .5, .5, 0, 0, 'teal', 'whipR'),   # reception desk
-    (10.40, '0916', 2.4, 0.75, 1.00, 1.05, .5, .5, 0, 0, 'teal', 'whipL'),  # waiting area
-    (11.50, '0942', 2.0, 0.75, 1.05, 1.10, .5, .55, 0, 0, 'teal', 'whipU'), # the idol
-    (12.60, '0910', 6.6, 0.75, 1.30, 1.36, .5, .45, 0, 0, 'teal', 'push'), # the nameplate (ref: the logo door)
-    (13.40, '0930', 0.8, 0.75, 1.00, 1.06, .5, .5, 0, 0, 'teal', 'whipR'),  # operatory
-    (14.20, '0920', 3.5, 0.75, 1.00, 1.05, .5, .5, 0, 0, 'teal', 'whipL'),  # frosted glass rooms
-    (14.65, '0925', 1.5, 0.75, 1.00, 1.05, .5, .5, 0, 0, 'teal', 'whipR'),  # operatory, basin and mirror
-    (15.50, '0937', 0.6, 1.0, 1.03, 1.08, .5, .5, 0, 0, 'teal', 'whipL'),   # the whip montage into the breath
-    (15.95, '0972', 1.0, 1.0, 1.00, 1.05, .5, .5, 0, 0, 'teal', 'whipR'),
-    (16.40, '0926', 0.8, 1.0, 1.00, 1.05, .5, .5, 0, 0, 'teal', 'whipL'),
-    (16.80, '0931', 0.6, 0.5, 1.00, 1.04, .5, .5, -40, 0, 'teal', 'whipR'), # the breath (music drops out): a slow pan
-    # the calm section (ref 19.5-25.7): rack focus, slow
-    (19.50, '0923', 1.0, 0.6, 1.05, 1.10, .5, .5, 0, 0, 'teal', 'rack'),   # tray and console by the light
-    (21.40, '0972', 2.0, 0.6, 1.05, 1.10, .5, .5, 0, 0, 'teal', 'rack'),   # instruments, focus pulls in
-    (22.93, '0927', 2.0, 0.6, 1.00, 1.05, .5, .5, 0, 0, 'teal', 'cut'),    # operatory
-    (23.70, '0939', 0.6, 0.6, 1.02, 1.07, .5, .5, 0, 0, 'teal', 'cut'),    # console
-    (24.70, '0948', 10.4, 0.6, 1.00, 1.05, .5, .5, 0, 0, 'teal', 'cut'),   # through the door
-    # music jumps (ref 45.7 -> here 25.7, 10 bars on): the lights-on set, one shot per two beats
-    (25.67, '0997', 2.3, 1.0, 1.00, 1.05, .5, .5, 0, 0, 'tealow', 'cut'),  # the lamp ignites
-    (26.60, '1005', 1.5, 0.75, 1.05, 1.10, .5, .5, 0, 0, 'tealow', 'cut'), # shade guide in its light
-    (27.67, '1009', 2.0, 0.75, 1.05, 1.10, .5, .5, 0, 0, 'tealow', 'cut'), # the tooth model
-    (28.57, '0957', 35.0, 0.6, 1.08, 1.12, .5, .42, 0, 0, 'teal', 'cut'),  # Dr. Sushma at the lamp
-    (29.67, '1003', 0.86, 0.6, 1.05, 1.10, .5, .5, 0, 0, 'tealow', 'cut'), # glove on the handpieces
+    # v2 (user: "the transitions aren't like the reference; calmer, more cinematic; drop the paper nameplate; only Dr. Sushma's
+    # part of the building; use the dark and light clips"). Intro cuts on the reference's own transition frames (1.67, 3.63,
+    # 5.63 measured at 30 fps, then its accents 7.43 ... 16.21): each a speed ramp + a clean hard cut, as the reference does.
+    (0.00, '0905', 1.4, 0.6, 1.55, 1.68, .5, .30, 0, 0, 'ext', 'cut'),      # the clinic's signboard
+    (1.67, '0902', 2.0, 0.6, 1.40, 1.52, .5, .28, 0, 0, 'ext', 'ramp'),     # the building, only Dr. Sushma's floors and sign (Petwell below cropped out)
+    (3.63, '0915', 0.1, 0.6, 1.00, 1.10, .5, .5, 0, 0, 'teal', 'ramp'),     # into the etched glass door
+    (5.63, '0929', 1.0, 0.6, 1.00, 1.07, .5, .5, -30, 0, 'teal', 'ramp'),   # the operatory
+    (7.43, '0941', 0.8, 0.6, 1.00, 1.06, .5, .5, 25, 0, 'teal', 'rampL'),   # reception
+    (9.20, '0916', 2.4, 0.6, 1.00, 1.06, .5, .5, -25, 0, 'teal', 'rampR'),  # waiting area
+    (10.68, '0942', 2.0, 0.6, 1.05, 1.11, .5, .55, 0, 0, 'teal', 'ramp'),   # the idol
+    (12.19, '0925', 1.5, 0.6, 1.00, 1.07, .5, .5, 25, 0, 'teal', 'rampL'),  # operatory, basin and mirror
+    (13.70, '0933', 2.0, 0.6, 1.05, 1.12, .5, .45, 0, 0, 'teal', 'ramp'),   # handpiece holder
+    (15.05, '0947', 3.0, 0.6, 1.00, 1.07, .5, .5, -25, 0, 'teal', 'rampR'), # wide through the glass
+    (16.21, '0972', 1.0, 0.6, 1.03, 1.09, .5, .5, 0, 0, 'teal', 'ramp'),    # instruments
+    (17.43, '0931', 0.6, 0.45, 1.00, 1.05, .5, .5, -40, 0, 'teal', 'cut'),  # the breath (music drops out): a slow pan
+    # the calm section (ref 19.5-25.7): rack focus, slow, the light and dark details
+    (19.50, '0993', 2.0, 0.6, 1.05, 1.10, .5, .55, 0, 0, 'teal', 'rack'),  # water filling the cup
+    (21.40, '0990', 4.0, 0.6, 1.02, 1.08, .5, .5, 0, 0, 'tealow', 'cut'),  # the light glides onto the chair
+    (22.93, '1006', 1.5, 0.6, 1.02, 1.08, .5, .5, 0, 0, 'tealow', 'rack'), # shade guide in the spotlight
+    (23.70, '1002', 3.0, 0.6, 1.02, 1.07, .5, .5, 0, 0, 'tealow', 'cut'),  # gloved hand, instruments under the lamp
+    (24.70, '0980', 1.0, 0.6, 1.02, 1.07, .5, .5, 0, 0, 'tealow', 'cut'),  # the mirror in silhouette
+    # music jumps (ref 45.67 -> here 25.67, 10 bars on): one shot per two beats, hard cuts
+    (25.67, '0998', 1.2, 0.75, 1.00, 1.05, .5, .5, 0, 0, 'tealow', 'cut'), # the lamp ignites
+    (26.60, '1011', 2.6, 0.75, 1.02, 1.07, .5, .5, 0, 0, 'tealow', 'cut'), # the tooth model turns into the light
+    (27.67, '0957', 35.0, 0.6, 1.08, 1.12, .5, .42, 0, 0, 'teal', 'cut'),  # Dr. Sushma at the lamp
+    (28.57, '1003', 0.86, 0.6, 1.05, 1.10, .5, .5, 0, 0, 'tealow', 'cut'), # glove on the handpieces
+    (29.67, '1009', 2.0, 0.6, 1.05, 1.10, .5, .5, 0, 0, 'tealow', 'cut'),  # the tooth model in its light
     (30.57, '0991', 3.6, 1.0, 1.08, 1.12, .5, .62, 0, 0, 'tealow', 'cut'), # the light settles on the empty chair
  ]),
 }
@@ -137,16 +135,46 @@ REELS = {
 fi = lambda t: int(round(t * FPS))
 
 
+RAMP = 7   # frames of speed ramp on each side of a 'ramp' cut (ref 3: the move accelerates over ~6-7 frames, blur on the last 3)
+
+
 def render_shot(i, shots, t_end, n_handle=0):
-    t0, clip, tin, sp, z0, z1, cx, cy, dx, dy, g, _ = shots[i]
+    """One shot. If the cut out of it (or into it) is a 'ramp' (ref 3), the shot's own time and push are speed-ramped:
+    out: the footage plays up to 4x and the push accelerates (+20 % zoom, + a lateral drift for rampL/rampR) with real
+    frame-blend motion blur plus zoom blur on the last 3 frames; in: it arrives fast (3x, +12 % zoom) and settles.
+    The cut itself is a clean hard cut, as in the reference (no image slide, no dissolve)."""
+    t0, clip, tin, sp, z0, z1, cx, cy, dx, dy, g, tr_in = shots[i]
     t1 = shots[i + 1][0] if i + 1 < len(shots) else t_end
+    tr_out = shots[i + 1][11] if i + 1 < len(shots) else 'cut'
     n = fi(t1) - fi(t0)
-    fr = frames(clip, tin, n, sp, g)
-    out = np.empty_like(fr)
+    rin, rout = tr_in.startswith('ramp'), tr_out.startswith('ramp')
+    step = np.ones(n)
+    if rin:
+        for k in range(min(RAMP, n)): step[k] = 1 + 2.0 * (1 - k / RAMP) ** 2
+    if rout:
+        for j in range(1, min(RAMP, n) + 1): step[n - j] = max(step[n - j], 1 + 3.0 * ((RAMP - j + 1) / RAMP) ** 2)
+    idx = np.concatenate([[0], np.cumsum(step)[:-1]])
+    fr = frames(clip, tin, int(np.ceil(idx[-1] + step[-1])) + 2, sp, g)
+    out = np.empty((n, H, W, 3), np.uint8)
+    lat = {'rampL': 1, 'rampR': -1}.get(tr_out, 0)
     for k in range(n):
+        a, b = idx[k], idx[k] + step[k]
+        if step[k] > 1.5:   # real motion blur: blend every source frame the ramp skips over
+            src = fr[int(a):int(np.ceil(b))].astype(np.float32).mean(0).astype(np.uint8)
+        else: src = fr[int(round(a))]
         u = ease(k / max(n - 1, 1)) if n > 8 else k / max(n - 1, 1)
-        out[k] = warp(fr[k], z0 + (z1 - z0) * u, cx, cy, dx * (u - .5) * W / 1080, dy * (u - .5) * W / 1080)
-    print(f'{t0:6.2f}-{t1:6.2f} {clip} @{tin} x{sp} {g} ({n} f)', flush=True)
+        z = z0 + (z1 - z0) * u; x = dx * (u - .5) * W / 1080; y = dy * (u - .5) * W / 1080; spread = 0
+        if rin and k < RAMP:
+            v = (1 - k / RAMP) ** 2; z *= 1 + .12 * v; spread = .03 * v if k < 2 else 0
+        if rout and k >= n - RAMP:
+            v = ((k - (n - RAMP) + 1) / RAMP) ** 3; z *= 1 + .20 * v; x += lat * .06 * W * v
+            spread = .06 * v if k >= n - 3 else 0
+        if spread > .004:
+            acc = np.zeros((H, W, 3), np.float32)
+            for q in np.linspace(0, spread, 6): acc += warp(src, z * (1 + q), cx, cy, x, y)
+            out[k] = (acc / 6).astype(np.uint8)
+        else: out[k] = warp(src, z, cx, cy, x, y)
+    print(f'{t0:6.2f}-{t1:6.2f} {clip} @{tin} x{sp} {g} {tr_in} ({n} f)', flush=True)
     return out
 
 
@@ -205,7 +233,7 @@ def build(R):
             for j, cur in enumerate(chunk):
                 kind = shots[c0 + j][11]
                 if prev is not None:
-                    if kind != 'cut' and kind != 'rack' and len(prev) > 6 and len(cur) > 6: transition(prev, cur, kind)
+                    if kind in ('whipL', 'whipR', 'whipU', 'push') and len(prev) > 6 and len(cur) > 6: transition(prev, cur, kind)
                     if kind == 'rack': transition(prev, cur, 'rack')
                     for f in prev: enc.stdin.write(f.tobytes())
                     total += len(prev)
