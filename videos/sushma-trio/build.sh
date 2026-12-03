@@ -94,7 +94,11 @@ for R in $REELS; do case $R in
   # press 1 2.97->3.28 (rev 3.30), ease up 3.50-3.97, press 2 3.97->4.27 (rev 4.25), ease up 4.43-4.88, press 3 4.88->5.14 (rev 5.09), lift 5.80
   # (the pieces round to 2.90 s, so the lifted last frame is held 2 frames; framed 1.25x from the bottom-right so the whole shoe and the pedal are in shot)
   shot out/r2_s2.mp4 out/r2_pedal_src.mp4 0 2.970 1.0 1.25 "iw-1080" "ih-1920" "$PEDAL"
-  shot out/r2_s3.mp4 0988 0.03 3.993 0.92 1.0 "$C" "$M" "$DARK2"         # gloved hand, handpiece spraying against the lamp (v3: 0.92x so the 3.74 s clip fills the slot; v2 froze its last 0.3 s)
+  # v4 (Dr. Sushma: the spray falling on the lit lamp in 0988 doesn't look good): MVI_0989, the handpiece head close up, its
+  # spray rising against the bright frosted glass; framed 1.3x from the bottom so the lamp's light is out of shot (only its dark
+  # underside stays at the top, behind the title). A lighter low-key grade than DARK2 so the mist reads.
+  SPRAY="eq=contrast=1.25:brightness=-0.07:gamma=0.8:saturation=0.6,curves=all='0/0 0.25/0.08 0.7/0.62 1/0.95',vignette=angle=PI/3.4"
+  shot out/r2_s3.mp4 0989 2.6 3.993 1.0 1.3 "$C" "ih-1920" "$SPRAY"
   join out/r2_pic.mp4 out/r2_s{0,1,2,3}.mp4
   (R=2 T1=9.933 OUT=out/r2_ov.mov NODE_PATH=$NP node render_overlay.cjs)
   ffmpeg -nostdin -v error -y -i out/r2_pic.mp4 -i out/r2_ov.mov -filter_complex "[0][1]overlay=format=auto,format=yuv420p10le" -c:v libx264 -crf ${Q:-8} -preset fast -pix_fmt yuv420p10le -profile:v high10 out/r2_body.mp4
