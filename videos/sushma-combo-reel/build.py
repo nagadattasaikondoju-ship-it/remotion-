@@ -77,7 +77,7 @@ FULL = [
     (0.290, '0998', 2.0, 1.0, 1.05, .5, .45), (0.540, '0986', 1.5, 1.0, 1.0, .5, .5),
     # 0.80-1.89 black (the reference's breath)
     # the tour on the second hit (1.89 s), one shot per half-beat: outside -> door -> inside -> the rooms
-    (1.890, '0901', 2.0, 1.0, 1.05, .5, .45), (2.125, '0910', 6.6, 1.0, 1.25, .5, .45), (2.345, '0914', 3.0, 1.0, 1.0, .5, .5),
+    (1.890, '0901', 2.0, 1.0, 1.35, .5, .22), (2.125, '0910', 6.6, 1.0, 1.25, .5, .45), (2.345, '0914', 3.0, 1.0, 1.0, .5, .5),
     (2.578, '0916', 2.0, 1.0, 1.0, .5, .5), (2.810, '0941', 1.0, 1.0, 1.05, .5, .5), (3.030, '0942', 3.0, 1.0, 1.1, .5, .55),
     (3.251, '0925', 1.5, 1.0, 1.0, .5, .5), (3.470, '0937', 1.0, 1.0, 1.05, .5, .5),
     # 3.67-8.67 the bento grids A, B, C (below)
@@ -85,7 +85,7 @@ FULL = [
     (8.670, '0929', 1.0, 0.75, 1.0, .5, .5), (9.497, '0948', 10.5, 0.75, 1.0, .5, .5), (10.379, '0946', 0.6, 1.0, 1.0, .5, .5),
     # 10.80 the drop again: grids D, E (below); then the work, one shot per two beats, slow motion from the 60p source
     (7.25 + D, '0975', 0.5, 0.75, 1.05, .5, .55), (8.15 + D, '0977', 0.6, 0.75, 1.15, .5, .62),
-    (9.03 + D, '0926', 0.8, 0.75, 1.0, .5, .5), (9.91 + D, '0938', 1.0, 0.75, 1.05, .5, .5),
+    (9.03 + D, '0926', 0.8, 0.75, 1.0, .5, .5), (9.91 + D, '0939', 0.6, 0.75, 1.05, .5, .5),
     # the lift (10.805 + D): the lights come on
     (10.80 + D, '0997', 2.3, 1.0, 1.0, .5, .5), (11.70 + D, '0986', 1.2, 0.75, 1.0, .5, .5),
     (12.58 + D, '1005', 1.5, 1.0, 1.05, .5, .5), (13.47 + D, '0957', 35.0, 0.75, 1.08, .5, .42),
@@ -189,8 +189,34 @@ def render():
     return out
 
 
+def storyboard(path='out/storyboard.png'):
+    """Preview before rendering: one still per shot (bento grids at their fullest), with its time, in a contact sheet. ~1 min."""
+    cards = []
+    for (t0, clip, tin, sp, z, cx, cy) in FULL:
+        cards.append((t0, f'{clip}', warp(frames(clip, tin + 0.3 * sp, 1, sp)[0], z, cx, cy)))
+    for name, t0, t1, lay, tiles in BENTO:
+        c = np.zeros((H, W, 3), np.uint8)
+        for key, (tpop, src) in tiles.items():
+            x, y, w, h = lay[key]; m = rounded(w, h)
+            if src is None: tile = logo_tile(w, h, 1.0)
+            else:
+                ts, clip, tin, sp, fx, fy, zz = src[-1]
+                tile = cover(frames(clip, tin, 1, sp, TILE_LOW if int(clip) >= 980 else None)[0], w, h, fx, fy, zz)
+            c[y:y + h, x:x + w] = (tile * m + c[y:y + h, x:x + w] * (1 - m)).astype(np.uint8)
+        cards.append((t0, f'grid {name}', c))
+    cards.append((T_CARD, 'END CARD', np.full((H, W, 3), 40, np.uint8)))
+    cards.sort(key=lambda c: c[0]); tw, th, cols = 216, 384, 8
+    rows = (len(cards) + cols - 1) // cols; sheet = np.full((rows * (th + 34), cols * tw, 3), 20, np.uint8)
+    for i, (t, lab, im) in enumerate(cards):
+        r, q = divmod(i, cols); y0, x0 = r * (th + 34), q * tw
+        sheet[y0:y0 + th, x0:x0 + tw] = cv2.resize(im, (tw, th), interpolation=cv2.INTER_AREA)
+        cv2.putText(sheet, f'{t:5.2f}s  {lab}', (x0 + 6, y0 + th + 24), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (230, 230, 230), 1, cv2.LINE_AA)
+    cv2.imwrite(path, sheet); print(path, len(cards), 'shots')
+
+
 if __name__ == '__main__':
     os.makedirs('out', exist_ok=True)
+    if sys.argv[1:] == ['storyboard']: storyboard(); sys.exit()
     pic = render()
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                             '-vf', 'cas=0.35', '-c:v', 'libx264', '-crf', '4', '-preset', 'slow', '-pix_fmt', 'yuv444p', 'out/picture.mp4'], stdin=subprocess.PIPE)
