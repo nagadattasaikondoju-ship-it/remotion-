@@ -13,7 +13,6 @@ import subprocess, sys, json, os
 import numpy as np, cv2
 
 F = '../sushma-clinic-reel/footage'; FPS = 30; W, H = 1080, 1920
-T_CARD = 16.50                     # the reference's logo reveal (17.13 in the recording) -> our clinic card
 LOGO = cv2.imread('../sushma-clinic-reel/endcard/out/logo.png')
 
 BRIGHT = "hqdn3d=2:1.5:5:4,eq=contrast=1.07:brightness=0.012:gamma=0.98:saturation=1.1,colorbalance=bh=0.02:rh=-0.01"
@@ -67,36 +66,42 @@ def logo_tile(w, h, t):
     return tile
 
 
-# ---------------------------------------------------------------- the edit
+# ---------------------------------------------------------------- the edit (v2, 30 s: Dr. Sushma's note "too fast, too short")
+# Music: the reference's 4-bar section from the drop (3.685 s) to the lift (10.805 s) plays twice (build.sh), so everything
+# from the lift on moves D = 7.12 s later. Cuts now land on every second beat (0.88 s) instead of every beat, the tour on
+# half-beats (7 frames) instead of 2-6 frames, and the repeat carries new visuals: Dr. Sushma at work, the clinic's spaces.
+D = 7.12
 # full-frame shots: (start, clip, in s, speed, zoom, focus x, focus y)   each runs to the next start
 FULL = [
-    # the three hits on the opening hit (0.29 s)
-    (0.290, '0998', 2.0, 1.0, 1.05, .5, .45), (0.370, '0986', 1.5, 1.0, 1.0, .5, .5), (0.540, '1001', 1.5, 1.0, 1.0, .5, .5),
+    # two hits on the opening hit (0.29 s)
+    (0.290, '0998', 2.0, 1.0, 1.05, .5, .45), (0.540, '0986', 1.5, 1.0, 1.0, .5, .5),
     # 0.80-1.89 black (the reference's breath)
-    # the lightning tour on the second hit (1.89 s): outside -> inside -> detail, 2-6 frames each, on the reference's cuts
-    (1.890, '0901', 2.0, 1.0, 1.05, .5, .45), (1.970, '0905', 1.5, 1.0, 1.1, .5, .5), (2.100, '0909', 7.0, 1.0, 1.5, .5, .45),
-    (2.200, '0914', 3.0, 1.0, 1.0, .5, .5), (2.270, '0916', 2.0, 1.0, 1.0, .5, .5), (2.370, '0917', 2.0, 1.0, 1.05, .5, .5),
-    (2.540, '0942', 3.0, 1.0, 1.1, .5, .55), (2.600, '0921', 2.0, 1.0, 1.0, .5, .5), (2.740, '0927', 2.0, 1.0, 1.0, .5, .5),
-    (2.940, '0930', 1.0, 1.0, 1.0, .5, .5), (3.100, '0937', 1.0, 1.0, 1.05, .5, .5), (3.200, '0972', 2.0, 1.0, 1.0, .5, .5),
-    (3.340, '0979', 4.0, 1.0, 1.0, .5, .5), (3.400, '1006', 2.6, 1.0, 1.1, .5, .5), (3.540, '1011', 3.0, 1.0, 1.0, .5, .5),
-    # 3.67-8.67 the bento grids (below)
-    # full-frame beat cuts (every 0.44 s): the bright clinic, then the lights-on set from the music's lift (10.87 s)
-    (8.670, '0929', 1.0, 1.0, 1.0, .5, .5), (9.140, '0922', 2.0, 1.0, 1.0, .5, .5), (9.570, '0933', 1.0, 1.0, 1.05, .5, .5),
-    (9.970, '0939', 0.6, 1.0, 1.0, .5, .5), (10.440, '0976', 1.0, 1.0, 1.0, .5, .55), (10.870, '0997', 2.3, 1.0, 1.0, .5, .5),
-    (11.370, '0986', 1.2, 0.8, 1.0, .5, .5), (11.800, '1005', 1.5, 1.0, 1.05, .5, .5), (12.240, '1009', 2.0, 1.0, 1.05, .5, .5),
-    (12.670, '0978', 4.0, 1.0, 1.0, .5, .5), (13.070, '1000', 1.5, 1.0, 1.0, .5, .5), (13.540, '0993', 2.5, 1.0, 1.0, .5, .55),
-    (14.000, '0957', 35.0, 1.0, 1.08, .5, .42),
-    # the slower close: hands, the lamp, the light settling on the empty chair (the approved ending shot), then the card
-    (14.440, '1003', 0.86, 0.6, 1.05, .5, .5), (14.840, '0996', 0.55, 0.6, 1.0, .5, .5), (15.340, '0980', 1.0, 0.6, 1.0, .5, .5),
-    (15.800, '0991', 3.9, 1.6, 1.08, .5, .62),
+    # the tour on the second hit (1.89 s), one shot per half-beat: outside -> door -> inside -> the rooms
+    (1.890, '0901', 2.0, 1.0, 1.05, .5, .45), (2.125, '0910', 6.6, 1.0, 1.25, .5, .45), (2.345, '0914', 3.0, 1.0, 1.0, .5, .5),
+    (2.578, '0916', 2.0, 1.0, 1.0, .5, .5), (2.810, '0941', 1.0, 1.0, 1.05, .5, .5), (3.030, '0942', 3.0, 1.0, 1.1, .5, .55),
+    (3.251, '0925', 1.5, 1.0, 1.0, .5, .5), (3.470, '0937', 1.0, 1.0, 1.05, .5, .5),
+    # 3.67-8.67 the bento grids A, B, C (below)
+    # every second beat: the operatories
+    (8.670, '0929', 1.0, 0.75, 1.0, .5, .5), (9.497, '0948', 10.5, 0.75, 1.0, .5, .5), (10.379, '0946', 0.6, 1.0, 1.0, .5, .5),
+    # 10.80 the drop again: grids D, E (below); then the work, one shot per two beats, slow motion from the 60p source
+    (7.25 + D, '0975', 0.5, 0.75, 1.05, .5, .55), (8.15 + D, '0977', 0.6, 0.75, 1.15, .5, .62),
+    (9.03 + D, '0926', 0.8, 0.75, 1.0, .5, .5), (9.91 + D, '0938', 1.0, 0.75, 1.05, .5, .5),
+    # the lift (10.805 + D): the lights come on
+    (10.80 + D, '0997', 2.3, 1.0, 1.0, .5, .5), (11.70 + D, '0986', 1.2, 0.75, 1.0, .5, .5),
+    (12.58 + D, '1005', 1.5, 1.0, 1.05, .5, .5), (13.47 + D, '0957', 35.0, 0.75, 1.08, .5, .42),
+    # the slow close: the glove on the handpieces, then the light settling on the empty chair (the approved ending shot)
+    (14.44 + D, '1003', 0.86, 0.6, 1.05, .5, .5), (15.32 + D, '0991', 3.6, 1.2, 1.08, .5, .62),
 ]
 BLACK = [(0.80, 1.89)]
+T_CARD = 16.50 + D                 # the reference's logo reveal, after the repeat -> our clinic card (30.0 s in all)
 
 # bento layouts (x, y, w, h) on 1080x1920, measured off ref/design.mp4 (410x738: margins ~1.8 %, gutters ~2 %, radius ~3 % width)
 L, R_, CW = 20, 541, 519
 LAYOUT_A = dict(big=(L, 48, CW, 880), b=(R_, 48, CW, 286), c=(R_, 356, CW, 286), d=(R_, 664, CW, 791), e=(L, 950, CW, 505), logo=(L, 1477, 1040, 420))
 LAYOUT_B = dict(logo=(L, 48, 1040, 300), big=(R_, 370, CW, 900), u=(L, 370, CW, 439), v=(L, 831, CW, 439), wide=(L, 1292, 1040, 605))
 LAYOUT_C = dict(r1=(L, 48, 1040, 600), r2=(L, 670, 1040, 600), r3=(L, 1292, 1040, 605))
+LAYOUT_D = dict(big=(L, 48, 1040, 760), l=(L, 830, CW, 560), r=(R_, 830, CW, 560), wide=(L, 1412, 1040, 485))   # wide hero on top, a pair, a strip
+LAYOUT_E = dict(a=(L, 48, CW, 740), b=(R_, 48, CW, 740), c=(L, 810, CW, 740), d=(R_, 810, CW, 740), logo=(L, 1572, 1040, 325))   # 2x2 over a logo strip
 # tiles: (layout key, pop time, [(from time, clip, in s, speed, focus x, focus y, zoom)])
 BENTO = [
     ('O', 0.00, 0.29, LAYOUT_C, {   # the opening frame (the reference opens on a three-panel split before its first hit)
@@ -124,8 +129,21 @@ BENTO = [
         'r2': (7.25, [(7.25, '0937', 1.0, 1.0, .5, .5, 1.0), (7.867, '0972', 2.0, 1.0, .5, .5, 1.0), (8.267, '0986', 1.5, 1.0, .5, .45, 1.0)]),
         'r3': (7.25, [(7.25, '0933', 1.0, 1.0, .5, .5, 1.0), (7.933, '0978', 4.0, 1.0, .5, .5, 1.0), (8.333, '1009', 2.0, 1.0, .5, .5, 1.0)]),
     }),
+    ('D', 3.67 + D, 5.75 + D, LAYOUT_D, {   # the drop again: Dr. Sushma at work (no monitor in any tile), popping on the same beats as grid A
+        'big': (3.67 + D, [(3.67 + D, '0957', 37.4, 0.75, .5, .3, 1.0)]),
+        'l': (4.16 + D, [(4.16 + D, '1001', 1.5, 1.0, .5, .5, 1.0)]),
+        'r': (4.62 + D, [(4.62 + D, '0969', 7.0, 1.0, .5, .55, 1.0)]),
+        'wide': (4.84 + D, [(4.84 + D, '0987', 8.0, 0.75, .5, .45, 1.0)]),
+    }),
+    ('E', 5.75 + D, 7.25 + D, LAYOUT_E, {   # out of the second flash: the clinic's spaces, 2x2 over the logo
+        'logo': (5.75 + D, None),
+        'a': (5.75 + D, [(5.75 + D, '0925', 1.5, 0.75, .5, .5, 1.0)]),
+        'b': (6.39 + D, [(6.39 + D, '0941', 1.0, 1.0, .5, .5, 1.0)]),
+        'c': (6.60 + D, [(6.60 + D, '0947', 3.0, 1.0, .45, .5, 1.0)]),
+        'd': (6.82 + D, [(6.82 + D, '0916', 2.0, 1.0, .5, .5, 1.0)]),
+    }),
 ]
-FLASH = (5.00, 5.75, 6.12)   # white light-flash: ramps up over grid A, peaks at the switch, clears into grid B (the reference's 5.0-6.1)
+FLASHES = [(5.00, 5.75, 6.12), (5.00 + D, 5.75 + D, 6.12 + D)]   # white light-flash: ramps up over the grid, peaks at the switch, clears into the next
 
 fi = lambda t: int(round(t * FPS))
 N = fi(T_CARD)
@@ -159,15 +177,15 @@ def render():
                     canvas[k - a, y:y + h, x:x + w] = (tile * m + canvas[k - a, y:y + h, x:x + w] * (1 - m)).astype(np.uint8)
             print(f'  bento {name} tile {key} pops {tpop}')
         out[a:b] = canvas
-    # the white light-flash between grid A and grid B
-    f0, fm, f1 = FLASH
-    for k in range(fi(f0), fi(f1)):
-        t = k / FPS
-        u = (t - f0) / (fm - f0) if t < fm else 1 - (t - fm) / (f1 - fm)
-        u = np.clip(u, 0, 1); e = u * u * (3 - 2 * u)
-        f = out[k].astype(np.float32)
-        if e > 0.02: f = cv2.GaussianBlur(f, (0, 0), 1 + 38 * e)
-        out[k] = np.clip(f * (1 - 0.88 * e) + 255 * 0.88 * e, 0, 255).astype(np.uint8)
+    # the white light-flashes between the grids
+    for f0, fm, f1 in FLASHES:
+        for k in range(fi(f0), fi(f1)):
+            t = k / FPS
+            u = (t - f0) / (fm - f0) if t < fm else 1 - (t - fm) / (f1 - fm)
+            u = np.clip(u, 0, 1); e = u * u * (3 - 2 * u)
+            f = out[k].astype(np.float32)
+            if e > 0.02: f = cv2.GaussianBlur(f, (0, 0), 1 + 38 * e)
+            out[k] = np.clip(f * (1 - 0.88 * e) + 255 * 0.88 * e, 0, 255).astype(np.uint8)
     return out
 
 
