@@ -227,9 +227,10 @@ def build(R):
                             '-vf', 'cas=0.3', '-c:v', 'libx264', '-crf', '16' if os.environ.get('DRAFT') else '4',
                             '-preset', 'veryfast' if os.environ.get('DRAFT') else 'slow', '-pix_fmt', 'yuv444p', f'out/{R}_picture.mp4'], stdin=subprocess.PIPE)
     total = 0; prev = None
-    with ThreadPoolExecutor(4) as ex:
-        for c0 in range(0, len(shots), 6):           # 6 shots at a time in parallel, written in order (bounded memory)
-            chunk = list(ex.map(lambda i: render_shot(i, shots, T), range(c0, min(c0 + 6, len(shots)))))
+    CH = 6 if os.environ.get('DRAFT') else 3          # full res: 3 shots at a time (6 ran out of memory with the speed ramps)
+    with ThreadPoolExecutor(CH) as ex:
+        for c0 in range(0, len(shots), CH):           # shots in parallel, written in order (bounded memory)
+            chunk = list(ex.map(lambda i: render_shot(i, shots, T), range(c0, min(c0 + CH, len(shots)))))
             for j, cur in enumerate(chunk):
                 kind = shots[c0 + j][11]
                 if prev is not None:
