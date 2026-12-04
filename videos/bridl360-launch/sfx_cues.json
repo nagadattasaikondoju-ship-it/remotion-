@@ -1,0 +1,116 @@
+[
+ {
+  "t": 9.12,
+  "type": "tick",
+  "g": 0.35,
+  "note": "ring quadrant 1 starts: LOCATION"
+ },
+ {
+  "t": 10.27,
+  "type": "tick",
+  "g": 0.35,
+  "note": "quadrant 2: APPROVALS"
+ },
+ {
+  "t": 11.42,
+  "type": "tick",
+  "g": 0.35,
+  "note": "quadrant 3: LIFESTYLE"
+ },
+ {
+  "t": 12.57,
+  "type": "tick",
+  "g": 0.35,
+  "note": "quadrant 4: FUTURE"
+ },
+ {
+  "t": 15.55,
+  "type": "soft",
+  "g": 0.45,
+  "note": "colour floods in from the centre"
+ },
+ {
+  "t": 16.16,
+  "type": "impact",
+  "g": 0.42,
+  "note": "the ring closes: cut to BRIDL360 blue"
+ },
+ {
+  "t": 16.25,
+  "type": "rise",
+  "g": 0.32,
+  "note": "the mark sweeps 360 degrees"
+ },
+ {
+  "t": 17.35,
+  "type": "sparkle",
+  "g": 0.38,
+  "note": "the mark completes"
+ },
+ {
+  "t": 19.22,
+  "type": "zip",
+  "g": 0.4,
+  "note": "the ring opens into chapter 01"
+ },
+ {
+  "t": 31.37,
+  "type": "whoosh",
+  "g": 0.4,
+  "note": "the ring opens into chapter 02"
+ },
+ {
+  "t": 43.62,
+  "type": "swipe",
+  "g": 0.34,
+  "note": "the two lives slide together"
+ },
+ {
+  "t": 50.22,
+  "type": "tick",
+  "g": 0.25,
+  "note": "proof checklist item 1 fills (callback to the opening ring)"
+ },
+ {
+  "t": 50.67,
+  "type": "tick",
+  "g": 0.25,
+  "note": "proof checklist item 2 fills (callback to the opening ring)"
+ },
+ {
+  "t": 51.12,
+  "type": "tick",
+  "g": 0.25,
+  "note": "proof checklist item 3 fills (callback to the opening ring)"
+ },
+ {
+  "t": 51.57,
+  "type": "tick",
+  "g": 0.25,
+  "note": "proof checklist item 4 fills (callback to the opening ring)"
+ },
+ {
+  "t": 63.62,
+  "type": "impact",
+  "g": 0.32,
+  "note": "final ring begins"
+ },
+ {
+  "t": 64.05,
+  "type": "rise",
+  "g": 0.3,
+  "note": "final mark sweep"
+ },
+ {
+  "t": 65.25,
+  "type": "sparkle",
+  "g": 0.38,
+  "note": "final mark completes"
+ },
+ {
+  "t": 68.82,
+  "type": "pop",
+  "g": 0.28,
+  "note": "end card details land"
+ }
+]

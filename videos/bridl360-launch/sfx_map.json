@@ -1,0 +1,56 @@
+{
+ "tick": {
+  "ids": [
+   58
+  ],
+  "role": "ui"
+ },
+ "whoosh": {
+  "ids": [
+   56
+  ],
+  "role": "whoosh"
+ },
+ "soft": {
+  "ids": [
+   57
+  ],
+  "role": "whoosh"
+ },
+ "impact": {
+  "ids": [
+   28
+  ],
+  "role": "hit"
+ },
+ "sparkle": {
+  "ids": [
+   68
+  ],
+  "role": "chime"
+ },
+ "swipe": {
+  "ids": [
+   53
+  ],
+  "role": "whoosh"
+ },
+ "pop": {
+  "ids": [
+   65
+  ],
+  "role": "ui"
+ },
+ "rise": {
+  "ids": [
+   52
+  ],
+  "role": "whoosh"
+ },
+ "zip": {
+  "ids": [
+   50
+  ],
+  "role": "whoosh"
+ }
+}

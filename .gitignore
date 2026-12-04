@@ -83,3 +83,8 @@ videos/sushma-combo-reel/ref/
 videos/sushma-showcase-trio/ref/
 videos/sage-villas-breakdown/ref/
 videos/sage-villas-breakdown/out/u/
+videos/bridl360-launch/ref/
+videos/bridl360-launch/img/*.jpg
+videos/bridl360-launch/out/
+videos/bridl360-launch/vo/*.wav
+videos/bridl360-launch/__pycache__/

@@ -97,6 +97,8 @@ Video editing workspace: Remotion app (`src/`, `pipeline/`) plus HyperFrames pro
 - Low-res footage (WhatsApp 480p): AI-upscale ×4 with `tools/upscale_realesr.py` (Real-ESRGAN general-x4v3, BSD-3; safetensors weights
   from Hugging Face into gitignored `tools/models/`, URL at the top of the script; CPU bf16, ~2 s/frame). The user wants HD or 4K:
   render at 4K and downscale the HD copies (pattern: `videos/oneloop-build-reel`). Disk is tight (a few GB free): delete intermediates.
+- Telugu / Tenglish voiceover (Dec 2026): `tools/syspin_tts.py` (SYSPIN IISc VITS, male or female, CC BY 4.0, local CPU). Write English words in Telugu script; weights go in gitignored `tools/models/syspin_te/` (download URLs in the script). Credit "Telugu TTS voice: SYSPIN, IISc Bangalore" in the post description. Check each line by transcribing it back with Whisper `large-v3-turbo` (faster-whisper); names come out weakest, so put them on screen too.
+  - Tenglish subtitles (user, 4 Dec 2026): show the spoken words romanised in English letters ("Mee next address ni, anni vaipula nunchi choodandi"), not an English translation.
 - Skits / acted scenes: keep them in story order and caption exactly what is said (Whisper turbo, cross-checked); never reorder lines or
   guess unclear words. Add story labels (roles, time jumps) so it reads on mute. The user rejected a chopped, reordered skit (Nov 13).
 - **Sound pipeline for EVERY video (user's standing rule):**
