@@ -1,5 +1,7 @@
 # BRIDL360 launch film: research dossier, creative blueprint and production record (4 Dec 2026)
 
+> **v2 (4 Dec 2026):** the user rejected the v1 voiceover film. v2 drops the voiceover, follows the reference cut for cut with its own music (voice removed), and tells the story in type. Clip scores and edit lists: `CLIP_SELECTION.md`, `clips.py`, `edits.py`. The research and claims tables below still hold; the v1 script, Tenglish VO and sound plan are archived in `old_v1/` (local only).
+
 **Deliverables:**
 - `BRIDL360_Launch_1920x1080_30fps_{MASTER,share}.mp4`: the landscape master.
 - `BRIDL360_Launch_1080x1920_30fps_{MASTER,share}.mp4`: the vertical version. The landscape film sits in a 9:16 frame, as in the reference; the brand header, chapter titles, subtitles and fact lines sit above and below it.
