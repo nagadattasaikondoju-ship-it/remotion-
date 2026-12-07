@@ -46,11 +46,14 @@ Wireframe labels: Brand promise · Health packages · Health tips · Our special
   - the bar-chime shimmer when the grid completes.
   - The Real SFX critique scored sync 10/10.
 - The SFX-only copies carry the SFX at +9 dB (peaks about −6.7 dBTP), since there's no song under them.
-- **The song is missing from this build.** "DANCE…" (Slayyyter) came from the user's ep. 01 reference recording, and that file isn't in this container.
-  - To make the with-song MASTER and share, run `REF=<that recording> bash assemble.sh`.
-  - The SFX-only copies are the series' posting route anyway: post with Instagram's "Use audio" on the reference reel.
+- **Song:** "DANCE…" (Slayyyter), the series song, taken from ep. 03's own soundtrack.
+  - The only copy on this machine is `../mindly-site-reel/out/song.wav` (local, gitignored): ep. 03's audio with 6 beats repeated.
+  - `assemble.sh` undoes the repeat, which gives ep. 03's exact 10.08 s: the song plus its pops and chime, on the same 2-beat steps as this reel.
+  - Checked: pops within 7 ms of the steps. No extra SFX go on top. Two-pass loudnorm to −14 LUFS.
+  - With the original reference recording, `REF=<file> bash assemble.sh` builds from the clean song instead.
+- **Posting:** to keep the song licensed, the SFX-only copy can be posted with Instagram's "Use audio" on the reference reel.
 
 ## Outputs (`out/`)
 - `…_MASTER_SFX-only-no-song.mp4` (CRF 8)
 - `…_share_SFX-only-no-song.mp4`
-- With `REF` set, also `…_MASTER.mp4` and `…_share.mp4` with the song.
+- `…_MASTER.mp4` and `…_share.mp4`, with the song (−14 LUFS).

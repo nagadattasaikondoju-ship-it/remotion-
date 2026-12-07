@@ -22,8 +22,15 @@ ffmpeg -nostdin -v error -y -ss $HOOK_IN -i "$SRC" -i out/caption.png -framerate
   [hc][u]concat=n=2:v=1:a=0,format=yuv420p[v]" -map "[v]" \
   -c:v libx264 -preset slow -crf 8 -tune film -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -r 60 -movflags +faststart out/video.mp4
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/video.mp4)
+EP03="${EP03:-$REPO/videos/mindly-site-reel/out/song.wav}"   # the ep. 03 soundtrack (song + its pops and chime), extended for Mindly
 if [ -n "$REF" ]; then
   ffmpeg -nostdin -v error -y -ss $SONG_IN -t "$D" -i "$REF" -vn -ac 2 -ar 48000 -af "afade=t=out:st=$(python3 -c "print(round($D-0.12,3))"):d=0.12" out/song.wav
+elif [ -f "$EP03" ]; then
+  # Mindly's song.wav = ep. 03's audio [0, 8.724) + a 6-beat repeat [5.538, 8.724) + ep. 03 from 8.724 (two 6 ms crossfades),
+  # so ep. 03's t ≥ 8.724 sits 3.174 s later in it. Undo the repeat → ep. 03's own 10.08 s: "DANCE…" with its pops and chime
+  # already on the same 2-beat steps as this reel (same cue times), so no SFX are added on top of it.
+  ffmpeg -nostdin -v error -y -i "$EP03" -filter_complex "[0:a]atrim=0:8.724,asetpts=PTS-STARTPTS[a];[0:a]atrim=11.898,asetpts=PTS-STARTPTS[c];[a][c]acrossfade=d=0.006:c1=tri:c2=tri,aresample=48000,apad,atrim=0:$D[o]" -map "[o]" -ac 2 -c:a pcm_f32le out/song.wav
+  SONG_HAS_SFX=1
 else
   ffmpeg -nostdin -v error -y -f lavfi -i anullsrc=r=48000:cl=stereo -t "$D" -c:a pcm_s16le out/song.wav   # silent base: SFX only
 fi
@@ -49,7 +56,11 @@ V="-map 0:v -map 1:a -c:v libx264 -preset slow -pix_fmt yuv420p -colorspace bt70
 ffmpeg -nostdin -v error -y -i out/stems/sfx.wav -af "volume=9dB,aresample=48000,apad=whole_dur=$D,atrim=0:$D" -c:a pcm_s24le out/sfx_only.wav
 ffmpeg -nostdin -v error -y -i out/video.mp4 -i out/sfx_only.wav $V -crf 8 -tune film -c:a aac -b:a 320k out/${N}_MASTER_SFX-only-no-song.mp4
 ffmpeg -nostdin -v error -y -i out/video.mp4 -i out/sfx_only.wav $V -crf 17 -maxrate 14M -bufsize 28M -c:a aac -b:a 256k out/${N}_share_SFX-only-no-song.mp4
-if [ -n "$REF" ]; then
+if [ -n "${SONG_HAS_SFX:-}" ]; then
+  norm out/song.wav out/mix_master.wav
+  ffmpeg -nostdin -v error -y -i out/video.mp4 -i out/mix_master.wav $V -crf 8 -tune film -c:a aac -b:a 320k out/${N}_MASTER.mp4
+  ffmpeg -nostdin -v error -y -i out/video.mp4 -i out/mix_master.wav $V -crf 17 -maxrate 14M -bufsize 28M -c:a aac -b:a 256k out/${N}_share.mp4
+elif [ -n "$REF" ]; then
   ffmpeg -nostdin -v error -y -i out/song.wav -i out/stems/sfx.wav -filter_complex "[0:a][1:a]amix=inputs=2:normalize=0:duration=first" -c:a pcm_f32le out/mix.wav
   norm out/mix.wav out/mix_master.wav
   ffmpeg -nostdin -v error -y -i out/video.mp4 -i out/mix_master.wav $V -crf 8 -tune film -c:a aac -b:a 320k out/${N}_MASTER.mp4
