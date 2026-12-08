@@ -113,7 +113,7 @@ def layout(t):
     return 'END'
 
 # speaker framing per segment: zoom (source px -> 1080 px) and the face's target height in the output frame
-FRAMING = {'S1a': (1.20, 1.25, .42), 'S1b': (1.50, 1.55, .43), 'S3': (1.85, 1.92, .44), 'S4b': (1.55, 1.62, .44)}   # head stays below the triangle
+FRAMING = {'S1a': (1.08, 1.12, .42), 'S1b': (1.26, 1.30, .43), 'S3': (1.45, 1.50, .44), 'S4b': (1.30, 1.35, .44)}   # gentle zooms: the 1080 camera file stays sharp   # head stays below the triangle
 
 # ---------------------------------------------------------------- face track (YuNet, 10 Hz, 1080x1920 upright coordinates)
 FT = json.load(open('../bridl360-reels/out/reel3_face_track.json'))
@@ -150,8 +150,9 @@ def speaker_frame(seg, k):
     if key not in _readers:
         for kk in [x for x in _readers if x[0] == 'spk']: _readers.pop(kk).close()
         src = FOOT.format(seg['take']); vf = 'transpose=1,fps=30'; size = (1080, 1920); ss = seg['a']
-        if os.path.exists(f"out/graded/{seg['name']}.mp4"):   # LOOK A / B grade (grade.py), 30 fps, upright, starts at seg['a']
-            src = f"out/graded/{seg['name']}.mp4"; vf = 'null'; ss = 0; GRADED.add(seg['name'])
+        gdir = os.environ.get('GRADED_DIR', 'out/graded_clean')          # clean studio grade (grade_clean.py), 30 fps, upright
+        if os.path.exists(f"{gdir}/{seg['name']}.mp4"):
+            src = f"{gdir}/{seg['name']}.mp4"; vf = 'null'; ss = 0; GRADED.add(seg['name'])
         if UPS:                                    # AI-upscaled crop (x2) of exactly the region the edit shows, with its offset
             src = f"{UPS}/{seg['name']}.mp4"; vf = 'fps=30'; ss = 0; GRADED.add(seg['name'])
             o = json.load(open(f"{UPS}/{seg['name']}.json"))
@@ -637,7 +638,7 @@ def mini_tri(fr, t):
         d = eout((t - t_rule) / .55)
         if d <= 0: return
         cy = 360 if seg_at(t)['name'] == 'S1a' else 340
-        draw_tri(fr, Tri(540 - 40, cy, .50), d, t=t, label_scale=1.25, theme='dark' if seg_at(t)['name'] == 'S1a' else 'light')   # LOOK B room is dark: white lines
+        draw_tri(fr, Tri(540 - 40, cy, .50), d, t=t, label_scale=1.25, theme='light')
     elif T4b <= t < T5:
         a = eout((t - t4_pri) / .4)
         if a <= 0: return
@@ -646,7 +647,7 @@ def mini_tri(fr, t):
                  (eout((t - t4_dec - .2) / .3), 0, 0), apart=1 - a, label_scale=1.35,
                  ticks=(clamp((t - t4_dec) / .3), clamp((t - t4_dec - .18) / .3), 0), theme='light', dim=(0, 0, .62 * eout((t - t4_dec - .35) / .3)))
     elif t3_comp - .02 <= t < T4:                      # cracked badge during COMPROMISE
-        draw_tri(fr, Tri(500, 320, .48), 1.0, (0, 1, 1), (1, 0, 0), (0, 1, 0), crack=1.0, label_scale=1.25, theme='dark')   # LOOK B: white on the dark wall
+        draw_tri(fr, Tri(500, 320, .48), 1.0, (0, 1, 1), (1, 0, 0), (0, 1, 0), crack=1.0, label_scale=1.25, theme='light')
 
 def hook_icons(fr, t):
     if not (S['S1b']['t0'] <= t < T2): return
@@ -710,7 +711,7 @@ def compose(k):
         ph = int(round(P(SPLIT_PH))); fr = np.zeros((H, W, 3), np.float32)
         img = speaker_frame(seg, k); ts = seg['a'] + (t - seg['t0'])
         punch = 1 + .06 * math.exp(-(t - seg['t0']) / .09)
-        bot = frame_speaker(grade_speaker(img), seg['take'], ts, 1.15 + .04 * (t - seg['t0']) / 5, .56, W, H - ph, punch)
+        bot = frame_speaker(grade_speaker(img), seg['take'], ts, 1.0 + .03 * (t - seg['t0']) / 5, .56, W, H - ph, punch)
         fr[ph:] = bot
         fr[:ph] = board_split(t, ph)
         sep = np.ones((max(2, int(P(4))), W), np.float32); _blend(fr, sep, 0, ph - int(P(2)), WHITE, .9)
