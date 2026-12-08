@@ -1,6 +1,6 @@
 # Skills knowledge base
 
-Generated 2026-11-30 by `python3 tools/build_skills_kb.py` from every `.claude/skills/*/SKILL.md` in this repo. **194 project skills.** Re-run the script after installing or removing skills.
+Generated 2026-12-08 by `python3 tools/build_skills_kb.py` from every `.claude/skills/*/SKILL.md` in this repo. **195 project skills.** Re-run the script after installing or removing skills.
 
 ## How the skills fit together (house rules win)
 
@@ -322,7 +322,7 @@ Generated 2026-11-30 by `python3 tools/build_skills_kb.py` from every `.claude/s
 | [`motion-pricing`](#motion-pricing) | This skill should be used when the user asks to "quote a motion project", "estimate this animation job", "how much should I charge for this video", "what's my day rate",… | iart-ai/freelance-motion-skills |
 | [`motion-prompt-writer`](#motion-prompt-writer) | Write a complete 8-part Claude Motion prompt (The bar, Format, The one rule, Look, Motion, Never, Before you finish, The scene) for one short looping motion graphic, in … | charlie947/motion-graphics-skills |
 
-### Other (19)
+### Other (20)
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -333,6 +333,7 @@ Generated 2026-11-30 by `python3 tools/build_skills_kb.py` from every `.claude/s
 | [`cut-the-curve`](#cut-the-curve) | The technique catalog: five velocity-matched SEAMS (zoom-through, INVERSE zoom-through, cut-the-curve, waterfall cut, rack-focus blur-cut) plus the two in-scene techniqu… | heygen-com/hyperframes |
 | [`directing-stickman-videos`](#directing-stickman-videos) | Turn topics, requirements, articles or scripts into stickman videos. | kaomei/stickman-video-director |
 | [`free247editor`](#free247editor) | The user's personal video editor in this free247editor folder. | riecodes/free247editor |
+| [`make-the-film`](#make-the-film) | How to work when making a short film or motion piece with picture and sound from an open brief, such as a one-line prompt, a launch film, a title sequence or a showreel. | jamesdimachkie/make-the-film |
 | [`motion-doctrine`](#motion-doctrine) | GATEWAY — load FIRST before composing any HyperFrames animation or video. | heygen-com/hyperframes |
 | [`openmotion`](#openmotion) | Create and edit videos with OpenMotion, recreate a reference video, or adapt an editable template. | nexu-io/openmotion |
 | [`openmotion-director`](#openmotion-director) | Plan and create original motion videos and motion graphics with OpenMotion, including esports recaps, explainers, product demos, and brand films, or first planning how a… | nexu-io/openmotion |
@@ -1101,6 +1102,14 @@ Make animated lower thirds and other broadcast overlays (name straps, corner bug
 - **Folder:** `.claude/skills/ltx2/` (1 files, SKILL.md 256 lines)
 
 AI video generation with LTX-2.3 22B — text-to-video, image-to-video clips for video production. Use when generating video clips, animating images, creating b-roll, animated backgrounds, or motion content. Triggers include video generation, animate image, b-roll, motion, video clip, text-to-video, image-to-video.
+
+### make-the-film
+- **Job:** Other
+- **Source:** jamesdimachkie/make-the-film
+- **Licence:** licensed
+- **Folder:** `.claude/skills/make-the-film/` (2 files, SKILL.md 57 lines)
+
+How to work when making a short film or motion piece with picture and sound from an open brief, such as a one-line prompt, a launch film, a title sequence or a showreel. Use when the film is yours to make end to end.
 
 ### makemyclip-editor
 - **Job:** Talking-head and short-form reel editing

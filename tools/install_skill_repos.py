@@ -88,6 +88,9 @@ REPOS = [  # (owner/repo, commit, prefix, licensed)
     ("mcdenil-skills/AutoMontage-Agent", "ed099ca", "am", True, None, {"sparse": ["/*", "!/docs/images/"], "skills_under": "skills/",
         "note": "this skill drives the AutoMontage-Agent engine in `tools/skill-repos/mcdenil-skills_AutoMontage-Agent` (global "
                 "`automontage` CLI). Relative links below resolve from that repo's `skills/{orig}/` folder; run engine scripts from its root."}),
+    # Dec 8 2026 (user's request): make-the-film (Apache-2.0), a 57-line working loop for code-made short films (find what happens →
+    # proof the biggest doubt → workprint → look/name/change → deliver). Two markdown files, no scripts, no paid APIs.
+    ("jamesdimachkie/make-the-film", "04f6df4", "mtf", True, None, {"sparse": ["/skills/", "/LICENSE", "/examples/"], "skills_under": "skills/"}),
 ]
 REFERENCE_ONLY = [("Dakkshin/after-effects-mcp", "88d5fbf"), ("Arman-Luthra/aftr", "628397d"), ("davidcervinka/vibe-editing", "8faca77"),
                   ("lanayepifanova/Claude-Editor", "b9a2e27"), ("iart-ai/motion-skills", "238dfc5")]

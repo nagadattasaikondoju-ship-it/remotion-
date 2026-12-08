@@ -1102,5 +1102,11 @@
   "from": "nexu-io/openmotion",
   "original_name": "openmotion-video-to-template",
   "licensed": true
+ },
+ {
+  "skill": "make-the-film",
+  "from": "jamesdimachkie/make-the-film",
+  "original_name": "make-the-film",
+  "licensed": true
  }
 ]

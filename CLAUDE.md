@@ -87,6 +87,8 @@ Video editing workspace: Remotion app (`src/`, `pipeline/`) plus HyperFrames pro
     - Fresh container: in the clone, run `npm ci && npm run build:studio`, then `npm ci` in `tools/openmotion-local`, then `start.sh`.
   - Its main skill tells the agent to connect to OpenMotion **Cloud MCP** (OAuth) and not to run locally. Here, use the local runtime by default. The cloud route uploads media to their servers, so ask first. Its GPT Image / Seedance / Suno / Eleven generation is paid: ask first.
   - House rules still win: sound pipeline, captions, One Loop brief, no fabricated clients.
+- `make-the-film` (jamesdimachkie/make-the-film @ 04f6df4, Apache-2.0; Dec 8 2026, user's request): a 57-line working loop for code-made short films. The steps: find what happens ("this happens, so that happens") → proof the biggest doubt → workprint with synced sound → look, name, change → deliver what you saw (measured + eyeballed).
+  Two markdown files (SKILL.md, TOOLING.md), no scripts, no paid APIs. Use it as the working method for original films from an open brief. House rules still win: sound pipeline (its "synthesized score" advice yields to it), captions, One Loop brief.
 - Open-source animation tools (Nov 16 2026, user's list): `synfig` (vector 2D CLI renderer), `pencil2d` (hand-drawn 2D, `QT_QPA_PLATFORM=offscreen`), `pyopenvdb` (OpenVDB volumes, python3.12) via apt;
   Theatre.js + SVG.js in `tools/web-anim` (`npm ci`). All in `bash tools/setup_skill_clis.sh`. OpenToonz (GUI only), Natron (~600 MB portable, ask first) and FreeMoCap (needs multi-camera footage) are not installed; reasons in the KB.
 - `ten-styles-reel` (the user's "10 Claude Animation Styles: Jatayu × Pushpak Viman" PDF, 20 Nov 2026): one 5 s shot (strike at 2.0 s) in ten styles
