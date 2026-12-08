@@ -298,7 +298,7 @@ def caption_y(t):
     if L == 'SPLIT': return 1040
     if L == 'GRAPHIC': return 1040
     seg = seg_at(t)
-    return {'S1a': 1180, 'S1b': 1215, 'S3': 1235, 'S4b': 1215}.get(seg['name'], 1200)
+    return {'S1a': 1180, 'S1b': 1255, 'S3': 1235, 'S4b': 1270}.get(seg['name'], 1200)   # below the chin (faces sit lower now)
 
 def draw_caption(fr, t):
     c = next((c for c in CAPS if c['t0'] - .02 <= t < c['t1']), None)

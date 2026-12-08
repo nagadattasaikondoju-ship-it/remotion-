@@ -61,7 +61,7 @@ Camera (before): face L 17–19, wall L 76–80 with b\* +2.3…+3.5 (warm), whi
 |---|---|
 | Wall neutral (a\*/b\* ≈ 0) | ✅ 0.0 / 0.0 in every LOOK A segment |
 | Skin natural, no plastic skin | ✅ The denoise is edge-preserving and light, and beard and pore texture stay. Clarity is midtone-only. |
-| True black and true white, no clipped skin | ✅ Black L 0.4–0.7, white L 94–98.5; face highlights stay under L 75 |
+| True black and true white, no clipped skin | ✅ Black L 0.4–0.7, white L 94–98.5; face highlights peak at L 71–76 (99.5th percentile), well below clipping |
 | No banding | ✅ The wall histogram has 0–1 empty 8-bit levels (dithered output) |
 | No halos | ✅ Sharpening is 0.85 px radius after the zoom; LOOK B edges were hardened where shirt meets wall; the bloom stays inside the subject |
 | No flicker | ✅ The wall level never moves inside a segment (max jump 0.0–0.7 L). Face jumps (≤ 2.8 L per frame) follow his head moves. |
