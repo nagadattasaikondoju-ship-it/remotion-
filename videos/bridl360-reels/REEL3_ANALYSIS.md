@@ -20,14 +20,14 @@ Standards: `../explainer-ref-study/STYLE_BIBLE.md`, measured against `../explain
 | Take | Speech in take (s) | In raw cut (s) | Romanised (best reading) | Meaning |
 |---|---|---|---|---|
 | 1 | 5.24–9.81 | 5.24–9.81 | "Property konEppuDu ee okka rule gurtu peTTukONDi. Chaala chaala Dabbulu, time save avutaayi." | "When you buy property, remember this one rule. It saves a lot of money and time." |
-| 2 | 3.82–8.39 | 13.94–18.51 | "Manchi property fast gaa kaavaali ante cheap gaa dorakadu… price ekkuva untundi." (Whisper also hears "time paDutundi") | "Want a good property fast? It won't come cheap; the price is higher." ⚠ part unclear |
+| 2 | 3.82–8.39 | 13.94–18.51 | "Manchi property fast gaa kaavaali ante, cheap gaa dorakadu. Time paDutundi, price ekkuva untundi." (**confirmed by the user, 8 Dec**) | "Want a good property fast? It won't come cheap. Otherwise it takes time, and the price is higher." |
 | 3 | 2.50–5.89 | 21.32–24.71 | "Cheap gaa, fast gaa kaavaali ante manchidi dorakadu. Compromise tappadu." | "Want it cheap and fast? You won't get a good one. Compromise is unavoidable." |
 | 4 | 2.82–8.18 | 27.83–33.19 | "MooDu oke saari evaru ivvaleru. Mee priority enti anedi munde decide cheyyandi." | "Nobody can give all three at once. Decide your priority up front." |
 | 5 | 3.42–8.53 | 36.93–42.04 | "Mee budget, mee priority comment lo cheppandi. Mee kosam best properties shortlist chesi pampistaam." | "Tell us your budget and priority in the comments; we'll shortlist the best properties and send them to you." |
 
 **The idea:** the "Good / Fast / Cheap, pick two" triangle applied to buying property, ending in a comment-to-get-a-shortlist CTA. It's a strong, visual concept.
 
-**Possible gap:** the third pair (good + cheap → it takes time) may be inside take 2 ("time paDutundi") or not said at all. The user should confirm.
+**Third pair:** the user confirmed take 2 ends "time paDutundi, price ekkuva untundi", so "good + cheap → it takes time" is covered in take 2's second half.
 
 ## Problems in the raw material (measured)
 1. **Every take opens with an off-camera "3, 2, 1, go!" countdown** (take 1: 0–3.7 s; 2: 0–2.8; 3: 0–1.9; 4: 0–3.2; 5: 0–2.6), then silence until he speaks.
