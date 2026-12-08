@@ -1,5 +1,10 @@
 # Grade note: BRIDL360 reel 3 (talking head)
 
+> **Superseded by revision 3 (user, 8 Dec 2026):** no LOOK B, no subject mask. The final uses one clean studio grade
+> (`grade_clean.py`): wall a*/b* 0.0/0.0, wall L 93–96, skin a* +14…+16 / b* +12, black L 0.5, white L 98.
+> It also uses single sharp camera frames (no frame blending) and gentler zooms, delivered at 1080p (`final1080.sh`).
+> The notes below describe revision 2.
+
 Graded to the user's **BRIDL360 TALKING-HEAD GRADE GUIDE** (8 Dec 2026). Code: `grade.py`. QC: `qc_grade.py`.
 
 ## Which look where
