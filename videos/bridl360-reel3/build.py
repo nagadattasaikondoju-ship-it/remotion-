@@ -100,6 +100,7 @@ T4b = S['S4b']['t0']; t4_pri = wt('4th', 6); t4_dec = wt('4th', 10)
 T5 = S['S5']['t0']; t5_budget = wt('5th', 1); t5_pri = wt('5th', 3); t5_comment = wt('5th', 4); t5_best = wt('5th', 9)
 t5_short = wt('5th', 11); t5_pamp = wt('5th', 13)
 
+BOARD_TRI = (446, 420, .82)                        # triangle + labels centred on the 1080 x 840 board
 SPLIT_PH = 840                                     # board height in the split (the speaker panel below is 1080 tall)
 def layout(t):
     """which composition is on screen: FULL (speaker full frame), SPLIT (board top / speaker bottom), GRAPHIC (board + card), END"""
@@ -521,7 +522,7 @@ def board_split(t, panel_h):
     bg = board_bg(W, int(panel_h))
     if t < T4:
         m_ = eio((t - T2) / .38)                       # the mini triangle grows into the board triangle (through-line)
-        tri = Tri(500 + (470 - 500) * m_, 340 + (490 - 340) * m_, .50 + (.84 - .50) * m_)
+        tri = Tri(500 + (BOARD_TRI[0] - 500) * m_, 340 + (BOARD_TRI[1] - 340) * m_, .50 + (BOARD_TRI[2] - .50) * m_)
         st = tri_state(t)
         draw_tri(bg, tri, 1.0, st['lit'], st['crossed'], st['edge'], st['fill'], st['fill_a'], show_center=st['show_center'], t=t)
         if t >= t_time2 and t < T3:
@@ -636,7 +637,7 @@ def mini_tri(fr, t):
         d = eout((t - t_rule) / .55)
         if d <= 0: return
         cy = 360 if seg_at(t)['name'] == 'S1a' else 340
-        draw_tri(fr, Tri(540 - 40, cy, .50), d, t=t, label_scale=1.25, theme='light')
+        draw_tri(fr, Tri(540 - 40, cy, .50), d, t=t, label_scale=1.25, theme='dark' if seg_at(t)['name'] == 'S1a' else 'light')   # LOOK B room is dark: white lines
     elif T4b <= t < T5:
         a = eout((t - t4_pri) / .4)
         if a <= 0: return
@@ -645,7 +646,7 @@ def mini_tri(fr, t):
                  (eout((t - t4_dec - .2) / .3), 0, 0), apart=1 - a, label_scale=1.35,
                  ticks=(clamp((t - t4_dec) / .3), clamp((t - t4_dec - .18) / .3), 0), theme='light', dim=(0, 0, .62 * eout((t - t4_dec - .35) / .3)))
     elif t3_comp - .02 <= t < T4:                      # cracked badge during COMPROMISE
-        draw_tri(fr, Tri(500, 320, .48), 1.0, (0, 1, 1), (1, 0, 0), (0, 1, 0), crack=1.0, label_scale=1.25, theme='light')
+        draw_tri(fr, Tri(500, 320, .48), 1.0, (0, 1, 1), (1, 0, 0), (0, 1, 0), crack=1.0, label_scale=1.25, theme='dark')   # LOOK B: white on the dark wall
 
 def hook_icons(fr, t):
     if not (S['S1b']['t0'] <= t < T2): return
