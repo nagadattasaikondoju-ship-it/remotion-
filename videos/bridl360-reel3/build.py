@@ -25,7 +25,7 @@ FOOT = '../bridl360-reels/footage/reel3 {}.MP4'
 B1, B2 = '../bridl360-launch/ref/big1.mp4', '../bridl360-launch/ref/big2.mp4'
 FD = 'fonts/'
 
-BLUE = np.array([0, 74, 173], np.float32); LBLUE = np.array([42, 128, 255], np.float32)
+BLUE = np.array([0, 71, 171], np.float32); LBLUE = np.array([42, 128, 255], np.float32)   # BLUE = #0047AB (brand blue, exact)
 NAVY = np.array([8, 28, 74], np.float32); WHITE = np.array([255, 255, 255], np.float32)
 RED = np.array([229, 72, 77], np.float32); GREEN = np.array([47, 191, 113], np.float32); INK = np.array([11, 18, 32], np.float32)
 
@@ -100,6 +100,7 @@ T4b = S['S4b']['t0']; t4_pri = wt('4th', 6); t4_dec = wt('4th', 10)
 T5 = S['S5']['t0']; t5_budget = wt('5th', 1); t5_pri = wt('5th', 3); t5_comment = wt('5th', 4); t5_best = wt('5th', 9)
 t5_short = wt('5th', 11); t5_pamp = wt('5th', 13)
 
+SPLIT_PH = 840                                     # board height in the split (the speaker panel below is 1080 tall)
 def layout(t):
     """which composition is on screen: FULL (speaker full frame), SPLIT (board top / speaker bottom), GRAPHIC (board + card), END"""
     if t < T2: return 'FULL'
@@ -111,7 +112,7 @@ def layout(t):
     return 'END'
 
 # speaker framing per segment: zoom (source px -> 1080 px) and the face's target height in the output frame
-FRAMING = {'S1a': (1.20, 1.25, .42), 'S1b': (1.50, 1.55, .40), 'S3': (1.85, 1.92, .375), 'S4b': (1.55, 1.62, .40)}
+FRAMING = {'S1a': (1.20, 1.25, .42), 'S1b': (1.50, 1.55, .43), 'S3': (1.85, 1.92, .44), 'S4b': (1.55, 1.62, .44)}   # head stays below the triangle
 
 # ---------------------------------------------------------------- face track (YuNet, 10 Hz, 1080x1920 upright coordinates)
 FT = json.load(open('../bridl360-reels/out/reel3_face_track.json'))
@@ -142,40 +143,33 @@ class Reader:
         return self.last
     def close(self): self.p.kill()
 
-_readers = {}; CUR_OFF = [0.0, 0.0]
+_readers = {}; CUR_OFF = [0.0, 0.0]; GRADED = set(); CUR_SEG = ['']
 def speaker_frame(seg, k):
     key = ('spk', seg['name'])
     if key not in _readers:
         for kk in [x for x in _readers if x[0] == 'spk']: _readers.pop(kk).close()
         src = FOOT.format(seg['take']); vf = 'transpose=1,fps=30'; size = (1080, 1920); ss = seg['a']
+        if os.path.exists(f"out/graded/{seg['name']}.mp4"):   # LOOK A / B grade (grade.py), 30 fps, upright, starts at seg['a']
+            src = f"out/graded/{seg['name']}.mp4"; vf = 'null'; ss = 0; GRADED.add(seg['name'])
         if UPS:                                    # AI-upscaled crop (x2) of exactly the region the edit shows, with its offset
-            src = f"{UPS}/{seg['name']}.mp4"; vf = 'fps=30'; ss = 0
+            src = f"{UPS}/{seg['name']}.mp4"; vf = 'fps=30'; ss = 0; GRADED.add(seg['name'])
             o = json.load(open(f"{UPS}/{seg['name']}.json"))
             wh = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height',
                                           '-of', 'csv=p=0', src], text=True).strip().split(',')
             size = (int(wh[0]), int(wh[1])); _readers[('off', seg['name'])] = (o['ox'], o['oy'])
         _readers[key] = Reader(src, ss, seg['b'] - seg['a'], vf, size)
-    CUR_OFF[:] = _readers.get(('off', seg['name']), (0.0, 0.0))
+    CUR_OFF[:] = _readers.get(('off', seg['name']), (0.0, 0.0)); CUR_SEG[0] = seg['name']
     return _readers[key].get(k - seg['k0'])
 
-# Sage by Raghava clips (BRIDL360 portfolio): (source, in, out)
-SAGE = {'villa': (B1, 79.15, 81.95), 'drone': (B2, 63.6, 65.9), 'pool': (B1, 91.55, 94.6)}
-def sage_frame(name, u_sec):
-    key = ('sage', name)
-    if key not in _readers:
-        src, a, b = SAGE[name]; path = src; vf = 'fps=30'; size = (1312, 738)
-        if UPS and os.path.exists(f'{UPS}/sage_{name}.mp4'): path = f'{UPS}/sage_{name}.mp4'; a = 0.0; size = (2624, 1476)
-        _readers[key] = Reader(path, a, SAGE[name][2] - SAGE[name][1], vf, size)
-    r = _readers[key]; kk = int(clamp(u_sec, 0, SAGE[name][2] - SAGE[name][1] - .05) * FPS)
-    return r.get(max(kk, r.k))
-STILLS = {'villa': (B1, 80.2), 'pool': (B1, 92.4), 'night': (B1, 160.6)}
+# Sage by Raghava stills (BRIDL360 portfolio), from the developer's launch films
+STILLS = {'villa': (B1, 80.5), 'drone': (B2, 65.4), 'pool': (B1, 92.7), 'night': (B1, 158.0)}   # sharpest frame in each shot
 _still = {}
 def sage_still(name):
     if name not in _still:
         src, t = STILLS[name]; p = f'{UPS}/still_{name}.png' if UPS else None
         if p and os.path.exists(p): _still[name] = np.asarray(Image.open(p).convert('RGB'))
         else:
-            b = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(t), '-i', src, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+            b = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(t), '-i', src, '-frames:v', '1', '-vf', 'crop=1312:738', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
                                capture_output=True).stdout
             _still[name] = np.frombuffer(b, np.uint8).reshape(738, 1312, 3)
     return _still[name]
@@ -183,8 +177,9 @@ def sage_still(name):
 # ---------------------------------------------------------------- grading
 _lut = None
 def grade_speaker(img):
-    """white shirt on a white wall: hold the highlights, lift the mids a touch, warm slightly, light vignette"""
+    """the real grade is grade.py (LOOK A/B with a subject mask); this simple LUT is only a fallback for ungraded sources"""
     global _lut
+    if CUR_SEG[0] in GRADED: return img
     if _lut is None:
         x = np.arange(256) / 255
         c = np.interp(x, [0, .12, .45, .8, .93, 1], [.015, .10, .46, .80, .905, .955])
@@ -208,7 +203,9 @@ def frame_speaker(img, take, ts, z, face_y, w, h, punch=1.0, xoff=0.0):
     tx = w / 2 + P(xoff) - s * fxs; ty = face_y * h - s * fys
     tx = clamp(tx, w - s * img.shape[1], 0); ty = clamp(ty, h - s * img.shape[0], 0)
     M = np.float32([[s, 0, tx], [0, s, ty]])
-    return cv2.warpAffine(img, M, (int(w), int(h)), flags=cv2.INTER_LANCZOS4 if not DRAFT else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    out = cv2.warpAffine(img, M, (int(w), int(h)), flags=cv2.INTER_LANCZOS4 if not DRAFT else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    if DRAFT: return out
+    o = out.astype(np.float32); return np.clip(o + .32 * (o - cv2.GaussianBlur(o, (0, 0), .85 * SC)), 0, 255)
 
 # ---------------------------------------------------------------- board background (BRIDL360 blue, blueprint grid)
 _bg = {}
@@ -298,7 +295,7 @@ for i, c in enumerate(CAPS):
 
 def caption_y(t):
     L = layout(t)
-    if L == 'SPLIT': return 1052
+    if L == 'SPLIT': return 1040
     if L == 'GRAPHIC': return 1040
     seg = seg_at(t)
     return {'S1a': 1180, 'S1b': 1215, 'S3': 1235, 'S4b': 1215}.get(seg['name'], 1200)
@@ -320,7 +317,7 @@ def draw_caption(fr, t):
     hscale = min(1.0, P(900) / hm.shape[1])
     heights = [P(SS * 1.12) if r == 's' else hm.shape[0] * hscale * .80 for r, _ in lines]
     y = P(caption_y(t)) - sum(heights) / 2
-    if L == 'SPLIT': y = max(y, P(985))                              # never on the board above the seam
+    if L == 'SPLIT': y = max(y, P(SPLIT_PH + 45))                    # never on the board above the seam, always above the head
     for (role, ws), lh in zip(lines, heights):
         cy = y + lh / 2
         if role == 'h':
@@ -366,7 +363,7 @@ class Tri:
     def verts(self): return np.array([[P(self.cx) + P(v[0]) * self.s, P(self.cy) + P(v[1]) * self.s] for v in TRI_N], np.float32)
 
 def draw_tri(fr, tri, draw=1.0, lit=(0, 0, 0), crossed=(0, 0, 0), edge=None, fill=None, fill_a=0.0, label_a=1.0, show_center=0.0,
-             line_col=None, crack=0.0, apart=0.0, t=0.0, label_scale=1.0, ticks=(0, 0, 0), theme='dark'):
+             line_col=None, crack=0.0, apart=0.0, t=0.0, label_scale=1.0, ticks=(0, 0, 0), theme='dark', dim=(0, 0, 0)):
     light = theme == 'light'
     if line_col is None: line_col = NAVY if light else WHITE
     idle = NAVY if light else WHITE; pill_c = BLUE if light else WHITE; pill_t = WHITE if light else BLUE
@@ -378,7 +375,8 @@ def draw_tri(fr, tri, draw=1.0, lit=(0, 0, 0), crossed=(0, 0, 0), edge=None, fil
         x0, y0 = np.floor(V.min(0)).astype(int); x1, y1 = np.ceil(V.max(0)).astype(int)
         x0, y0 = max(x0, 0), max(y0, 0); x1, y1 = min(x1, fr.shape[1]), min(y1, fr.shape[0])
         if x1 - x0 > 4 and y1 - y0 > 4:
-            img = cover(fill, x1 - x0, y1 - y0, 1.0).astype(np.float32)
+            src_, z_, fx_, fy_ = fill if isinstance(fill, tuple) else (fill, 1.0, .5, .5)
+            img = cover(src_, x1 - x0, y1 - y0, z_, fx_, fy_).astype(np.float32)
             m = np.zeros((y1 - y0, x1 - x0), np.float32)
             cv2.fillPoly(m, [np.round((V - [x0, y0]) * 4).astype(np.int32)], 1.0, cv2.LINE_AA, shift=2)
             m = cv2.GaussianBlur(m, (0, 0), P(1.2)) * fill_a
@@ -412,7 +410,7 @@ def draw_tri(fr, tri, draw=1.0, lit=(0, 0, 0), crossed=(0, 0, 0), edge=None, fil
         r = P(13) * max(tri.s, .5) * (1 + .35 * L)
         dot = np.zeros((int(r * 2 + 6), int(r * 2 + 6)), np.float32)
         cv2.circle(dot, (int(r + 3), int(r + 3)), int(r), 1.0, -1, cv2.LINE_AA)
-        paste(fr, dot, vx, vy, idle * (1 - L) + LBLUE * L if L > 0 else idle, appear * (1 - .55 * X))
+        paste(fr, dot, vx, vy, idle * (1 - L) + LBLUE * L if L > 0 else idle, appear * (1 - .55 * X) * (1 - dim[i]))
         if L > .05:
             ring = np.zeros_like(dot); cv2.circle(ring, (int(r + 3), int(r + 3)), int(r), 1.0, max(1, int(P(3))), cv2.LINE_AA)
             paste(fr, ring, vx, vy, WHITE, appear * L)
@@ -425,7 +423,7 @@ def draw_tri(fr, tri, draw=1.0, lit=(0, 0, 0), crossed=(0, 0, 0), edge=None, fil
             pm = rrect_mask(pw, ph, ph / 2)
             paste(fr, pm, lx, ly + P(4) * tri.s, pill_c, appear * clamp(L * 1.6), 1 + .08 * (1 - pop))
         colr = pill_t * clamp(L * 1.6) + idle * (1 - clamp(L * 1.6))
-        paste(fr, lm, lx, ly, colr, appear * label_a * (1 - .6 * X), 1 + .08 * (1 - pop) if L > .02 else 1.0, shadow=.25 if (L < .5 and not light) else 0)
+        paste(fr, lm, lx, ly, colr, appear * label_a * (1 - .6 * X) * (1 - dim[i]), 1 + .08 * (1 - pop) if L > .02 else 1.0, shadow=.25 if (L < .5 and not light) else 0)
         if X > 0:                                       # red cross drawn over the label
             cr = np.zeros((int(lm.shape[0] * 1.0), int(lm.shape[1] * .95)), np.float32); hh, ww = cr.shape
             a1 = clamp(X * 2); a2 = clamp(X * 2 - 1); tw_ = max(2, int(P(7) * tri.s))
@@ -433,10 +431,12 @@ def draw_tri(fr, tri, draw=1.0, lit=(0, 0, 0), crossed=(0, 0, 0), edge=None, fil
             if a2 > 0: cv2.line(cr, (int(ww * .88), int(hh * .22)), (int(ww * .88 - ww * .76 * a2), int(hh * .22 + hh * .56 * a2)), 1.0, tw_, cv2.LINE_AA)
             paste(fr, cr, lx, ly, RED, appear)
         if ticks[i] > 0:
-            tk = np.zeros((int(P(44) * tri.s * 1.2), int(P(44) * tri.s * 1.2)), np.float32); hh, ww = tk.shape
+            dtk = int(max(lm.shape[0] * .62 * .95, P(20))); tk = np.zeros((dtk, dtk), np.float32); hh, ww = tk.shape   # as tall as the pill
+            half = max(lm.shape[1] * .92 + P(24) * tri.s, lm.shape[1]) / 2          # beside the pill, on its centre line
+            tkx, tky = lx + half + P(9) * max(tri.s, .4) + ww / 2, ly + P(4) * tri.s
             pts = np.array([[ww * .2, hh * .55], [ww * .42, hh * .76], [ww * .82, hh * .28]], np.float32); f = clamp(ticks[i])
             cv2.circle(tk, (ww // 2, hh // 2), int(ww * .48), 1.0, -1, cv2.LINE_AA)
-            paste(fr, tk, lx + lm.shape[1] * .5 + P(10), ly - lm.shape[0] * .18, GREEN, f)
+            paste(fr, tk, tkx, tky, GREEN, f)
             chk = np.zeros_like(tk)
             seg1 = clamp(f * 2); seg2 = clamp(f * 2 - 1)
             p1 = pts[0] + (pts[1] - pts[0]) * seg1
@@ -444,7 +444,7 @@ def draw_tri(fr, tri, draw=1.0, lit=(0, 0, 0), crossed=(0, 0, 0), edge=None, fil
             if seg2 > 0:
                 p2 = pts[1] + (pts[2] - pts[1]) * seg2
                 cv2.line(chk, tuple(np.round(pts[1]).astype(int)), tuple(np.round(p2).astype(int)), 1.0, max(2, int(P(5) * tri.s)), cv2.LINE_AA)
-            paste(fr, chk, lx + lm.shape[1] * .5 + P(10), ly - lm.shape[0] * .18, WHITE, f)
+            paste(fr, chk, tkx, tky, WHITE, f)
     if show_center > 0:
         cm, _ = text_mask('Property', 'hand', 84 * tri.s); paste(fr, cm, cen[0], cen[1], WHITE, show_center, shadow=.35)
 
@@ -489,6 +489,10 @@ def check_mask(w, h, th):
     return m
 
 # ---------------------------------------------------------------- the board scenes
+def kb(name, u, fx, fy):
+    """a still with a slow push-in (Ken Burns): (image, zoom, focus x, focus y) for draw_tri's fill"""
+    return (sage_still(name), 1.03 + .07 * eio(clamp(u, 0, 1.3) / 1.3), fx, fy)
+
 def tri_state(t):
     """the triangle's state on the board (S2 to S4a), by time"""
     st = dict(lit=[0, 0, 0], crossed=[0, 0, 0], edge=[0, 0, 0], fill=None, fill_a=0.0, crack=0.0, apart=0.0, show_center=0.0)
@@ -499,16 +503,17 @@ def tri_state(t):
         if t < t_manchi: st['show_center'] = 1.0
         else: st['show_center'] = 1 - clamp((t - t_manchi) / .2)
         if t >= t_manchi:
-            if t < t_fast: st['fill'] = sage_frame('villa', t - t_manchi + .3); st['fill_a'] = eout((t - t_manchi) / .25)
-            elif t < t_time2: st['fill'] = sage_frame('drone', t - t_fast); st['fill_a'] = 1.0
-            else: st['fill'] = sage_frame('pool', t - t_time2); st['fill_a'] = 1.0
+            # GOOD = the finished villa, FAST = the aerial of all the villas going up, then the pool (the price of having both)
+            if t < t_fast: st['fill'] = kb('villa', (t - t_manchi) / (t_fast - t_manchi), .50, .56); st['fill_a'] = eout((t - t_manchi) / .25)
+            elif t < t_time2: st['fill'] = kb('drone', (t - t_fast) / (t_time2 - t_fast), .52, .55); st['fill_a'] = 1.0
+            else: st['fill'] = kb('pool', (t - t_time2) / (T3 - t_time2), .55, .55); st['fill_a'] = 1.0
     else:
         reset = clamp((t - T3) / .2)
         st['lit'] = [0, eout((t - t3_fast) / .3), eout((t - t3_cheap) / .3)]
         st['crossed'][0] = clamp((t - t3_manchi - .05) / .35)
         st['edge'][1] = eout((t - t3_fast - .1) / .35)
         st['crossed'][2] = 0.0
-        if t < T3 + .2: st['fill'] = sage_frame('pool', t - t_time2); st['fill_a'] = 1 - reset
+        if t < T3 + .2: st['fill'] = kb('pool', 1 + (t - T3) / (T3 - t_time2), .55, .55); st['fill_a'] = 1 - reset
     return st
 
 def board_split(t, panel_h):
@@ -516,7 +521,7 @@ def board_split(t, panel_h):
     bg = board_bg(W, int(panel_h))
     if t < T4:
         m_ = eio((t - T2) / .38)                       # the mini triangle grows into the board triangle (through-line)
-        tri = Tri(500 + (470 - 500) * m_, 340 + (545 - 340) * m_, .50 + (.92 - .50) * m_)
+        tri = Tri(500 + (470 - 500) * m_, 340 + (490 - 340) * m_, .50 + (.84 - .50) * m_)
         st = tri_state(t)
         draw_tri(bg, tri, 1.0, st['lit'], st['crossed'], st['edge'], st['fill'], st['fill_a'], show_center=st['show_center'], t=t)
         if t >= t_time2 and t < T3:
@@ -532,15 +537,17 @@ def board_split(t, panel_h):
         scene_s5(bg, t)
     return bg
 
+BADGE = (215, 238, .30)                            # S5 triangle badge (your pick), inside the 72 px side margin
+
 def scene_s5(bg, t):
-    """comment box -> shortlist card -> sent message, plus the triangle badge (your pick) top-left"""
+    """board 1080 x 840: badge (your pick) top-left, comment box -> shortlist card centre, sent message top-right"""
     hh = bg.shape[0]
-    # triangle badge: your pick (Good + Fast)
-    m_ = eio((t - T5) / .38); tri = Tri(500 + (190 - 500) * m_, 340 + (230 - 340) * m_, .50 + (.30 - .50) * m_)
-    draw_tri(bg, tri, 1.0, (1, 1, 0), (0, 0, .6), (1, 0, 0), label_scale=1.25, ticks=(1, 1, 0))
+    m_ = eio((t - T5) / .38); bx, by, bs = BADGE
+    tri = Tri(500 + (bx - 500) * m_, 340 + (by - 340) * m_, .50 + (bs - .50) * m_)
+    draw_tri(bg, tri, 1.0, (1, 1, 0), (0, 0, 0), (1, 0, 0), label_scale=1.25, ticks=(1, 1, 0), dim=(0, 0, .62))
     # 1. comment box
     ca = eout((t - t5_budget + .1) / .3) * (1 - eout((t - t5_best + .05) / .25))   # posted: it gives way to the shortlist
-    cy0 = 560 - 60 * eout((t - t5_best + .05) / .25)
+    cy0 = 575 - 60 * eout((t - t5_best + .05) / .25)
     cw, ch = P(860), P(190); X, Y = P(540), P(cy0)
     if ca > 0:
         paste(bg, rrect_mask(cw, ch, P(36)), X, Y + P(30) * (1 - ca), WHITE, ca, shadow=.35, sh_off=(0, 14), sh_blur=30)
@@ -557,42 +564,42 @@ def scene_s5(bg, t):
             if caret:
                 cm_ = np.ones((int(P(34)), max(2, int(P(3)))), np.float32)
                 paste(bg, cm_, X - cw / 2 + P(128) + tm.shape[1] - P(6), Y + P(8), BLUE, ca)
-        # Post button pressed on "comment"
-        pa = eout((t - t5_comment) / .2)
+        pa = eout((t - t5_comment) / .2)                 # Post button pressed on "comment"
         pm, _ = text_mask('Post', 'bold', 30)
         paste(bg, pm, X + cw / 2 - P(62), Y - P(48) + P(30) * (1 - ca), BLUE * pa + np.array([150, 170, 200], np.float32) * (1 - pa), ca, 1 + .15 * math.sin(clamp((t - t5_comment) / .25) * math.pi))
-    # 2. shortlist card (Sage by Raghava, real facts from the developer's film)
+    # 2. shortlist card (Sage by Raghava, real facts from the developer's film): photo on top, title row, facts row, no dead space
     sa = eout((t - t5_best) / .35)
     if sa > 0:
-        cw2, ch2 = P(860), P(560); X2, Y2 = P(540), P(660) + P(120) * (1 - sa)
+        cw2, ch2 = P(860), P(450); X2, Y2 = P(540), P(602) + P(100) * (1 - sa)
+        top = Y2 - ch2 / 2
         paste(bg, rrect_mask(cw2, ch2, P(40)), X2, Y2, WHITE, sa, shadow=.4, sh_off=(0, 18), sh_blur=36)
-        names = ['villa', 'pool', 'night']; idx = int(max(0, t - t5_best) / .55) % 3
-        ph = cover(sage_still(names[idx]), int(cw2 - P(36)), int(P(330)), 1.04 + .03 * ((t * .7) % 1)).astype(np.float32)
+        names = ['villa', 'pool', 'night']; dt = max(0, t - t5_best); idx = int(dt / .6) % 3
+        ph = cover(sage_still(names[idx]), int(cw2 - P(36)), int(P(280)), 1.04 + .05 * ((dt % .6) / .6), .5, .55).astype(np.float32)
         pmask = rrect_mask(ph.shape[1], ph.shape[0], P(26))
-        _blend(bg, pmask * sa, int(X2 - ph.shape[1] / 2), int(Y2 - ch2 / 2 + P(18)), ph, 1.0)
+        _blend(bg, pmask * sa, int(X2 - ph.shape[1] / 2), int(top + P(18)), ph, 1.0)
         for j in range(3):                               # carousel dots
             dm = np.zeros((int(P(16)), int(P(16))), np.float32); cv2.circle(dm, (int(P(8)), int(P(8))), int(P(6)), 1.0, -1, cv2.LINE_AA)
-            paste(bg, dm, X2 + P((j - 1) * 26), Y2 - ch2 / 2 + P(18) + ph.shape[0] - P(24), WHITE, sa * (1 if j == idx else .5))
-        tm, _ = text_mask('Sage by Raghava', 'bold', 40); paste(bg, tm, X2 - cw2 / 2 + P(36), Y2 + P(150), INK, sa, anchor='l')
+            paste(bg, dm, X2 + P((j - 1) * 26), top + P(18) + ph.shape[0] - P(24), WHITE, sa * (1 if j == idx else .5))
+        ty1 = top + P(18 + 280 + 52); ty2 = ty1 + P(50)
+        tm, _ = text_mask('Sage by Raghava', 'bold', 40); paste(bg, tm, X2 - cw2 / 2 + P(36), ty1, INK, sa, anchor='l')
         sm_, _ = text_mask('Kollur  ·  4 BHK villas  ·  private pool', 'reg', 27)
-        paste(bg, sm_, X2 - cw2 / 2 + P(36), Y2 + P(205), np.array([70, 84, 110], np.float32), sa, anchor='l')
-        # stamp: Shortlisted
-        st = back((t - t5_short) / .3)
+        paste(bg, sm_, X2 - cw2 / 2 + P(36), ty2, np.array([70, 84, 110], np.float32), sa, anchor='l')
+        st = back((t - t5_short) / .3)                   # stamp: Shortlisted, right end of the title row
         if t >= t5_short:
             lm_, _ = text_mask('SHORTLISTED', 'bold', 26, .06); ck = check_mask(P(30), P(24), max(2, int(P(4))))
-            w_, h_ = lm_.shape[1] + ck.shape[1] + P(30), lm_.shape[0] * .78; cxp = X2 + cw2 / 2 - P(40) - w_ / 2; ap = clamp((t - t5_short) / .1)
-            paste(bg, rrect_mask(w_, h_, h_ / 2), cxp, Y2 + P(160), BLUE, ap, 1.3 - .3 * st)
-            paste(bg, ck, cxp - w_ / 2 + P(16) + ck.shape[1] / 2, Y2 + P(160), WHITE, ap, 1.3 - .3 * st)
-            paste(bg, lm_, cxp + ck.shape[1] / 2 + P(4), Y2 + P(160), WHITE, ap, 1.3 - .3 * st)
-    # 3. sent message (WhatsApp-like bubble, BRIDL360 blue)
+            w_, h_ = lm_.shape[1] + ck.shape[1] + P(30), lm_.shape[0] * .78; cxp = X2 + cw2 / 2 - P(36) - w_ / 2; ap = clamp((t - t5_short) / .1)
+            paste(bg, rrect_mask(w_, h_, h_ / 2), cxp, ty1, BLUE, ap, 1.3 - .3 * st)
+            paste(bg, ck, cxp - w_ / 2 + P(16) + ck.shape[1] / 2, ty1, WHITE, ap, 1.3 - .3 * st)
+            paste(bg, lm_, cxp + ck.shape[1] / 2 + P(4), ty1, WHITE, ap, 1.3 - .3 * st)
+    # 3. sent message (BRIDL360 blue bubble) top-right, level with the badge
     ma = eout((t - t5_pamp) / .3)
     if ma > 0:
-        bw, bh = P(640), P(104); X3, Y3 = P(1080 - 70) - bw / 2, hh - P(70) - bh / 2 + P(40) * (1 - ma)
+        bw, bh = P(560), P(100); X3, Y3 = P(1080 - 72) - bw / 2, P(by) + P(30) * (1 - ma)
         paste(bg, rrect_mask(bw, bh, P(30)), X3, Y3, LBLUE, ma, shadow=.35, sh_off=(0, 10), sh_blur=22)
         mm, _ = text_mask('Your shortlist is ready', 'semi', 32); paste(bg, mm, X3 - bw / 2 + P(30), Y3 - P(4), WHITE, ma, anchor='l')
         ticks_c = WHITE if t - t5_pamp < .35 else np.array([150, 230, 255], np.float32)
         ck = check_mask(P(26), P(20), max(2, int(P(3.5))))
-        paste(bg, ck, X3 + bw / 2 - P(62), Y3 + P(22), ticks_c, ma); paste(bg, ck, X3 + bw / 2 - P(48), Y3 + P(22), ticks_c, ma)
+        paste(bg, ck, X3 + bw / 2 - P(58), Y3 + P(22), ticks_c, ma); paste(bg, ck, X3 + bw / 2 - P(44), Y3 + P(22), ticks_c, ma)
 
 def scene_graphic(t):
     """S4a: full board, triangle lights all three at 'oke saari', breaks at 'ivvaleru'; speaker in a CAP-2 style card"""
@@ -633,12 +640,12 @@ def mini_tri(fr, t):
     elif T4b <= t < T5:
         a = eout((t - t4_pri) / .4)
         if a <= 0: return
-        tri = Tri(500, 340, .50)
-        draw_tri(fr, tri, 1.0, (eout((t - t4_dec) / .3), eout((t - t4_dec - .18) / .3), 0), (0, 0, clamp((t - t4_dec - .35) / .3) * .6),
+        tri = Tri(500, 330, .50)
+        draw_tri(fr, tri, 1.0, (eout((t - t4_dec) / .3), eout((t - t4_dec - .18) / .3), 0), (0, 0, 0),
                  (eout((t - t4_dec - .2) / .3), 0, 0), apart=1 - a, label_scale=1.35,
-                 ticks=(clamp((t - t4_dec) / .3), clamp((t - t4_dec - .18) / .3), 0), theme='light')
+                 ticks=(clamp((t - t4_dec) / .3), clamp((t - t4_dec - .18) / .3), 0), theme='light', dim=(0, 0, .62 * eout((t - t4_dec - .35) / .3)))
     elif t3_comp - .02 <= t < T4:                      # cracked badge during COMPROMISE
-        draw_tri(fr, Tri(500, 340, .50), 1.0, (0, 1, 1), (1, 0, 0), (0, 1, 0), crack=1.0, label_scale=1.25, theme='light')
+        draw_tri(fr, Tri(500, 320, .48), 1.0, (0, 1, 1), (1, 0, 0), (0, 1, 0), crack=1.0, label_scale=1.25, theme='light')
 
 def hook_icons(fr, t):
     if not (S['S1b']['t0'] <= t < T2): return
@@ -662,8 +669,9 @@ def scene_end(t):
     size = P(420); cx, cy = P(540), P(800)
     fly = eio(u / .35)
     if fly < 1:
-        tx, ty = 190 + (540 - 150 - 190) * fly, 230 + (800 - 130 - 230) * fly
-        draw_tri(fr, Tri(tx, ty, .30 * (1 - .5 * fly)), 1.0, (1 - fly, 1 - fly, 0), label_a=1 - fly, label_scale=1.25)
+        tx, ty = BADGE[0] + (540 - 150 - BADGE[0]) * fly, BADGE[1] + (800 - 130 - BADGE[1]) * fly
+        draw_tri(fr, Tri(tx, ty, BADGE[2] * (1 - .5 * fly)), 1.0, (1 - fly, 1 - fly, 0), label_a=1 - fly, label_scale=1.25,
+                 ticks=(1 - fly, 1 - fly, 0), dim=(0, 0, .62))
     m = mark_mask(size); sweep = eio((u - .12) / .8) * 1.03
     if sweep > 0:
         h, w = m.shape; gy, gx = np.mgrid[0:h, 0:w]; ang = (np.arctan2(gx - w / 2, -(gy - h / 2)) / (2 * np.pi)) % 1.0
@@ -698,10 +706,10 @@ def compose(k):
     elif L == 'FULL':
         fr = speaker_full(t, k, seg); mini_tri(fr, t); hook_icons(fr, t)
     else:                                                      # SPLIT
-        ph = int(round(P(960))); fr = np.zeros((H, W, 3), np.float32)
+        ph = int(round(P(SPLIT_PH))); fr = np.zeros((H, W, 3), np.float32)
         img = speaker_frame(seg, k); ts = seg['a'] + (t - seg['t0'])
         punch = 1 + .06 * math.exp(-(t - seg['t0']) / .09)
-        bot = frame_speaker(grade_speaker(img), seg['take'], ts, 1.32 + .04 * (t - seg['t0']) / 5, .47, W, H - ph, punch)
+        bot = frame_speaker(grade_speaker(img), seg['take'], ts, 1.15 + .04 * (t - seg['t0']) / 5, .56, W, H - ph, punch)
         fr[ph:] = bot
         fr[:ph] = board_split(t, ph)
         sep = np.ones((max(2, int(P(4))), W), np.float32); _blend(fr, sep, 0, ph - int(P(2)), WHITE, .9)

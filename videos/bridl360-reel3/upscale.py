@@ -1,7 +1,8 @@
 """4K master sources: Real-ESRGAN (realesr-general-x4v3, BSD-3, local CPU) on only what the edit shows.
 1. Measure, frame by frame, which part of each take the edit uses (build.py's own framing), union per segment + margin.
 2. Upscale that crop x4 and store it at x2 (= 2160-wide scale), with its offset, as out/ups/<segment>.mp4 + .json.
-3. Upscale the Sage by Raghava clips (villa / drone / pool) and the 3 shortlist stills the same way.
+   The source is the GRADED segment (out/graded/<segment>.mp4 from grade.py): grade first, then upscale (the grade guide's order).
+3. Upscale the Sage by Raghava stills (triangle fill + shortlist card) the same way.
 /usr/bin/python3 -P upscale.py   (resumable: finished files are skipped)"""
 import os, sys, json, subprocess, time, numpy as np, cv2, torch
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
@@ -38,7 +39,7 @@ for r in list(B._readers.values()): r.close()
 B._readers.clear()
 
 # ---- 2. the model
-torch.set_num_threads(os.cpu_count())
+torch.set_num_threads(int(os.environ.get('THREADS', os.cpu_count())))
 model = U.SRVGGNetCompact(); model.load_state_dict(load_file(U.WEIGHTS)); model.eval()
 try: model = model.to(torch.bfloat16); DT = torch.bfloat16
 except Exception: DT = torch.float32
@@ -60,29 +61,22 @@ def frames(path, ss, dur, vf, w, h):
 
 def encode(path, w, h):
     return subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', '30', '-i', '-',
-                             '-c:v', 'libx264', '-preset', 'medium', '-crf', '6', '-pix_fmt', 'yuv444p', path + '.part.mp4'], stdin=subprocess.PIPE)
+                             '-c:v', 'libx264', '-preset', 'medium', '-crf', '9', '-pix_fmt', 'yuv444p', path + '.part.mp4'], stdin=subprocess.PIPE)
 
 t0 = time.time()
+for name in B.STILLS:                      # stills first: they are quick and the triangle needs them
+    dst = f'{OUT}/still_{name}.png'
+    if os.path.exists(dst): continue
+    cv2.imwrite(dst, cv2.cvtColor(up2(B.sage_still(name)), cv2.COLOR_RGB2BGR))
 for s in B.SEG:
     n = s['name']; dst = f'{OUT}/{n}.mp4'
     if os.path.exists(dst): continue
+    while not os.path.exists(f'out/graded/{n}.mp4'): time.sleep(5)       # follows grade.py segment by segment
     x0, y0, x1, y1 = CROPS[n]; nf = s['k1'] - s['k0']; enc = encode(f'{OUT}/{n}', (x1 - x0) * 2, (y1 - y0) * 2); done = 0
-    for f in frames(B.FOOT.format(s['take']), s['a'], s['b'] - s['a'] + .2, 'transpose=1,fps=30', 1080, 1920):
+    for f in frames(f'out/graded/{n}.mp4', 0, s['b'] - s['a'] + .2, 'null', 1080, 1920):
         enc.stdin.write(up2(f[y0:y1, x0:x1]).tobytes()); done += 1
         if done % 10 == 0: print(f'{n} {done}/{nf}  {time.time() - t0:.0f}s', flush=True)
         if done >= nf + 2: break
     enc.stdin.close(); enc.wait(); os.replace(f'{OUT}/{n}.part.mp4', dst)
     json.dump({'ox': x0, 'oy': y0}, open(f'{OUT}/{n}.json', 'w'))
-for name, (src, a, b) in B.SAGE.items():
-    dst = f'{OUT}/sage_{name}.mp4'
-    if os.path.exists(dst): continue
-    enc = encode(f'{OUT}/sage_{name}', 2624, 1476); done = 0
-    for f in frames(src, a, b - a + .1, 'fps=30', 1312, 738):
-        enc.stdin.write(up2(f).tobytes()); done += 1
-        if done % 10 == 0: print(f'sage_{name} {done}  {time.time() - t0:.0f}s', flush=True)
-    enc.stdin.close(); enc.wait(); os.replace(f'{OUT}/sage_{name}.part.mp4', dst)
-for name in B.STILLS:
-    dst = f'{OUT}/still_{name}.png'
-    if os.path.exists(dst): continue
-    cv2.imwrite(dst, cv2.cvtColor(up2(B.sage_still(name)), cv2.COLOR_RGB2BGR))
 print('done', f'{time.time() - t0:.0f}s')
