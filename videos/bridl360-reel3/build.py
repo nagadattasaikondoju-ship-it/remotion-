@@ -167,7 +167,7 @@ STILLS = {'villa': (B1, 80.5), 'drone': (B2, 65.4), 'pool': (B1, 92.7), 'night':
 _still = {}
 def sage_still(name):
     if name not in _still:
-        src, t = STILLS[name]; p = f'{UPS}/still_{name}.png' if UPS else None
+        src, t = STILLS[name]; p = f'{UPS or "out/ups"}/still_{name}.png'   # AI-upscaled stills whenever they exist
         if p and os.path.exists(p): _still[name] = np.asarray(Image.open(p).convert('RGB'))
         else:
             b = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(t), '-i', src, '-frames:v', '1', '-vf', 'crop=1312:738', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
@@ -718,7 +718,7 @@ def compose(k):
     # the end-card transition: the split board grows over the frame (last .3 s of S5)
     return fr
 
-def render(frames=None, out='out/pic.mp4'):
+def render(frames=None, out=os.environ.get('PIC', 'out/pic.mp4')):
     ks = range(N) if frames is None else frames
     if frames is None:
         enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
