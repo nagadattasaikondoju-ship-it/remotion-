@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# BRIDL360 reel 4 "raw cut" (This or That): the 6 clips in file order (1st → 6th), each "3, 2, 1, go" countdown cut off,, turned upright (transpose=1), each tail trimmed
+# BRIDL360 reel 4 "raw cut" (This or That): the 7 clips (1st → 4th, MVI_1823, 5th, 6th), each "3, 2, 1, go" countdown cut off,, turned upright (transpose=1), each tail trimmed
 # tail trimmed 0.3 s after the last word (no cuts inside an answer), 15 ms audio fades at the joins,
 # two-pass loudnorm −14 LUFS. No grade, no captions, no music.
 set -euo pipefail
 cd "$(dirname "$0")"
 F=footage; N=BRIDL360_Reel4_RawCut_1080x1920
 # clip : start (first word after the countdown − 0.1 s) : end (last word + 0.3 s)
-CLIPS=("reel4 1st.MP4:1.90:6.20" "reel4 2nd.MP4:2.50:9.44" "reel4 3rd.MP4:3.15:10.42" "reel4 4th.MP4:2.72:9.28" "reel4 5th.MP4:2.50:8.64" "reel4 6th.MP4:3.15:9.96")
+CLIPS=("reel4 1st.MP4:1.90:6.20" "reel4 2nd.MP4:2.50:9.44" "reel4 3rd.MP4:3.15:10.42" "reel4 4th.MP4:2.72:9.28" "reel4 MVI_1823.MP4:4.35:14.00" "reel4 5th.MP4:2.50:8.64" "reel4 6th.MP4:3.15:9.96")   # MVI_1823 (under construction or ready to move) goes after the 4th take (user, 8 Dec)
 IN=(); FC=""; CAT=""
 for i in "${!CLIPS[@]}"; do
   IFS=: read -r f s e <<< "${CLIPS[$i]}"; IN+=(-i "$F/$f")
