@@ -4,9 +4,10 @@
 #   bash build.sh final        full-quality 1080x1920 final (H.264 High, CRF 16, Rec.709, AAC 48 kHz)
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); REPO=$(cd "$HERE/../.." && pwd); cd "$HERE"
-N=BRIDL360_Reel4_ThisOrThat
+N=BRIDL360_Reel4_ThisOrThat_PropertyEdition
 export REAL_SFX_CONFIG=$REPO/tools/real-sfx.config.json REAL_SFX_INDEX=$REPO/tools/real-sfx.index.json
-if [ "${1:-}" = final ]; then python3 build.py; else DRAFT=${DRAFT:-1} python3 build.py; fi
+P=${PICTURE:-build2.py}   # version 2 (REF2 layout) is the current reel; build.py = version 1
+if [ "${1:-}" = final ]; then python3 $P; else DRAFT=${DRAFT:-1} python3 $P; fi
 python3 make_audio.py
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/pic.mp4)
 ffmpeg -nostdin -v error -y -i out/pic.mp4 -i out/bed.wav -map 0:v -map 1:a -c:v copy -c:a pcm_s16le -shortest out/pic_bed.mov
