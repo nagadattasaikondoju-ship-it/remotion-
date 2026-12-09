@@ -61,7 +61,9 @@ if __name__ == '__main__':
         lab = cv2.cvtColor(g.astype(np.float32) / 255, cv2.COLOR_RGB2Lab)
         print('wall', np.round(np.median(lab[300:800, 720:1000].reshape(-1, 3), 0), 1), 'black/white', round(float(np.percentile(lab[..., 0], .1)), 1), round(float(np.percentile(lab[..., 0], 99.9)), 1))
     else:
+        only = sys.argv[1].split(',') if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else None   # parallel workers: python3 grade5.py 3rd,4th
         for c, a, b in CLIPS:
+            if only and c not in only: continue
             dst = f'{OUT}/{c}.mp4'
             if os.path.exists(dst): continue
             n = int((b - a) * 30) + 3

@@ -142,12 +142,13 @@ def compose(k):
     if t < T_END - .02: draw_header(fr)                                     # the header stays through every swap (REF2)
     return fr
 
-def render(frames=None, out='out/pic.mp4'):
+def render(frames=None, out=os.environ.get('PIC', 'out/pic.mp4')):
     if frames is None:
         enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                                 '-c:v', 'libx264', '-crf', '20' if DRAFT else '8', '-preset', 'veryfast' if DRAFT else 'medium', '-pix_fmt', 'yuv420p',
                                 '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', out], stdin=subprocess.PIPE)
-        for k in range(N):
+        k0, k1 = int(os.environ.get('K0', 0)), int(os.environ.get('K1', N))   # a slice, for parallel rendering
+        for k in range(k0, k1):
             enc.stdin.write(np.clip(compose(k), 0, 255).astype(np.uint8).tobytes())
             if k % 90 == 0: print(f'{k}/{N}', flush=True)
         enc.stdin.close(); enc.wait()
