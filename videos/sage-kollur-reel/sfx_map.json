@@ -1,76 +1,49 @@
 {
- "softboom": {
-  "id": 27,
-  "role": "hit",
-  "gain_db": -6,
-  "max_dur": 2.0
- },
- "metalhit": {
-  "id": 25,
-  "role": "hit",
-  "gain_db": -3,
-  "max_dur": 1.4
- },
- "maphit": {
-  "id": 28,
+ "boom": {
+  "file": "/home/user/remotion-/videos/sage-kollur-reel/inputs/sfx_ref/boom_refg.wav",
   "role": "hit",
   "gain_db": -2,
-  "max_dur": 2.5
- },
- "lowthump": {
-  "id": 29,
-  "role": "hit",
-  "gain_db": -6,
   "max_dur": 1.6
  },
- "reveal": {
-  "id": 32,
+ "whip": {
+  "file": "/home/user/remotion-/videos/sage-kollur-reel/inputs/sfx_ref/whip_infoghar.wav",
+  "role": "whoosh"
+ },
+ "swish": {
+  "file": "/home/user/remotion-/videos/sage-kollur-reel/inputs/sfx_ref/swish_infoghar.wav",
+  "role": "whoosh",
+  "gain_db": -2
+ },
+ "pop_big": {
+  "file": "/home/user/remotion-/videos/sage-kollur-reel/inputs/sfx_ref/thud_infoghar.wav",
+  "role": "hit",
+  "gain_db": -4,
+  "max_dur": 1.0
+ },
+ "impact": {
+  "file": "/home/user/remotion-/videos/sage-kollur-reel/inputs/sfx_ref/impact_bridl.wav",
+  "role": "hit",
+  "gain_db": -2
+ },
+ "impact_big": {
+  "file": "/home/user/remotion-/videos/sage-kollur-reel/inputs/sfx_ref/subdrop_bridl.wav",
   "role": "hit",
   "gain_db": 0,
-  "max_dur": 3.5
+  "max_dur": 1.6
  },
- "slogan": {
-  "id": 27,
-  "role": "hit",
-  "gain_db": -3,
-  "max_dur": 2.0
+ "pop": {
+  "file": "/home/user/remotion-/videos/sage-kollur-reel/inputs/sfx_ref/pop_infoghar.wav",
+  "role": "pop",
+  "max_dur": 0.4
  },
- "riser_short": {
-  "id": 43,
-  "role": "riser",
-  "anchor": "peak"
- },
- "riser_long": {
-  "id": 44,
-  "role": "riser",
-  "anchor": "peak",
-  "max_dur": 3.6,
-  "fade_in": 1.2
- },
- "jet": {
-  "id": 83,
-  "role": "vehicle",
-  "anchor": "peak",
-  "fade_in": 2.5,
-  "max_dur": 8.0,
-  "gain_db": 2
- },
- "splash": {
-  "id": 78,
-  "role": "water",
-  "max_dur": 1.3
- },
- "twinkle": {
-  "id": 86,
+ "ding": {
+  "file": "/home/user/remotion-/videos/sage-kollur-reel/inputs/sfx_ref/ding_bridl.wav",
   "role": "chime",
-  "gain_db": -4,
-  "max_dur": 2.0
+  "gain_db": -2
  },
- "whoosh": {
-  "pick": {
-   "role": "whoosh",
-   "query": "whoosh",
-   "max_dur": 1.3
-  }
+ "click": {
+  "file": "/home/user/remotion-/videos/sage-kollur-reel/inputs/sfx_ref/tap_infoghar.wav",
+  "role": "click",
+  "max_dur": 0.3
  }
 }
