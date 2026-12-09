@@ -1,7 +1,7 @@
 [
  {
   "t": 0.0,
-  "type": "thump",
+  "type": "softboom",
   "g": 0.55,
   "note": "frame 1: the hook slogan is already up (soft low hit)"
  },
@@ -25,7 +25,7 @@
  },
  {
   "t": 4.6,
-  "type": "hit",
+  "type": "metalhit",
   "g": 0.55,
   "note": "VS disc lands"
  },
@@ -43,14 +43,13 @@
  },
  {
   "t": 8.36,
-  "type": "riser",
+  "type": "riser_short",
   "g": 0.8,
-  "note": "riser 1 into the map (ends as the cards fold away)",
-  "len": 1.3
+  "note": "riser 1 into the map (peaks as the cards fold away)"
  },
  {
   "t": 8.36,
-  "type": "hit",
+  "type": "maphit",
   "g": 0.7,
   "note": "map reveal: Hyderabad zones"
  },
@@ -62,7 +61,7 @@
  },
  {
   "t": 9.5,
-  "type": "thump",
+  "type": "lowthump",
   "g": 0.55,
   "note": "West zone lifts as a 3D slab"
  },
@@ -140,16 +139,15 @@
  },
  {
   "t": 25.28,
-  "type": "thump",
+  "type": "lowthump",
   "g": 0.5,
   "note": "cards fold into the map; ring pulse"
  },
  {
-  "t": 26.4,
+  "t": 27.0,
   "type": "jet",
   "g": 0.5,
-  "note": "airport route: real jet pass under the plane icon",
-  "len": 1.6
+  "note": "airport route: real jet pass, peak as the plane lands on RGIA"
  },
  {
   "t": 27.0,
@@ -159,14 +157,13 @@
  },
  {
   "t": 28.74,
-  "type": "riser",
+  "type": "riser_long",
   "g": 0.85,
-  "note": "riser 2 into the dive (ends on the reveal)",
-  "len": 1.6
+  "note": "riser 2 into the dive (peaks on the reveal)"
  },
  {
   "t": 28.74,
-  "type": "hit",
+  "type": "reveal",
   "g": 0.85,
   "note": "REVEAL: Sage by Raghava (loudest stack)"
  },
@@ -184,7 +181,7 @@
  },
  {
   "t": 33.18,
-  "type": "success",
+  "type": "twinkle",
   "g": 0.45,
   "note": "169 villas land"
  },
@@ -226,14 +223,13 @@
  },
  {
   "t": 46.04,
-  "type": "riser",
+  "type": "riser_short",
   "g": 0.7,
-  "note": "riser 3 into the CTA (ends on the night aerial)",
-  "len": 1.2
+  "note": "riser 3 into the CTA (peaks on the night aerial)"
  },
  {
   "t": 48.5,
-  "type": "hit",
+  "type": "slogan",
   "g": 0.6,
   "note": "COMMENT POOL slogan"
  },
@@ -272,13 +268,6 @@
   "type": "pop",
   "g": 0.5,
   "note": "DETAILS IN DM"
- },
- {
-  "t": 52.0,
-  "type": "riser",
-  "g": 0.6,
-  "note": "riser 4 (low) into the end card",
-  "len": 1.0
  },
  {
   "t": 52.05,
