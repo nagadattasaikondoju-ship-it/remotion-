@@ -6,6 +6,7 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); REPO=$(cd "$HERE/../.." && pwd); cd "$HERE"
 N=BRIDL360_Reel4_ThisOrThat_PropertyEdition
 export REAL_SFX_CONFIG=$REPO/tools/real-sfx.config.json REAL_SFX_INDEX=$REPO/tools/real-sfx.index.json
+export GRADED_DIR=${GRADED_DIR:-out/graded5}   # natural-light grade (grade5.py)
 P=${PICTURE:-build2.py}   # version 2 (REF2 layout) is the current reel; build.py = version 1
 if [ "${1:-}" = final ]; then python3 $P; else DRAFT=${DRAFT:-1} python3 $P; fi
 python3 make_audio.py

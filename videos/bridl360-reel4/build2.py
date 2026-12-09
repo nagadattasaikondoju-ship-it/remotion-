@@ -48,7 +48,9 @@ def frame_speaker(img, c, ts, z):
     tx = clamp(tx, W - z * img.shape[1], 0); ty = clamp(ty, H - z * img.shape[0], 0)
     out = cv2.warpAffine(img, np.float32([[z, 0, tx], [0, z, ty]]), (W, H), flags=cv2.INTER_LINEAR if DRAFT else cv2.INTER_LANCZOS4,
                          borderMode=cv2.BORDER_REFLECT).astype(np.float32)
-    if not DRAFT: out = np.clip(out + .45 * (out - cv2.GaussianBlur(out, (0, 0), .8)), 0, 255)       # crisp fine detail, no halo
+    if not DRAFT:                                                          # edge-aware: real edges only, clamped = no halos, no noise boost
+        d = out - cv2.GaussianBlur(out, (0, 0), .9); g = np.clip((np.abs(d).max(2, keepdims=True) - 1.5) / 3, 0, 1)
+        out = np.clip(out + np.clip(.35 * d * g, -6, 6), 0, 255)
     return out
 
 # ---------------------------------------------------------------- persistent header (REF2: y 19-25 % of the frame, ~80 % wide)

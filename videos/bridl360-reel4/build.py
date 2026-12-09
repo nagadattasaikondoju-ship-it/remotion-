@@ -76,7 +76,7 @@ def speaker(s, k):
     key = (s['clip'], s['a'])
     if key not in _rd:
         for kk in list(_rd): _rd.pop(kk).close()
-        _rd[key] = Reader(f"out/graded/{s['clip']}.mp4", s['a'] - CLIP_A[s['clip']])
+        _rd[key] = Reader(f"{os.environ.get('GRADED_DIR', 'out/graded')}/{s['clip']}.mp4", s['a'] - CLIP_A[s['clip']])
     return _rd[key].get(k - s['k0'])
 
 def zoom_at(t, s):
