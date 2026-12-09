@@ -1,0 +1,289 @@
+[
+ {
+  "t": 0.0,
+  "type": "thump",
+  "g": 0.55,
+  "note": "frame 1: the hook slogan is already up (soft low hit)"
+ },
+ {
+  "t": 1.42,
+  "type": "pop",
+  "g": 0.5,
+  "note": "Kokapet pin"
+ },
+ {
+  "t": 2.8,
+  "type": "whoosh",
+  "g": 0.45,
+  "note": "tower card opens from the Kokapet pin"
+ },
+ {
+  "t": 3.93,
+  "type": "whoosh",
+  "g": 0.75,
+  "note": "camera whips west to Kollur (fastest frame)"
+ },
+ {
+  "t": 4.6,
+  "type": "hit",
+  "g": 0.55,
+  "note": "VS disc lands"
+ },
+ {
+  "t": 5.26,
+  "type": "pop",
+  "g": 0.5,
+  "note": "PRIVATE POOL chip"
+ },
+ {
+  "t": 7.0,
+  "type": "click",
+  "g": 0.5,
+  "note": "VS flips to ?"
+ },
+ {
+  "t": 8.36,
+  "type": "riser",
+  "g": 0.8,
+  "note": "riser 1 into the map (ends as the cards fold away)",
+  "len": 1.3
+ },
+ {
+  "t": 8.36,
+  "type": "hit",
+  "g": 0.7,
+  "note": "map reveal: Hyderabad zones"
+ },
+ {
+  "t": 8.5,
+  "type": "pop",
+  "g": 0.5,
+  "note": "Kollur pin"
+ },
+ {
+  "t": 9.5,
+  "type": "thump",
+  "g": 0.55,
+  "note": "West zone lifts as a 3D slab"
+ },
+ {
+  "t": 10.9,
+  "type": "whoosh",
+  "g": 0.7,
+  "note": "fly in to Kollur / ORR"
+ },
+ {
+  "t": 11.32,
+  "type": "magic",
+  "g": 0.4,
+  "note": "ORR ring lights up"
+ },
+ {
+  "t": 12.44,
+  "type": "pop",
+  "g": 0.55,
+  "note": "10 MIN lands as the route reaches the ORR"
+ },
+ {
+  "t": 13.45,
+  "type": "whoosh",
+  "g": 0.55,
+  "note": "camera pulls back east"
+ },
+ {
+  "t": 14.26,
+  "type": "pop",
+  "g": 0.45,
+  "note": "Financial District pin"
+ },
+ {
+  "t": 15.56,
+  "type": "pop",
+  "g": 0.45,
+  "note": "Gachibowli pin"
+ },
+ {
+  "t": 16.98,
+  "type": "pop",
+  "g": 0.5,
+  "note": "25 MIN lands"
+ },
+ {
+  "t": 18.06,
+  "type": "pop",
+  "g": 0.45,
+  "note": "Tellapur pin"
+ },
+ {
+  "t": 19.24,
+  "type": "pop",
+  "g": 0.45,
+  "note": "Narsingi pin"
+ },
+ {
+  "t": 21.05,
+  "type": "whoosh",
+  "g": 0.5,
+  "note": "map dims; school card opens"
+ },
+ {
+  "t": 22.62,
+  "type": "whoosh",
+  "g": 0.35,
+  "note": "card swap: hospitals"
+ },
+ {
+  "t": 23.46,
+  "type": "whoosh",
+  "g": 0.35,
+  "note": "card swap: universities"
+ },
+ {
+  "t": 25.28,
+  "type": "thump",
+  "g": 0.5,
+  "note": "cards fold into the map; ring pulse"
+ },
+ {
+  "t": 26.4,
+  "type": "jet",
+  "g": 0.5,
+  "note": "airport route: real jet pass under the plane icon",
+  "len": 1.6
+ },
+ {
+  "t": 27.0,
+  "type": "pop",
+  "g": 0.45,
+  "note": "airport pin"
+ },
+ {
+  "t": 28.74,
+  "type": "riser",
+  "g": 0.85,
+  "note": "riser 2 into the dive (ends on the reveal)",
+  "len": 1.6
+ },
+ {
+  "t": 28.74,
+  "type": "hit",
+  "g": 0.85,
+  "note": "REVEAL: Sage by Raghava (loudest stack)"
+ },
+ {
+  "t": 30.5,
+  "type": "magic",
+  "g": 0.4,
+  "note": "plot outline draws on the satellite"
+ },
+ {
+  "t": 31.62,
+  "type": "pop",
+  "g": 0.5,
+  "note": "20.86 ACRES"
+ },
+ {
+  "t": 33.18,
+  "type": "success",
+  "g": 0.45,
+  "note": "169 villas land"
+ },
+ {
+  "t": 34.3,
+  "type": "whoosh",
+  "g": 0.5,
+  "note": "product card opens"
+ },
+ {
+  "t": 35.12,
+  "type": "pop",
+  "g": 0.45,
+  "note": "3 FLOORS"
+ },
+ {
+  "t": 36.22,
+  "type": "pop",
+  "g": 0.45,
+  "note": "4 BEDROOMS"
+ },
+ {
+  "t": 37.34,
+  "type": "pop",
+  "g": 0.45,
+  "note": "335-400 SQ YD"
+ },
+ {
+  "t": 41.54,
+  "type": "splash",
+  "g": 0.4,
+  "note": "own swimming pool: real water"
+ },
+ {
+  "t": 43.18,
+  "type": "click",
+  "g": 0.45,
+  "note": "40 FT measure line"
+ },
+ {
+  "t": 46.04,
+  "type": "riser",
+  "g": 0.7,
+  "note": "riser 3 into the CTA (ends on the night aerial)",
+  "len": 1.2
+ },
+ {
+  "t": 48.5,
+  "type": "hit",
+  "g": 0.6,
+  "note": "COMMENT POOL slogan"
+ },
+ {
+  "t": 48.57,
+  "type": "key",
+  "g": 0.4,
+  "note": "typing P"
+ },
+ {
+  "t": 48.77,
+  "type": "key",
+  "g": 0.4,
+  "note": "typing O"
+ },
+ {
+  "t": 48.97,
+  "type": "key",
+  "g": 0.4,
+  "note": "typing O"
+ },
+ {
+  "t": 49.17,
+  "type": "key",
+  "g": 0.4,
+  "note": "typing L"
+ },
+ {
+  "t": 49.44,
+  "type": "click",
+  "g": 0.55,
+  "note": "comment sent"
+ },
+ {
+  "t": 50.74,
+  "type": "pop",
+  "g": 0.5,
+  "note": "DETAILS IN DM"
+ },
+ {
+  "t": 52.0,
+  "type": "riser",
+  "g": 0.6,
+  "note": "riser 4 (low) into the end card",
+  "len": 1.0
+ },
+ {
+  "t": 52.05,
+  "type": "whoosh",
+  "g": 0.4,
+  "note": "end card: Sage logo wall"
+ }
+]

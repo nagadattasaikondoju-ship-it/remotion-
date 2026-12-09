@@ -1,0 +1,12 @@
+{
+ "jet": {
+  "pick": {
+   "query": "airplane-flyby"
+  }
+ },
+ "splash": {
+  "pick": {
+   "query": "water-splash-pool"
+  }
+ }
+}
