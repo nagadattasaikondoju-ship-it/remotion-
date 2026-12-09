@@ -147,5 +147,13 @@
   "h": 822,
   "kind": "p",
   "still": true
+ },
+ "bridl_end": {
+  "file": "clips/bridl_end.mp4",
+  "w": 1080,
+  "h": 1920,
+  "dur": 3.0,
+  "kind": "p",
+  "cuts": []
  }
 }

@@ -1,7 +1,7 @@
 // SAGE by Raghava, Kollur: one continuous satellite camera under the whole reel. Footage plays in framed cards that open from
 // their pins; captions and headlines follow the cleaned voice (BEATSHEET.md, timeline.ts).
 import React from 'react';
-import { AbsoluteFill, Audio, continueRender, delayRender, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, continueRender, delayRender, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from 'remotion';
 import { camAt, camSpeed, makeView, View, world } from './geo';
 import { MapOverlay, MapPlane, routeHead } from './map';
 import { C, FONT, clamp, ease, ramp } from './style';
@@ -216,6 +216,25 @@ const Notes: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
+// BRIDL360 end card (the agency's card from Reel 4, this reel's CTA in the pill): white-flash cut on EV.endCard
+const BridlEnd: React.FC<{ t: number }> = ({ t }) => {
+  const t0 = EV.endCard; if (t < t0 - 0.2) return null;
+  const flash = t < t0 ? ramp(t, t0 - 0.13, t0) : 1 - ramp(t, t0, t0 + 0.3);
+  const u = ease.out(ramp(t, t0, t0 + 10 / FPS));
+  return (
+    <>
+      {t >= t0 && (
+        <div style={{ position: 'absolute', inset: 0, transform: `scale(${1.05 - 0.05 * u})`, zIndex: 20 }}>
+          <Sequence from={Math.round(t0 * FPS)} layout="none">
+            <OffthreadVideo src={staticFile('clips/bridl_end.mp4')} muted style={{ width: '100%', height: '100%' }} />
+          </Sequence>
+        </div>
+      )}
+      <div style={{ position: 'absolute', inset: 0, background: '#FFFFFF', opacity: 0.85 * flash, zIndex: 21 }} />
+    </>
+  );
+};
+
 // ---------------------------------------------------------------- the reel
 export const Reel: React.FC = () => {
   const f = useCurrentFrame(); const t = f / FPS;
@@ -261,7 +280,7 @@ export const Reel: React.FC = () => {
     { clip: 'sage_street', t0: EV.streetCard[0], t1: EV.clubCard[0] },
     { clip: 'sage_club', t0: EV.clubCard[0], t1: EV.cta },
     { clip: 'sage_night', t0: EV.cta, t1: EV.endHold },
-    { clip: 'sage_logo', t0: EV.endHold, t1: 55.2, rate: 0.75 },
+    { clip: 'sage_logo', t0: EV.endHold, t1: EV.endCard + 0.2, rate: 0.75 },
   ];
   const prodB = { x: 540, y: 730, w: 960, h: 600 };
   const prodR = sized(openClose(t, EV.villaCard[0], 56, [540, 860], prodB, { noClose: true }), t, prodB, [
@@ -333,7 +352,8 @@ export const Reel: React.FC = () => {
       <ScaleTitle t={t} />
       <PoolSlogan t={t} />
       <Captions t={t} cy={1330} />
-      <Notes t={t} />
+      <BridlEnd t={t} />
+      <div style={{ position: 'absolute', inset: 0, zIndex: 22, pointerEvents: 'none' }}><Notes t={t} /></div>
     </AbsoluteFill>
   );
 };

@@ -2,7 +2,7 @@
 // that open from their pins; captions follow captions.json.
 import { geo, Key, LngLat } from './geo';
 
-export const FPS = 30, DUR = 55.0, FRAMES = Math.round(DUR * FPS);
+export const FPS = 30, DUR = 56.4, FRAMES = Math.round(DUR * FPS);
 const P = geo.places;
 export const SITE = geo.site;
 export const PL: Record<string, LngLat> = { ...P, Sage: geo.site, ORR: geo.orr_entry };
@@ -56,7 +56,7 @@ export const EV = {
   villaCard: [34.3, 37.3], rowCard: [37.3, 40.5], floors: 35.12, beds: 36.22, land: [37.34, 39.62],
   poolCard2: [40.54, 42.9], ownPool: 41.54,
   streetCard: [42.94, 44.6], fortyFt: 43.18, clubCard: [44.6, 46.04], club: 45.04,
-  cta: 46.04, price: 46.48, commentPool: 48.5, send: 49.44, dm: 50.74, endHold: 52.0,
+  cta: 46.04, price: 46.48, commentPool: 48.5, send: 49.44, dm: 50.74, endHold: 52.0, endCard: 53.4,
 };
 
 export type HL = { t0: number; t1: number; title: string; pill?: string; pillT?: number; gold?: boolean; size?: number };

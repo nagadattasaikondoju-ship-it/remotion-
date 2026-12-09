@@ -17,7 +17,7 @@ python3 make_audio.py
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $PIC)
 ffmpeg -nostdin -v error -y -i $PIC -i out/bed.wav -map 0:v -map 1:a -c:v copy -c:a pcm_s16le -shortest out/pic_bed.mov
 SFX=$REPO/.claude/skills/real-sfx; W=$HERE/out/sfxwork; mkdir -p "$W/work" "$W/result"
-(cd "$SFX" && python3 -I scripts/from_cues.py "$HERE/sfx_cues.json" --video "$HERE/out/pic_bed.mov" --out "$W/work/cues.json" --ui library --map "$HERE/sfx_map.json" --kind pop=slices:10,65 --one-source pop \
+(cd "$SFX" && python3 -I scripts/from_cues.py "$HERE/sfx_cues.json" --video "$HERE/out/pic_bed.mov" --out "$W/work/cues.json" --ui library --map "$HERE/sfx_map.json" \
  && python3 -I scripts/mix.py "$W/work/cues.json" --out "$W/result/sage.mp4" --base-audio "$HERE/out/bed.wav" --sfx-trim-db ${SFX_TRIM:-4}) 2>&1 \
  | grep -v -E "distutils|Traceback|frozen|_distutils_hack|Remainder|^\s*$" | tail -8
 (cd "$SFX" && python3 -I scripts/critique.py "$W/result/sage_resolved_cues.json" "$W/result/sage_sfx_track.wav" > "$W/result/critique.txt" 2>/dev/null) || true
