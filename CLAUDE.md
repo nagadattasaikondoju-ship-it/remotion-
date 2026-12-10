@@ -101,6 +101,10 @@ Video editing workspace: Remotion app (`src/`, `pipeline/`) plus HyperFrames pro
   render at 4K and downscale the HD copies (pattern: `videos/oneloop-build-reel`). Disk is tight (a few GB free): delete intermediates.
 - Telugu / Tenglish voiceover (Dec 2026): `tools/syspin_tts.py` (SYSPIN IISc VITS, male or female, CC BY 4.0, local CPU). Write English words in Telugu script; weights go in gitignored `tools/models/syspin_te/` (download URLs in the script). Credit "Telugu TTS voice: SYSPIN, IISc Bangalore" in the post description. Check each line by transcribing it back with Whisper `large-v3-turbo` (faster-whisper); names come out weakest, so put them on screen too.
   - Tenglish subtitles (user, 4 Dec 2026): show the spoken words romanised in English letters ("Mee next address ni, anni vaipula nunchi choodandi"), not an English translation.
+- **BRIDL360 talking-head reels (user's rule, 10 Dec 2026):** the talking head is on screen at most 2–3 times (hook, one mid beat, CTA). Everything else is visually heavy: full-screen motion graphics, real or Pexels footage, kinetic type, one idea per shot.
+  - Reuse what is already downloaded before fetching more (`videos/bridl360-reel2-anim/remotion/public/clips` Pexels + Sage + handshake, `sage-kollur-reel` map tiles and Sage footage, the SFX packs).
+  - Use Pexels for stock (credits in `PEXELS_CREDITS.csv`). Partner/Sage footage only on positive beats, never as the bad option.
+  - Style references the user gave: `explainer-ref-study` REF-A–E, `bridl360-reel3/ref` CAP-1/2, `sage-kollur-reel/inputs/refs` (7), `bridl360-reels/CEO_REFERENCES.md` (11 links), and two SFX demo videos.
 - Skits / acted scenes: keep them in story order and caption exactly what is said (Whisper turbo, cross-checked); never reorder lines or
   guess unclear words. Add story labels (roles, time jumps) so it reads on mute. The user rejected a chopped, reordered skit (Nov 13).
 - **Sound pipeline for EVERY video (user's standing rule):**
