@@ -5,7 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); R4 = os.path.join(HERE, '..',
 os.chdir(R4); sys.path.insert(0, R4)
 import build as B                                      # Reel 4's own drawing helpers (fonts, mark, board)
 W, H, FPS, DUR = 1080, 1920, 30, 3.0
-CTA = 'Comment POOL for price & plans'
+CTA = sys.argv[1] if len(sys.argv) > 1 else 'Comment POOL for price & plans'
 def card(u):
     fr = B.board_bg(); cx, cy = W / 2, 800
     m = B.mark_mask(420); sweep = B.eio((u - .12) / .8) * 1.03
@@ -24,7 +24,7 @@ def card(u):
         cm, _, ctw = B.text_mask(CTA, 'semi', 38); pw = ctw + 70
         B.paste(fr, B.rrect(pw, 74, 37), cx, cy - 330 - 20 * (1 - e4), B.WHITE, e4); B.paste(fr, cm, cx, cy - 330 - 20 * (1 - e4), B.BLUE, e4)
     return fr
-out = os.path.join(HERE, 'remotion', 'public', 'clips', 'bridl_end.mp4')
+out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'remotion', 'public', 'clips', 'bridl_end.mp4')
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264',
                         '-crf', '10', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', out],
                        stdin=subprocess.PIPE)

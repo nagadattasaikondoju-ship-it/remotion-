@@ -1,0 +1,212 @@
+[
+ {
+  "t": 0.45,
+  "type": "pop",
+  "g": 0.55,
+  "note": "Jio SIM card pops up"
+ },
+ {
+  "t": 1.08,
+  "type": "tap",
+  "g": 0.5,
+  "note": "card glitches to NO SIGNAL"
+ },
+ {
+  "t": 1.72,
+  "type": "pop",
+  "g": 0.55,
+  "note": "calling Mukesh Ambani"
+ },
+ {
+  "t": 2.85,
+  "type": "punch",
+  "g": 0.5,
+  "note": "punch-in weight"
+ },
+ {
+  "t": 2.85,
+  "type": "shutter",
+  "g": 0.7,
+  "note": "punch-in on his eyebrow raise (Ledu kada)"
+ },
+ {
+  "t": 3.75,
+  "type": "whoosh",
+  "g": 0.65,
+  "note": "into the animation: phone, no service"
+ },
+ {
+  "t": 4.3,
+  "type": "pop",
+  "g": 0.5,
+  "note": "Service Center card"
+ },
+ {
+  "t": 6.14,
+  "type": "ding",
+  "g": 0.55,
+  "note": "Problem solved"
+ },
+ {
+  "t": 7.2,
+  "type": "swish",
+  "g": 0.6,
+  "note": "cut to Hyderabad drone"
+ },
+ {
+  "t": 8.4,
+  "type": "whoosh",
+  "g": 0.6,
+  "note": "builder's brochure flies in"
+ },
+ {
+  "t": 11.5,
+  "type": "click",
+  "g": 0.45,
+  "note": "pro 1 ticked"
+ },
+ {
+  "t": 11.72,
+  "type": "click",
+  "g": 0.45,
+  "note": "pro 2 ticked"
+ },
+ {
+  "t": 11.94,
+  "type": "click",
+  "g": 0.45,
+  "note": "pro 3 ticked"
+ },
+ {
+  "t": 12.8,
+  "type": "boom",
+  "g": 0.7,
+  "note": "B&W: the cons appear"
+ },
+ {
+  "t": 13.95,
+  "type": "punch",
+  "g": 0.6,
+  "note": "HIDDEN stamp"
+ },
+ {
+  "t": 17.1,
+  "type": "riser",
+  "g": 0.7,
+  "note": "confusion builds into the colour return"
+ },
+ {
+  "t": 17.12,
+  "type": "shine",
+  "g": 0.6,
+  "note": "colour returns: BRIDL360 advisor"
+ },
+ {
+  "t": 18.26,
+  "type": "pop",
+  "g": 0.5,
+  "note": "Contact -> Connected"
+ },
+ {
+  "t": 19.52,
+  "type": "swish",
+  "g": 0.5,
+  "note": "budget + location"
+ },
+ {
+  "t": 20.06,
+  "type": "pop",
+  "g": 0.55,
+  "note": "pin drops"
+ },
+ {
+  "t": 21.42,
+  "type": "swish",
+  "g": 0.5,
+  "note": "project cards"
+ },
+ {
+  "t": 22.14,
+  "type": "click",
+  "g": 0.45,
+  "note": "shortlisted 1"
+ },
+ {
+  "t": 22.5,
+  "type": "click",
+  "g": 0.45,
+  "note": "shortlisted 2"
+ },
+ {
+  "t": 23.92,
+  "type": "swish",
+  "g": 0.5,
+  "note": "steps"
+ },
+ {
+  "t": 24.08,
+  "type": "click",
+  "g": 0.45,
+  "note": "negotiation ticked"
+ },
+ {
+  "t": 24.6,
+  "type": "click",
+  "g": 0.45,
+  "note": "documentation ticked"
+ },
+ {
+  "t": 24.86,
+  "type": "click",
+  "g": 0.45,
+  "note": "registration ticked"
+ },
+ {
+  "t": 25.22,
+  "type": "punch",
+  "g": 0.55,
+  "note": "BRIDL360 handles it stamp"
+ },
+ {
+  "t": 26.34,
+  "type": "whoosh",
+  "g": 0.55,
+  "note": "villa sunrise"
+ },
+ {
+  "t": 27.96,
+  "type": "shine",
+  "g": 0.5,
+  "note": "easy"
+ },
+ {
+  "t": 28.4,
+  "type": "swish",
+  "g": 0.5,
+  "note": "back to him"
+ },
+ {
+  "t": 30.02,
+  "type": "keys",
+  "g": 0.45,
+  "note": "typing EASY"
+ },
+ {
+  "t": 30.84,
+  "type": "click",
+  "g": 0.55,
+  "note": "comment sent"
+ },
+ {
+  "t": 32.45,
+  "type": "whoosh",
+  "g": 0.6,
+  "note": "BRIDL360 end card"
+ },
+ {
+  "t": 32.5,
+  "type": "boom",
+  "g": 0.55,
+  "note": "end card lands"
+ }
+]
