@@ -1,0 +1,248 @@
+[
+ {
+  "t": 0.95,
+  "type": "swish",
+  "g": 0.5,
+  "note": "Jio SIM insert zooms in"
+ },
+ {
+  "t": 1.3,
+  "type": "tap",
+  "g": 0.55,
+  "note": "glitch to NO SIGNAL"
+ },
+ {
+  "t": 1.66,
+  "type": "whoosh",
+  "g": 0.55,
+  "note": "whip to Ambani"
+ },
+ {
+  "t": 1.72,
+  "type": "pop",
+  "g": 0.45,
+  "note": "calling banner drops"
+ },
+ {
+  "t": 3.0,
+  "type": "punch",
+  "g": 0.5,
+  "note": "punch-in weight"
+ },
+ {
+  "t": 3.0,
+  "type": "shutter",
+  "g": 0.7,
+  "note": "flash: punch-in on his face, B&W (Ledu kada)"
+ },
+ {
+  "t": 3.8,
+  "type": "whoosh",
+  "g": 0.6,
+  "note": "up into the phone animation"
+ },
+ {
+  "t": 4.44,
+  "type": "pop",
+  "g": 0.5,
+  "note": "Jio Service Center card"
+ },
+ {
+  "t": 5.62,
+  "type": "click",
+  "g": 0.4,
+  "note": "Fixing"
+ },
+ {
+  "t": 6.24,
+  "type": "ding",
+  "g": 0.55,
+  "note": "Fixed / Problem solved"
+ },
+ {
+  "t": 7.2,
+  "type": "swish",
+  "g": 0.55,
+  "note": "zoom into Hyderabad drone"
+ },
+ {
+  "t": 8.45,
+  "type": "whoosh",
+  "g": 0.55,
+  "note": "whip to the builder pitch"
+ },
+ {
+  "t": 10.16,
+  "type": "swish",
+  "g": 0.55,
+  "note": "zoom into the project aerial"
+ },
+ {
+  "t": 11.58,
+  "type": "click",
+  "g": 0.45,
+  "note": "pro 1"
+ },
+ {
+  "t": 11.84,
+  "type": "click",
+  "g": 0.45,
+  "note": "pro 2"
+ },
+ {
+  "t": 12.04,
+  "type": "click",
+  "g": 0.45,
+  "note": "pro 3"
+ },
+ {
+  "t": 12.82,
+  "type": "boom",
+  "g": 0.7,
+  "note": "glitch to B&W: the cons"
+ },
+ {
+  "t": 13.95,
+  "type": "punch",
+  "g": 0.6,
+  "note": "HIDDEN stamp"
+ },
+ {
+  "t": 14.55,
+  "type": "whoosh",
+  "g": 0.5,
+  "note": "drop to the worried buyer"
+ },
+ {
+  "t": 17.1,
+  "type": "riser",
+  "g": 0.7,
+  "note": "confusion builds into the colour return"
+ },
+ {
+  "t": 17.12,
+  "type": "shine",
+  "g": 0.6,
+  "note": "flash: colour returns, the advisor"
+ },
+ {
+  "t": 17.76,
+  "type": "pop",
+  "g": 0.5,
+  "note": "BRIDL360 card"
+ },
+ {
+  "t": 18.28,
+  "type": "click",
+  "g": 0.5,
+  "note": "Connected"
+ },
+ {
+  "t": 19.46,
+  "type": "whoosh",
+  "g": 0.6,
+  "note": "map zooms out to the whole city"
+ },
+ {
+  "t": 20.14,
+  "type": "whoosh",
+  "g": 0.5,
+  "note": "map dives in to the west corridor"
+ },
+ {
+  "t": 20.55,
+  "type": "pop",
+  "g": 0.55,
+  "note": "pin drops"
+ },
+ {
+  "t": 21.4,
+  "type": "whoosh",
+  "g": 0.55,
+  "note": "whip to the project row"
+ },
+ {
+  "t": 22.0,
+  "type": "click",
+  "g": 0.45,
+  "note": "shortlisted 1"
+ },
+ {
+  "t": 22.4,
+  "type": "click",
+  "g": 0.45,
+  "note": "shortlisted 2"
+ },
+ {
+  "t": 23.92,
+  "type": "whoosh",
+  "g": 0.5,
+  "note": "up to the steps"
+ },
+ {
+  "t": 24.0,
+  "type": "click",
+  "g": 0.45,
+  "note": "negotiation ticked"
+ },
+ {
+  "t": 24.3,
+  "type": "click",
+  "g": 0.45,
+  "note": "documentation ticked"
+ },
+ {
+  "t": 24.55,
+  "type": "click",
+  "g": 0.45,
+  "note": "registration ticked"
+ },
+ {
+  "t": 25.76,
+  "type": "punch",
+  "g": 0.55,
+  "note": "BRIDL360 handles it stamp"
+ },
+ {
+  "t": 26.34,
+  "type": "tap",
+  "g": 0.5,
+  "note": "hard cut to the handshake deal"
+ },
+ {
+  "t": 27.96,
+  "type": "shine",
+  "g": 0.5,
+  "note": "easy"
+ },
+ {
+  "t": 28.62,
+  "type": "tap",
+  "g": 0.4,
+  "note": "hard cut back to him"
+ },
+ {
+  "t": 30.02,
+  "type": "keys",
+  "g": 0.45,
+  "note": "typing EASY"
+ },
+ {
+  "t": 30.84,
+  "type": "click",
+  "g": 0.55,
+  "note": "comment sent"
+ },
+ {
+  "t": 32.45,
+  "type": "whoosh",
+  "g": 0.6,
+  "note": "BRIDL360 end card"
+ },
+ {
+  "t": 32.5,
+  "type": "boom",
+  "g": 0.55,
+  "note": "end card lands"
+ }
+]

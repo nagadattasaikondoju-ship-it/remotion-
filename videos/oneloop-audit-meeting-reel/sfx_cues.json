@@ -1,0 +1,44 @@
+[
+ {
+  "t": 2.383,
+  "type": "pop",
+  "g": 0.9,
+  "note": "the drop: \"Not us.\" slams in"
+ },
+ {
+  "t": 3.445,
+  "type": "pop",
+  "g": 0.8,
+  "note": "\"We open your numbers first.\""
+ },
+ {
+  "t": 4.507,
+  "type": "pop",
+  "g": 0.7,
+  "note": "AUDIT 01: where leads leak"
+ },
+ {
+  "t": 5.569,
+  "type": "pop",
+  "g": 0.8,
+  "note": "AUDIT 02: where ad money burns"
+ },
+ {
+  "t": 6.631,
+  "type": "pop",
+  "g": 0.7,
+  "note": "AUDIT 03: what already works"
+ },
+ {
+  "t": 7.693,
+  "type": "pop",
+  "g": 0.8,
+  "note": "\"Then we build the plan.\""
+ },
+ {
+  "t": 8.805,
+  "type": "sparkle",
+  "g": 0.7,
+  "note": "end card: logo + free audit + Comment AUDIT"
+ }
+]

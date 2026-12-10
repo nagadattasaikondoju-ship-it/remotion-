@@ -1,0 +1,49 @@
+{
+ "boom": {
+  "file": "/home/user/remotion-/videos/sage-kollur-reel/inputs/sfx_ref/boom_refg.wav",
+  "role": "hit",
+  "gain_db": -2,
+  "max_dur": 1.6
+ },
+ "whip": {
+  "file": "/home/user/remotion-/videos/sage-kollur-reel/inputs/sfx_ref/whip_infoghar.wav",
+  "role": "whoosh"
+ },
+ "swish": {
+  "file": "/home/user/remotion-/videos/sage-kollur-reel/inputs/sfx_ref/swish_infoghar.wav",
+  "role": "whoosh",
+  "gain_db": -2
+ },
+ "pop_big": {
+  "file": "/home/user/remotion-/videos/sage-kollur-reel/inputs/sfx_ref/thud_infoghar.wav",
+  "role": "hit",
+  "gain_db": -4,
+  "max_dur": 1.0
+ },
+ "impact": {
+  "file": "/home/user/remotion-/videos/sage-kollur-reel/inputs/sfx_ref/impact_bridl.wav",
+  "role": "hit",
+  "gain_db": -2
+ },
+ "impact_big": {
+  "file": "/home/user/remotion-/videos/sage-kollur-reel/inputs/sfx_ref/subdrop_bridl.wav",
+  "role": "hit",
+  "gain_db": 0,
+  "max_dur": 1.6
+ },
+ "pop": {
+  "file": "/home/user/remotion-/videos/sage-kollur-reel/inputs/sfx_ref/pop_infoghar.wav",
+  "role": "pop",
+  "max_dur": 0.4
+ },
+ "ding": {
+  "file": "/home/user/remotion-/videos/sage-kollur-reel/inputs/sfx_ref/ding_bridl.wav",
+  "role": "chime",
+  "gain_db": -2
+ },
+ "click": {
+  "file": "/home/user/remotion-/videos/sage-kollur-reel/inputs/sfx_ref/tap_infoghar.wav",
+  "role": "click",
+  "max_dur": 0.3
+ }
+}
