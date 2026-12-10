@@ -205,9 +205,9 @@
  },
  {
   "t": 26.34,
-  "type": "whoosh",
+  "type": "tap",
   "g": 0.5,
-  "note": "whip to the handshake deal"
+  "note": "hard cut to the handshake deal"
  },
  {
   "t": 27.96,
@@ -217,9 +217,9 @@
  },
  {
   "t": 28.62,
-  "type": "swish",
-  "g": 0.5,
-  "note": "zoom back to him"
+  "type": "tap",
+  "g": 0.4,
+  "note": "hard cut back to him"
  },
  {
   "t": 30.02,
