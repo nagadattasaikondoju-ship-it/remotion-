@@ -438,14 +438,11 @@ const Steps: React.FC<{ t: number }> = ({ t }) => {
 
 // ---------------------------------------------------------------- "one contact, the whole process easy": the user's handshake clip (AI-upscaled x4 from 568x314)
 const Deal: React.FC<{ t: number }> = ({ t }) => {
-  const u = ramp(t, 26.34, 28.62);
+  const u = ramp(t, 26.34, 28.62);       // clean: no blur anywhere; the clip sits on the bottom edge, the sky above is its own top colour
   return (
-    <AbsoluteFill style={{ background: '#0E8FB0' }}>
-      <AbsoluteFill style={{ filter: 'blur(60px) saturate(1.1) brightness(1.1)', transform: 'scale(1.6)' }}><Vid src="clips/deal_up.mp4" from={26.34} dur={2.3} skip={0.3} /></AbsoluteFill>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 280, height: 1300, overflow: 'hidden', transform: `scale(${1.0 + .08 * u})`, transformOrigin: '45% 40%',
-        maskImage: 'linear-gradient(to bottom, transparent, #000 8%, #000 90%, transparent)', WebkitMaskImage: 'linear-gradient(to bottom, transparent, #000 8%, #000 90%, transparent)' }}>
-        <div style={{ position: 'absolute', top: 0, height: 1300, width: 1342, left: 540 - 0.45 * 1342 }}><Vid src="clips/deal_up.mp4" from={26.34} dur={2.3} skip={0.3} /></div>
-      </div>
+    <AbsoluteFill style={{ background: 'rgb(0,154,207)', overflow: 'hidden' }}>
+      <div style={{ position: 'absolute', left: 540 - 0.385 * 1742, top: H - 1688, width: 1742, height: 1688, transform: `scale(${1 + .04 * u})`, transformOrigin: '38.5% 100%' }}>
+        <Vid src="clips/deal_up.mp4" from={26.34} dur={2.3} skip={0.3} /></div>
     </AbsoluteFill>
   );
 };
@@ -491,8 +488,8 @@ const SHOTS: Shot[] = [
   { t0: 19.46, t1: 21.40, enter: 'cut', node: (t) => <MapBudget t={t} /> },
   { t0: 21.40, t1: 23.92, enter: 'L', node: (t) => <Shortlist t={t} /> },
   { t0: 23.92, t1: 26.34, enter: 'U', node: (t) => <Steps t={t} /> },
-  { t0: 26.34, t1: 28.62, enter: 'L', node: (t) => <Deal t={t} /> },
-  { t0: 28.62, t1: 32.45, enter: 'Z', node: (t) => <Closing t={t} /> },
+  { t0: 26.34, t1: 28.62, enter: 'cut', node: (t) => <Deal t={t} /> },
+  { t0: 28.62, t1: 32.45, enter: 'cut', node: (t) => <Closing t={t} /> },
   { t0: 32.45, t1: DUR, enter: 'Z', node: (t) => <Vid src="clips/bridl_end.mp4" from={32.45} dur={3.0} /> },
 ];
 export const CUT_TIMES = SHOTS.slice(1).map((s) => s.t0);
