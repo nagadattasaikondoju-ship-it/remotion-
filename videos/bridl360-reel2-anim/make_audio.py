@@ -33,7 +33,7 @@ C = [  # (time, kind, gain, what happens on screen) -- V2 shot list
     (19.46, 'whoosh', .6, 'map zooms out to the whole city'), (20.14, 'whoosh', .5, 'map dives in to the west corridor'), (20.55, 'pop', .55, 'pin drops'),
     (21.40, 'whoosh', .55, 'whip to the project row'), (22.0, 'click', .45, 'shortlisted 1'), (22.4, 'click', .45, 'shortlisted 2'),
     (23.92, 'whoosh', .5, 'up to the steps'), (24.0, 'click', .45, 'negotiation ticked'), (24.3, 'click', .45, 'documentation ticked'), (24.55, 'click', .45, 'registration ticked'),
-    (25.76, 'punch', .55, 'BRIDL360 handles it stamp'), (26.34, 'whoosh', .5, 'whip to the keys handover'), (27.96, 'shine', .5, 'easy'),
+    (25.76, 'punch', .55, 'BRIDL360 handles it stamp'), (26.34, 'whoosh', .5, 'whip to the handshake deal'), (27.96, 'shine', .5, 'easy'),
     (28.62, 'swish', .5, 'zoom back to him'), (30.02, 'keys', .45, 'typing EASY'), (30.84, 'click', .55, 'comment sent'),
     (32.45, 'whoosh', .6, 'BRIDL360 end card'), (32.50, 'boom', .55, 'end card lands'),
 ]

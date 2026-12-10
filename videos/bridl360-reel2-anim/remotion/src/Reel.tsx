@@ -436,6 +436,20 @@ const Steps: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
+// ---------------------------------------------------------------- "one contact, the whole process easy": the user's handshake clip (AI-upscaled x4 from 568x314)
+const Deal: React.FC<{ t: number }> = ({ t }) => {
+  const u = ramp(t, 26.34, 28.62);
+  return (
+    <AbsoluteFill style={{ background: '#0E8FB0' }}>
+      <AbsoluteFill style={{ filter: 'blur(60px) saturate(1.1) brightness(1.1)', transform: 'scale(1.6)' }}><Vid src="clips/deal_up.mp4" from={26.34} dur={2.3} skip={0.3} /></AbsoluteFill>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 280, height: 1300, overflow: 'hidden', transform: `scale(${1.0 + .08 * u})`, transformOrigin: '45% 40%',
+        maskImage: 'linear-gradient(to bottom, transparent, #000 8%, #000 90%, transparent)', WebkitMaskImage: 'linear-gradient(to bottom, transparent, #000 8%, #000 90%, transparent)' }}>
+        <div style={{ position: 'absolute', top: 0, height: 1300, width: 1342, left: 540 - 0.45 * 1342 }}><Vid src="clips/deal_up.mp4" from={26.34} dur={2.3} skip={0.3} /></div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 // ---------------------------------------------------------------- closing talking head with the EASY comment bar
 const Closing: React.FC<{ t: number }> = ({ t }) => {
   const a = eoX(ramp(t, 29.7, 29.95)), n = t >= 30.02 ? Math.min(4, 1 + Math.floor(4 * ramp(t, 30.02, 30.42))) : 0, typed = 'EASY'.slice(0, n), sent = t >= 30.84, sp = ramp(t, 30.84, 31.1);
@@ -477,7 +491,7 @@ const SHOTS: Shot[] = [
   { t0: 19.46, t1: 21.40, enter: 'cut', node: (t) => <MapBudget t={t} /> },
   { t0: 21.40, t1: 23.92, enter: 'L', node: (t) => <Shortlist t={t} /> },
   { t0: 23.92, t1: 26.34, enter: 'U', node: (t) => <Steps t={t} /> },
-  { t0: 26.34, t1: 28.62, enter: 'L', node: (t) => <Foot src="clips/px_keys.mp4" t={t} t0={26.34} t1={28.62} skip={4.0} z0={1.12} z1={1.02} /> },
+  { t0: 26.34, t1: 28.62, enter: 'L', node: (t) => <Deal t={t} /> },
   { t0: 28.62, t1: 32.45, enter: 'Z', node: (t) => <Closing t={t} /> },
   { t0: 32.45, t1: DUR, enter: 'Z', node: (t) => <Vid src="clips/bridl_end.mp4" from={32.45} dur={3.0} /> },
 ];
