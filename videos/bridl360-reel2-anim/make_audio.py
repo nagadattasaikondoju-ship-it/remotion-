@@ -21,19 +21,20 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'out/voice.wav', '-i', 'out
                 '[1:a][0:a]sidechaincompress=threshold=0.03:ratio=5:attack=15:release=300[mb];[0:a][mb]amix=inputs=2:normalize=0:duration=first',
                 '-c:a', 'pcm_f32le', 'out/bed.wav'], check=True)
 
-C = [  # (time, kind, gain, what happens on screen)
-    (0.45, 'pop', .55, 'Jio SIM card pops up'), (1.08, 'tap', .5, 'card glitches to NO SIGNAL'), (1.72, 'pop', .55, 'calling Mukesh Ambani'),
-    (2.85, 'shutter', .7, 'punch-in on his eyebrow raise (Ledu kada)'), (2.85, 'punch', .5, 'punch-in weight'),
-    (3.75, 'whoosh', .65, 'into the animation: phone, no service'), (4.30, 'pop', .5, 'Service Center card'), (6.14, 'ding', .55, 'Problem solved'),
-    (7.20, 'swish', .6, 'cut to Hyderabad drone'), (8.40, 'whoosh', .6, "builder's brochure flies in"),
-    (11.50, 'click', .45, 'pro 1 ticked'), (11.72, 'click', .45, 'pro 2 ticked'), (11.94, 'click', .45, 'pro 3 ticked'),
-    (12.80, 'boom', .7, 'B&W: the cons appear'), (13.95, 'punch', .6, 'HIDDEN stamp'),
-    (17.10, 'riser', .7, 'confusion builds into the colour return'), (17.12, 'shine', .6, 'colour returns: BRIDL360 advisor'),
-    (18.26, 'pop', .5, 'Contact -> Connected'), (19.52, 'swish', .5, 'budget + location'), (20.06, 'pop', .55, 'pin drops'),
-    (21.42, 'swish', .5, 'project cards'), (22.14, 'click', .45, 'shortlisted 1'), (22.50, 'click', .45, 'shortlisted 2'),
-    (23.92, 'swish', .5, 'steps'), (24.08, 'click', .45, 'negotiation ticked'), (24.60, 'click', .45, 'documentation ticked'), (24.86, 'click', .45, 'registration ticked'),
-    (25.22, 'punch', .55, 'BRIDL360 handles it stamp'), (26.34, 'whoosh', .55, 'villa sunrise'), (27.96, 'shine', .5, 'easy'),
-    (28.40, 'swish', .5, 'back to him'), (30.02, 'keys', .45, 'typing EASY'), (30.84, 'click', .55, 'comment sent'),
+C = [  # (time, kind, gain, what happens on screen) -- V2 shot list
+    (0.95, 'swish', .5, 'Jio SIM insert zooms in'), (1.30, 'tap', .55, 'glitch to NO SIGNAL'), (1.66, 'whoosh', .55, 'whip to Ambani'), (1.72, 'pop', .45, 'calling banner drops'),
+    (3.00, 'shutter', .7, 'flash: punch-in on his face, B&W (Ledu kada)'), (3.00, 'punch', .5, 'punch-in weight'),
+    (3.80, 'whoosh', .6, 'up into the phone animation'), (4.44, 'pop', .5, 'Jio Service Center card'), (5.62, 'click', .4, 'Fixing'), (6.24, 'ding', .55, 'Fixed / Problem solved'),
+    (7.20, 'swish', .55, 'zoom into Hyderabad drone'), (8.45, 'whoosh', .55, 'whip to the builder pitch'), (10.16, 'swish', .55, 'zoom into the project aerial'),
+    (11.58, 'click', .45, 'pro 1'), (11.84, 'click', .45, 'pro 2'), (12.04, 'click', .45, 'pro 3'),
+    (12.82, 'boom', .7, 'glitch to B&W: the cons'), (13.95, 'punch', .6, 'HIDDEN stamp'), (14.55, 'whoosh', .5, 'drop to the worried buyer'),
+    (17.10, 'riser', .7, 'confusion builds into the colour return'), (17.12, 'shine', .6, 'flash: colour returns, the advisor'),
+    (17.76, 'pop', .5, 'BRIDL360 card'), (18.28, 'click', .5, 'Connected'),
+    (19.46, 'whoosh', .6, 'map zooms out to the whole city'), (20.14, 'whoosh', .5, 'map dives in to the west corridor'), (20.55, 'pop', .55, 'pin drops'),
+    (21.40, 'whoosh', .55, 'whip to the project row'), (22.0, 'click', .45, 'shortlisted 1'), (22.4, 'click', .45, 'shortlisted 2'),
+    (23.92, 'whoosh', .5, 'up to the steps'), (24.0, 'click', .45, 'negotiation ticked'), (24.3, 'click', .45, 'documentation ticked'), (24.55, 'click', .45, 'registration ticked'),
+    (25.76, 'punch', .55, 'BRIDL360 handles it stamp'), (26.34, 'whoosh', .5, 'whip to the keys handover'), (27.96, 'shine', .5, 'easy'),
+    (28.62, 'swish', .5, 'zoom back to him'), (30.02, 'keys', .45, 'typing EASY'), (30.84, 'click', .55, 'comment sent'),
     (32.45, 'whoosh', .6, 'BRIDL360 end card'), (32.50, 'boom', .55, 'end card lands'),
 ]
 cues = [dict(t=round(a, 3), type=k, g=gg, note=n) for a, k, gg, n in sorted(C)]
