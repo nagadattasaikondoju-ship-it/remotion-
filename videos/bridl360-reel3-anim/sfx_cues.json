@@ -2,259 +2,163 @@
  {
   "t": 1.34,
   "type": "pop",
-  "g": 0.55,
+  "g": 0.5,
   "note": "1 RULE chip on his raised finger"
  },
  {
   "t": 1.57,
   "type": "whoosh",
-  "g": 0.6,
-  "note": "zoom into the triangle board"
+  "g": 0.45,
+  "note": "into the explainer board"
  },
  {
-  "t": 1.62,
+  "t": 1.75,
   "type": "tap",
-  "g": 0.4,
+  "g": 0.35,
   "note": "GOOD corner"
  },
  {
-  "t": 1.78,
+  "t": 1.95,
   "type": "tap",
-  "g": 0.4,
+  "g": 0.35,
   "note": "FAST corner"
  },
  {
-  "t": 1.94,
+  "t": 2.15,
   "type": "tap",
-  "g": 0.4,
+  "g": 0.35,
   "note": "CHEAP corner"
- },
- {
-  "t": 2.23,
-  "type": "swish",
-  "g": 0.5,
-  "note": "whip to the rupee notes"
  },
  {
   "t": 2.877,
   "type": "pop",
-  "g": 0.5,
-  "note": "Money saved"
+  "g": 0.4,
+  "note": "Saves money"
  },
  {
-  "t": 3.217,
-  "type": "swish",
-  "g": 0.5,
-  "note": "whip to the clock"
- },
- {
-  "t": 3.5,
-  "type": "ding",
-  "g": 0.5,
-  "note": "Time saved"
- },
- {
-  "t": 4.33,
-  "type": "whoosh",
-  "g": 0.55,
-  "note": "zoom into the villa (good)"
- },
- {
-  "t": 4.393,
+  "t": 3.497,
   "type": "pop",
-  "g": 0.45,
+  "g": 0.4,
+  "note": "Saves time"
+ },
+ {
+  "t": 4.893,
+  "type": "shine",
+  "g": 0.4,
   "note": "GOOD lights"
  },
  {
-  "t": 5.083,
-  "type": "whoosh",
-  "g": 0.5,
-  "note": "fast drone run"
+  "t": 5.583,
+  "type": "shine",
+  "g": 0.4,
+  "note": "FAST lights, edge glows"
  },
  {
-  "t": 5.09,
-  "type": "pop",
-  "g": 0.45,
-  "note": "FAST lights"
- },
- {
-  "t": 6.2,
-  "type": "punch",
-  "g": 0.55,
-  "note": "glitch to the CHEAP tag"
- },
- {
-  "t": 6.64,
+  "t": 7.143,
   "type": "click",
-  "g": 0.5,
-  "note": "CHEAP crossed out"
- },
- {
-  "t": 7.02,
-  "type": "swish",
-  "g": 0.5,
-  "note": "up to the crane timelapse"
- },
- {
-  "t": 7.88,
-  "type": "swish",
   "g": 0.45,
-  "note": "whip to the price chart"
+  "note": "CHEAP dims, row 1"
  },
  {
-  "t": 9.03,
-  "type": "whoosh",
-  "g": 0.55,
-  "note": "zoom into the cheap + fast board"
+  "t": 7.943,
+  "type": "click",
+  "g": 0.4,
+  "note": "row 2: takes time"
  },
  {
-  "t": 9.093,
-  "type": "pop",
-  "g": 0.45,
+  "t": 10.193,
+  "type": "shine",
+  "g": 0.4,
   "note": "CHEAP lights"
  },
  {
-  "t": 9.463,
-  "type": "pop",
-  "g": 0.45,
+  "t": 10.563,
+  "type": "shine",
+  "g": 0.4,
   "note": "FAST lights"
  },
  {
-  "t": 10.5,
+  "t": 11.603,
   "type": "punch",
-  "g": 0.5,
-  "note": "glitch to the cracked wall: GOOD crossed"
+  "g": 0.4,
+  "note": "GOOD crossed, row 3"
  },
  {
-  "t": 11.1,
+  "t": 12.2,
   "type": "riser",
-  "g": 0.65,
+  "g": 0.5,
   "note": "build into compromise"
  },
  {
-  "t": 11.1,
-  "type": "shutter",
-  "g": 0.6,
-  "note": "flash: punch on his face"
- },
- {
-  "t": 11.303,
+  "t": 12.403,
   "type": "boom",
-  "g": 0.6,
+  "g": 0.5,
   "note": "compromise: crack + B&W"
  },
  {
-  "t": 12.27,
-  "type": "whoosh",
-  "g": 0.5,
-  "note": "up to all three"
- },
- {
-  "t": 12.617,
-  "type": "tap",
-  "g": 0.4,
-  "note": "GOOD tries"
- },
- {
-  "t": 12.857,
-  "type": "tap",
-  "g": 0.4,
-  "note": "FAST tries"
- },
- {
-  "t": 13.097,
-  "type": "tap",
-  "g": 0.4,
-  "note": "CHEAP tries"
- },
- {
-  "t": 13.44,
-  "type": "boom",
-  "g": 0.7,
-  "note": "triangle shatters (ivvaleru)"
- },
- {
-  "t": 13.5,
+  "t": 14.937,
   "type": "punch",
   "g": 0.5,
-  "note": "NOT POSSIBLE stamp"
+  "note": "all 3: red ring, not possible"
  },
  {
-  "t": 14.0,
-  "type": "shine",
-  "g": 0.5,
-  "note": "triangle rebuilds"
- },
- {
-  "t": 15.45,
+  "t": 16.95,
   "type": "click",
-  "g": 0.5,
+  "g": 0.45,
   "note": "GOOD picked"
  },
  {
-  "t": 15.62,
+  "t": 17.12,
   "type": "click",
-  "g": 0.5,
+  "g": 0.45,
   "note": "FAST picked"
  },
  {
-  "t": 15.85,
+  "t": 17.35,
   "type": "ding",
   "g": 0.45,
-  "note": "Good + Fast badge"
+  "note": "your pick badge"
  },
  {
-  "t": 16.17,
-  "type": "tap",
-  "g": 0.4,
-  "note": "hard cut back to him"
- },
- {
-  "t": 16.5,
+  "t": 18.0,
   "type": "keys",
-  "g": 0.4,
+  "g": 0.35,
   "note": "typing the comment"
  },
  {
-  "t": 17.6,
+  "t": 19.1,
   "type": "click",
-  "g": 0.5,
+  "g": 0.45,
   "note": "comment posted"
  },
  {
-  "t": 17.93,
+  "t": 19.43,
   "type": "whoosh",
-  "g": 0.55,
-  "note": "up to the shortlist cards"
- },
- {
-  "t": 18.94,
-  "type": "punch",
-  "g": 0.5,
-  "note": "BEST stamp"
- },
- {
-  "t": 19.92,
-  "type": "click",
   "g": 0.45,
+  "note": "up to the shortlist"
+ },
+ {
+  "t": 21.42,
+  "type": "click",
+  "g": 0.4,
   "note": "shortlisted"
  },
  {
-  "t": 20.62,
+  "t": 22.12,
   "type": "ding",
-  "g": 0.55,
+  "g": 0.5,
   "note": "shortlist sent"
  },
  {
-  "t": 21.2,
+  "t": 22.7,
   "type": "whoosh",
-  "g": 0.6,
+  "g": 0.5,
   "note": "BRIDL360 end card"
  },
  {
-  "t": 21.25,
+  "t": 22.75,
   "type": "boom",
-  "g": 0.5,
+  "g": 0.45,
   "note": "end card lands"
  }
 ]

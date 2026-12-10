@@ -6,7 +6,7 @@
 import React from 'react';
 import { AbsoluteFill, continueRender, delayRender, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from 'remotion';
 
-export const FPS = 30, DUR = 24.0, FRAMES = Math.round(DUR * FPS);
+export const FPS = 30, DUR = 25.5, FRAMES = Math.round(DUR * FPS);
 const W = 1080, H = 1920;
 const C = { blue: '#0047AB', navy: '#081C4A', sky: '#2A80FF', white: '#FFFFFF', red: '#FF3B3B', yellow: '#FFD23F', green: '#22C55E', ink: '#0B1220' };
 
@@ -30,11 +30,19 @@ const eIn = (u: number) => { u = clamp(u); return u * u * u; };
 const eio = (u: number) => { u = clamp(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
 const back = (u: number, k = 1.7) => { u = clamp(u); return 1 + (k + 1) * Math.pow(u - 1, 3) + k * Math.pow(u - 1, 2); };
 
-const Vid: React.FC<{ src: string; from: number; dur: number; skip?: number; rate?: number; style?: React.CSSProperties }> = ({ src, from, dur, skip = 0, rate = 1, style }) => (
-  <Sequence from={Math.round(from * FPS)} durationInFrames={Math.round(dur * FPS) + 2} layout="none">
-    <OffthreadVideo src={staticFile(src)} muted startFrom={Math.round(skip * FPS)} playbackRate={rate} style={{ width: '100%', height: '100%', objectFit: 'cover', ...style }} />
-  </Sequence>
-);
+// breathing holds (user, 10 Dec: "less hurry, let it explain"): silence inserted into the voice after each idea. Scenes are written in the
+// original voice timeline ("old" seconds); toNew/toOld map it onto the longer picture. During a hold the old clock waits just before the anchor.
+export const HOLDS: [number, number][] = [[4.33, .5], [9.03, .6], [12.29, .4]];
+export const toNew = (o: number) => o + HOLDS.reduce((s, [a, d]) => s + (o >= a ? d : 0), 0);
+export const toOld = (T: number) => { let acc = 0; for (const [a, d] of HOLDS) { if (T < a + acc) return T - acc; if (T < a + acc + d) return a - 1e-3; acc += d; } return T - acc; };
+const Vid: React.FC<{ src: string; from: number; dur: number; skip?: number; rate?: number; style?: React.CSSProperties }> = ({ src, from, dur, skip = 0, rate = 1, style }) => {
+  const a = toNew(from), z = toNew(from + dur);
+  return (
+    <Sequence from={Math.round(a * FPS)} durationInFrames={Math.round((z - a) * FPS) + 2} layout="none">
+      <OffthreadVideo src={staticFile(src)} muted startFrom={Math.round(skip * FPS)} playbackRate={rate} style={{ width: '100%', height: '100%', objectFit: 'cover', ...style }} />
+    </Sequence>
+  );
+};
 // footage with a continuous push (never a frozen frame) and a light grade
 const Foot: React.FC<{ src: string; t: number; t0: number; t1: number; skip?: number; rate?: number; z0?: number; z1?: number; ox?: string; gray?: number; bright?: number; dx?: number }> =
   ({ src, t, t0, t1, skip, rate, z0 = 1.04, z1 = 1.14, ox = '50% 45%', gray = 0, bright = 1, dx = 0 }) => {
@@ -95,7 +103,7 @@ const Stamp: React.FC<{ t: number; at: number; x: number; y: number; text: strin
 // ---------------------------------------------------------------- captions: word-by-word reveal (word times from the Reel 3 cut) + keyword in a wiping pill
 type Wd = [string, number];
 type Grp = { t0: number; t1: number; pre?: Wd[]; key: string; kt: number; post?: Wd[]; col: 'y' | 'r' | 'g' | 'w'; y?: number };
-const AN = 1450, TH = 1480;
+const AN = 1660, TH = 1480;
 const G: Grp[] = [
   { t0: 0.0, t1: 1.55, pre: [['Property', 0.08], ['koneppudu', 0.49], ['ee', 1.01]], key: 'okka rule', kt: 1.14, col: 'y', y: TH },
   { t0: 1.57, t1: 2.21, key: 'gurtu', kt: 1.57, post: [['pettukondi', 1.81]], col: 'y' },
@@ -246,166 +254,181 @@ const CTA: React.FC<{ t: number }> = ({ t }) => {
       {a > 0 && <div style={{ position: 'absolute', left: 60, right: 60, top: 1150, borderRadius: 40, background: 'rgba(255,255,255,.97)', padding: '26px 30px', transform: `translateY(${200 * (1 - a)}px)`,
         opacity: clamp(a * 2), boxShadow: '0 24px 60px rgba(0,0,0,.45)', display: 'flex', alignItems: 'center', gap: 20 }}>
         <div style={{ width: 76, height: 76, borderRadius: '50%', background: `linear-gradient(135deg, ${C.sky}, ${C.blue})`, flex: 'none' }} />
-        <div style={{ flex: 1, fontFamily: F, fontWeight: 700, fontSize: 34, color: C.ink, whiteSpace: 'nowrap', overflow: 'hidden' }}>{full.slice(0, n)}{!posted && Math.floor(t * 6) % 2 ? '|' : ''}</div>
+        <div style={{ flex: 1, fontFamily: F, fontWeight: 700, fontSize: 29, color: C.ink, whiteSpace: 'nowrap', overflow: 'hidden' }}>{full.slice(0, n)}{!posted && Math.floor(t * 6) % 2 ? '|' : ''}</div>
         <div style={{ padding: '14px 26px', borderRadius: 999, background: posted ? C.green : C.blue, fontFamily: F, fontWeight: 800, fontSize: 30, color: '#fff', transform: `scale(${1 + .2 * Math.sin(Math.PI * ramp(t, 17.6, 17.8))})` }}>{posted ? 'Posted ✓' : 'Post'}</div>
       </div>}
     </AbsoluteFill>
   );
 };
 
-// ---------------------------------------------------------------- full-screen visuals
-const BoardRule: React.FC<{ t: number }> = ({ t }) => (
-  <AbsoluteFill>
-    <Stage t={t} />
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center', fontFamily: F, fontWeight: 800, fontSize: 40, letterSpacing: '.3em', color: 'rgba(255,255,255,.75)',
-      opacity: ramp(t, 1.6, 1.8) }}>THE PROPERTY RULE</div>
-    <Tri t={t} cx={540} cy={860} s={1.05} draw={eio(ramp(t, 1.57, 1.95))} pops={[1.62, 1.78, 1.94]} g={off} f={off} c={off} />
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 820, textAlign: 'center', fontFamily: 'Instrument Serif', fontStyle: 'italic', fontSize: 92, color: C.yellow,
-      opacity: ramp(t, 2.0, 2.15), transform: `scale(${.8 + .2 * eoX(ramp(t, 2.0, 2.25))})` }}>pick 2</div>
-  </AbsoluteFill>
-);
-const Saved: React.FC<{ t: number; src: string; t0: number; t1: number; label: string; at: number; icon: string }> = ({ t, src, t0, t1, label, at, icon }) => {
-  const u = eoX(ramp(t, at, at + .3));
+// ---------------------------------------------------------------- the explainer board (V2, user: "less hurry, explain the concept"):
+// ONE steady layout for the whole explanation. Background clips keep running (dimmed); the triangle never moves; the two chosen corners
+// light with the edge between them, the third dims and shows its consequence; a 3-row summary builds underneath as he speaks.
+const BGS: [number, number, string | null, number][] = [   // old-time span, clip, playback rate
+  [1.57, 2.23, null, 1], [2.23, 3.217, 'px_money', 1], [3.217, 4.393, 'px_clock', 1], [4.393, 5.083, 'sage_villa', 1], [5.083, 6.203, 'sage_row', 1.2],
+  [6.203, 7.02, 'px_money', 1], [7.02, 9.093, 'px_crane', 1], [9.093, 10.503, 'px_tower', 1], [10.503, 11.10, 'px_crack', 1],
+  [12.27, 14.0, null, 1], [14.0, 16.17, 'sage_pool', 1],
+];
+const Backdrop: React.FC<{ t: number }> = ({ t }) => {
+  const b = BGS.find(([a, z]) => t >= a && t < z); if (!b || !b[2]) return null;
+  const [a, z, src, rate] = b, u = ramp(t, a, z);
   return (
-    <AbsoluteFill>
-      <Foot src={src} t={t} t0={t0} t1={t1} z0={1.08} z1={1.2} />
-      {t >= at && <div style={{ position: 'absolute', left: 540, top: 560, transform: `translate(-50%,-50%) scale(${.6 + .4 * back(u)})`, opacity: clamp(u * 3), display: 'flex', alignItems: 'center', gap: 22,
-        padding: '22px 44px 22px 22px', borderRadius: 999, ...glass, background: 'rgba(8,24,16,.55)', whiteSpace: 'nowrap' }}>
-        <div style={{ width: 96, height: 96, borderRadius: '50%', background: C.green, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 54 }}>{icon}</div>
-        <span style={{ fontFamily: F, fontWeight: 900, fontSize: 62, color: '#fff' }}>{label}</span>
-        <Tick ok size={70} />
-      </div>}
+    <AbsoluteFill style={{ opacity: ramp(t, a, a + .3), filter: 'brightness(.5) saturate(1.15) blur(2px)', transform: `scale(${1.08 + .05 * u})` }}>
+      <Vid src={`clips/${src}.mp4`} from={a} dur={z - a} rate={rate} />
     </AbsoluteFill>
   );
 };
-// S2: footage under a triangle HUD, one corner per spoken word
-const triS2 = (t: number) => ({ g: on(t, 4.393), f: on(t, 5.083), c: t >= 6.203 ? cross(t, 6.203) : off });
-const HudTri: React.FC<{ t: number; t0: number; st: { g: Corner; f: Corner; c: Corner } }> = ({ t, t0, st }) => (
-  <HUD t={t} t0={t0}><Tri t={t} cx={540} cy={450} s={.66} draw={1} pops={[-9, -9, -9]} g={st.g} f={st.f} c={st.c} /></HUD>
-);
-const Cheap: React.FC<{ t: number }> = ({ t }) => {
-  const tag = eoX(ramp(t, 6.2, 6.45)), x = ramp(t, 6.64, 6.9);
+type Pt = { lit: number; dim: number; x: number };
+const CornerV2: React.FC<{ x: number; y: number; label: string; icon: keyof typeof ICON; p: Pt; T: number; i: number }> = ({ x, y, label, icon, p, T, i }) => {
+  const R = 78, breathe = 1 + .015 * Math.sin(T * 2.2 + i * 2.1), lit = p.lit * (1 - p.dim);
   return (
-    <AbsoluteFill>
-      <Stage t={t} />
-      <HudTri t={t} t0={-9} st={triS2(t)} />
-      <div style={{ position: 'absolute', left: 540, top: 1050, transform: `translate(-50%,-50%) rotate(${-8 + 4 * tag}deg) scale(${.5 + .5 * back(tag)})`, width: 560, height: 300 }}>
-        <div style={{ position: 'absolute', inset: 0, borderRadius: '40px 140px 140px 40px', background: C.yellow, boxShadow: '0 30px 80px rgba(0,0,0,.5)', display: 'flex', alignItems: 'center', paddingLeft: 60 }}>
-          <div style={{ width: 50, height: 50, borderRadius: '50%', background: '#0A1A40', marginRight: 40 }} />
-          <span style={{ fontFamily: F, fontWeight: 900, fontSize: 120, color: C.ink, letterSpacing: '-0.03em' }}>CHEAP</span>
-        </div>
-        {x > 0 && <svg width={560} height={300} viewBox="0 0 560 300" style={{ position: 'absolute', inset: 0 }}>
-          <path d="M40 40L520 260" stroke={C.red} strokeWidth={30} strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - eoX(ramp(x, 0, .5))} />
-          <path d="M520 40L40 260" stroke={C.red} strokeWidth={30} strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - eoX(ramp(x, .5, 1))} /></svg>}
-      </div>
-    </AbsoluteFill>
+    <div style={{ position: 'absolute', left: x - R, top: y - R, width: 2 * R, height: 2 * R, transform: `scale(${breathe * (1 + .08 * lit)})`, opacity: 1 - .55 * p.dim }}>
+      <div style={{ position: 'absolute', inset: 0, borderRadius: '50%',
+        background: `radial-gradient(circle at 35% 30%, rgba(90,160,255,${.25 + .75 * lit}), rgba(0,71,171,${.35 + .65 * lit}))`,
+        border: `3px solid rgba(255,255,255,${.35 + .6 * lit})`, boxShadow: `0 0 ${10 + 60 * lit}px rgba(42,128,255,${.25 + .6 * lit})`, filter: `grayscale(${p.dim})` }} />
+      <svg width={R} height={R} viewBox="0 0 24 24" style={{ position: 'absolute', left: R / 2, top: R / 2 }}>
+        <path d={ICON[icon]} stroke="#fff" strokeWidth={2} fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      <div style={{ position: 'absolute', left: -80, right: -80, top: 2 * R + 14, textAlign: 'center', fontFamily: F, fontWeight: 900, fontSize: 34, letterSpacing: '.14em', color: '#fff', textShadow: SH }}>{label}</div>
+      {p.x > 0 && <svg width={2 * R} height={2 * R} viewBox="0 0 100 100" style={{ position: 'absolute', inset: 0 }}>
+        <path d="M26 26L74 74M74 26L26 74" stroke={C.red} strokeWidth={9} strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - eoX(p.x)} /></svg>}
+    </div>
   );
 };
-const TimeTakes: React.FC<{ t: number }> = ({ t }) => {
-  const months = ['JAN', 'MAR', 'JUN', 'SEP', 'DEC', 'JAN'], k = Math.min(months.length - 1, Math.floor(ramp(t, 7.1, 7.85) * months.length)), flip = ((t - 7.1) * months.length / .75) % 1;
-  return (
-    <AbsoluteFill>
-      <Foot src="clips/px_crane.mp4" t={t} t0={7.02} t1={7.88} rate={2.5} z0={1.05} z1={1.15} />
-      <HudTri t={t} t0={-9} st={triS2(t)} />
-      <div style={{ position: 'absolute', left: 540, top: 1030, transform: 'translate(-50%,-50%)', width: 300, height: 330, borderRadius: 34, background: '#fff', overflow: 'hidden', boxShadow: '0 30px 80px rgba(0,0,0,.5)' }}>
-        <div style={{ height: 90, background: C.red, color: '#fff', fontFamily: F, fontWeight: 800, fontSize: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', letterSpacing: '.1em' }}>{months[k]}</div>
-        <div style={{ fontFamily: F, fontWeight: 900, fontSize: 150, color: C.ink, textAlign: 'center', lineHeight: '230px', transform: `rotateX(${t > 7.1 && t < 7.85 ? 70 * (1 - eoX(flip)) : 0}deg)` }}>{[12, 3, 18, 7, 25, 9][k]}</div>
-      </div>
-    </AbsoluteFill>
-  );
+// state of the triangle at old time t: lit / dimmed / crossed per corner, which edge glows, the consequence badge on the dimmed corner
+const triState = (t: number) => {
+  const z: Pt = { lit: 0, dim: 0, x: 0 };
+  let g = { ...z }, f = { ...z }, c = { ...z }, edge: [number, number] | null = null, badge: [number, string, string] | null = null, all = 0, ring = 0;
+  const L = (a: number) => eoX(ramp(t, a, a + .35)), D = (a: number) => eio(ramp(t, a, a + .45));
+  if (t >= 4.393 && t < 9.093) {                                  // take 2: good + fast -> not cheap (price up)
+    g.lit = L(4.393); f.lit = L(5.083); edge = f.lit > .5 ? [0, 1] : null; c.dim = D(6.643);
+    if (t >= 6.643) badge = [2, '₹ ↑  costly', C.red];
+  } else if (t >= 9.093 && t < 12.27) {                          // take 3: cheap + fast -> not good
+    c.lit = L(9.093); f.lit = L(9.463); edge = f.lit > .5 ? [1, 2] : null; g.dim = D(10.503); g.x = ramp(t, 10.6, 10.9);
+    if (t >= 10.503) badge = [0, 'quality ✕', C.red];
+  } else if (t >= 12.27 && t < 14.0) {                           // take 4a: all three at once -> nobody can
+    g.lit = L(12.617); f.lit = L(12.857); c.lit = L(13.097); all = ramp(t, 13.1, 13.3); ring = ramp(t, 13.437, 13.8);
+  } else if (t >= 14.0 && t < 16.17) {                           // take 4b: decide your two
+    g.lit = L(15.45); f.lit = L(15.62); edge = f.lit > .5 ? [0, 1] : null; c.dim = D(15.75);
+  }
+  return { g, f, c, edge, badge, all, ring };
 };
-const PriceUp: React.FC<{ t: number }> = ({ t }) => {
-  const u = eio(ramp(t, 7.9, 8.8)), pts: [number, number][] = [[120, 1300], [300, 1240], [440, 1180], [560, 1060], [700, 980], [830, 820], [960, 640]];
-  const n = Math.max(2, Math.ceil(u * pts.length)); const sub = pts.slice(0, n);
-  const lastF = u * (pts.length - 1) - (n - 2); const [ax, ay] = pts[n - 2], [bx, by] = pts[n - 1]; const hx = ax + (bx - ax) * clamp(lastF), hy = ay + (by - ay) * clamp(lastF);
-  const d = 'M' + sub.slice(0, -1).map(([x, y]) => `${x} ${y}`).join('L') + `L${hx} ${hy}`;
+const TriV2: React.FC<{ t: number; T: number }> = ({ t, T }) => {
+  const cx = 540, cy = 770, r = 290, P = [[cx, cy - r], [cx - r * .866, cy + r * .5], [cx + r * .866, cy + r * .5]];
+  const st = triState(t), draw = eio(ramp(t, 1.6, 2.2)), pops = [1.75, 1.95, 2.15].map((p) => ramp(t, p, p + .4));
+  const edges: [number, number][] = [[0, 1], [1, 2], [2, 0]];
   return (
-    <AbsoluteFill>
-      <Stage t={t} />
-      <HudTri t={t} t0={-9} st={triS2(t)} />
+    <>
       <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
-        {[700, 900, 1100, 1300].map((y) => <line key={y} x1={100} x2={980} y1={y} y2={y} stroke="rgba(255,255,255,.12)" strokeWidth={2} />)}
-        <path d={d} stroke={C.red} strokeWidth={26} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={.3} />
-        <path d={d} stroke={C.red} strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx={hx} cy={hy} r={22} fill="#fff" />
+        {edges.map(([a, b], i) => {
+          const u = clamp(draw * 3 - i); if (u <= 0) return null;
+          const on = (st.edge && ((st.edge[0] === a && st.edge[1] === b) || (st.edge[0] === b && st.edge[1] === a))) || st.all > 0;
+          const x2 = P[a][0] + (P[b][0] - P[a][0]) * u, y2 = P[a][1] + (P[b][1] - P[a][1]) * u;
+          return <g key={i}>
+            <line x1={P[a][0]} y1={P[a][1]} x2={x2} y2={y2} stroke={on ? C.sky : '#fff'} strokeOpacity={on ? .55 : .12} strokeWidth={on ? 26 : 14} strokeLinecap="round" />
+            <line x1={P[a][0]} y1={P[a][1]} x2={x2} y2={y2} stroke="#fff" strokeOpacity={on ? 1 : .55} strokeWidth={on ? 7 : 4} strokeLinecap="round" /></g>;
+        })}
+        {st.ring > 0 && <circle cx={cx} cy={cy + 20} r={r + 130} fill="none" stroke={C.red} strokeWidth={10} pathLength={1} strokeDasharray="1" strokeDashoffset={1 - eoX(st.ring)} opacity={.9} />}
+        {st.ring > 0 && <line x1={cx - r - 40} y1={cy + r + 60} x2={cx + r + 40} y2={cy - r - 20} stroke={C.red} strokeWidth={10} strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - eoX(ramp(st.ring, .4, 1))} opacity={.9} />}
       </svg>
-      <div style={{ position: 'absolute', left: hx - 90, top: hy - 190, fontFamily: F, fontWeight: 900, fontSize: 100, color: '#fff', textShadow: SH, opacity: ramp(t, 8.0, 8.15) }}>₹↑</div>
-    </AbsoluteFill>
+      {[['GOOD', 'good', st.g], ['FAST', 'fast', st.f], ['CHEAP', 'cheap', st.c]].map(([lab, ic, p], i) => pops[i] > 0 && (
+        <div key={i} style={{ position: 'absolute', inset: 0, opacity: clamp(pops[i] * 2.5), transform: `scale(${.9 + .1 * eoX(pops[i])})`, transformOrigin: `${P[i][0]}px ${P[i][1]}px` }}>
+          <CornerV2 x={P[i][0]} y={P[i][1]} label={lab as string} icon={ic as keyof typeof ICON} p={p as Pt} T={T} i={i} /></div>))}
+      {st.badge && (() => { const [k, txt, col] = st.badge!; const u = eoX(ramp(t, k === 2 ? 6.643 : 10.503, (k === 2 ? 6.643 : 10.503) + .4));
+        const bx = P[k][0] + (k === 0 ? 215 : 0), by = P[k][1] + (k === 0 ? 0 : -150);
+        return <div style={{ position: 'absolute', left: bx, top: by, transform: `translate(-50%,-50%) scale(${.85 + .15 * u})`, opacity: u, padding: '10px 24px', borderRadius: 999,
+          background: col, fontFamily: F, fontWeight: 800, fontSize: 32, color: '#fff', whiteSpace: 'nowrap', boxShadow: '0 12px 30px rgba(0,0,0,.4)' }}>{txt}</div>; })()}
+    </>
   );
 };
-// S3 board: cheap + fast light, good gets crossed (on real cracked-wall footage)
-const triS3 = (t: number) => ({ c: on(t, 9.093), f: on(t, 9.463), g: t >= 10.503 ? cross(t, 10.503) : off });
-const CheapFast: React.FC<{ t: number }> = ({ t }) => (
-  <AbsoluteFill>
-    <Stage t={t} />
-    <Tri t={t} cx={540} cy={820} s={1.0} draw={1} pops={[9.03, 9.03, 9.03]} g={triS3(t).g} f={triS3(t).f} c={triS3(t).c} />
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 760, textAlign: 'center', fontFamily: F, fontWeight: 900, fontSize: 160, color: '#fff', opacity: ramp(t, 9.9, 10.1),
-      transform: `scale(${.6 + .4 * back(ramp(t, 9.9, 10.2))})`, textShadow: SH }}>?</div>
-  </AbsoluteFill>
-);
-const NotGood: React.FC<{ t: number }> = ({ t }) => (
-  <AbsoluteFill>
-    <Foot src="clips/px_crack.mp4" t={t} t0={10.5} t1={11.1} z0={1.0} z1={1.12} gray={.3} />
-    <HUD t={t} t0={-9}><Tri t={t} cx={540} cy={450} s={.66} draw={1} pops={[-9, -9, -9]} g={triS3(t).g} f={triS3(t).f} c={triS3(t).c} /></HUD>
-  </AbsoluteFill>
-);
-// S4a: all three try to light, then it breaks apart on "ivvaleru"
-const AllThree: React.FC<{ t: number }> = ({ t }) => {
-  const sh = ramp(t, 13.437, 13.9), shake = t > 13.2 && t < 13.44 ? Math.sin(t * 90) * 10 * ramp(t, 13.2, 13.44) : 0;
+// the summary that builds as he speaks: three "pick 2" outcomes
+const ROWS: [number, string, string, string, string][] = [
+  [6.643, 'GOOD', 'FAST', 'Not cheap · price ↑', C.red],
+  [7.443, 'GOOD', 'CHEAP', 'Takes time', '#F59E0B'],
+  [10.503, 'CHEAP', 'FAST', 'Not good · compromise', C.red],
+];
+const Rows: React.FC<{ t: number }> = ({ t }) => {
+  const out = ramp(t, 14.0, 14.4); if (out >= 1 || t < 6.6) return null;
+  const cur = ROWS.reduce((k, r, i) => (t >= r[0] ? i : k), -1);
+  return (
+    <div style={{ position: 'absolute', left: 40, right: 40, top: 1130, display: 'flex', flexDirection: 'column', gap: 16, opacity: 1 - out }}>
+      {ROWS.map(([at, a, b, res, col], i) => { if (t < at) return null; const u = eoX(ramp(t, at, at + .45)), focus = i === cur && t < 12.27 ? 1 : .55;
+        return (
+          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 20px', borderRadius: 24, ...glass, background: 'rgba(6,14,34,.62)',
+            opacity: u * focus, transform: `translateY(${30 * (1 - u)}px)` }}>
+            {[a, b].map((x, j) => <React.Fragment key={j}>{j === 1 && <span style={{ fontFamily: F, fontWeight: 800, fontSize: 34, color: 'rgba(255,255,255,.7)' }}>+</span>}
+              <span style={{ padding: '6px 16px', borderRadius: 12, background: C.blue, fontFamily: F, fontWeight: 800, fontSize: 34, letterSpacing: '.06em', color: '#fff' }}>{x}</span></React.Fragment>)}
+            <span style={{ fontFamily: F, fontWeight: 800, fontSize: 34, color: 'rgba(255,255,255,.7)', margin: '0 4px' }}>→</span>
+            <span style={{ fontFamily: F, fontWeight: 800, fontSize: 38, color: col, whiteSpace: 'nowrap' }}>{res}</span>
+          </div>);
+      })}
+    </div>
+  );
+};
+const Intro: React.FC<{ t: number }> = ({ t }) => {   // "it saves money and time" (take 1, before the rows)
+  if (t < 2.85 || t > 4.45) return null; const out = ramp(t, 4.2, 4.45);
+  return (
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 1170, display: 'flex', justifyContent: 'center', gap: 24, opacity: 1 - out }}>
+      {[['₹', 'Saves money', 2.877], ['⏱', 'Saves time', 3.497]].map(([ic, lab, at]) => { const u = eoX(ramp(t, at as number, (at as number) + .4)); if (t < (at as number)) return null;
+        return <div key={lab as string} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 28px 14px 14px', borderRadius: 999, ...glass, background: 'rgba(8,24,16,.6)',
+          opacity: u, transform: `translateY(${30 * (1 - u)}px)` }}>
+          <div style={{ width: 64, height: 64, borderRadius: '50%', background: C.green, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 36, color: '#fff' }}>{ic}</div>
+          <span style={{ fontFamily: F, fontWeight: 800, fontSize: 40, color: '#fff' }}>{lab}</span></div>; })}
+    </div>
+  );
+};
+const Title: React.FC<{ t: number }> = ({ t }) => {
+  const txt = t < 4.39 ? 'THE PROPERTY RULE' : t < 12.27 ? 'PICK ANY 2' : t < 14.0 ? (t >= 13.437 ? 'ALL 3?  NOT POSSIBLE' : 'ALL 3 AT ONCE?') : 'YOUR PRIORITY?';
+  const red = t >= 13.437 && t < 14.0, a = t < 4.39 ? 1.6 : t < 12.27 ? 4.39 : t < 14.0 ? (t >= 13.437 ? 13.437 : 12.27) : 14.0;
+  const u = eoX(ramp(t, a, a + .4));
+  return <div style={{ position: 'absolute', left: 0, right: 0, top: 250, textAlign: 'center', fontFamily: F, fontWeight: 900, fontSize: 52, letterSpacing: '.18em',
+    color: red ? C.red : '#fff', opacity: u, transform: `translateY(${-20 * (1 - u)}px)`, textShadow: SH }}>{txt}</div>;
+};
+const Board: React.FC<{ t: number; T: number }> = ({ t, T }) => {
+  const pick = eoX(ramp(t, 15.85, 16.2));
   return (
     <AbsoluteFill>
-      <Stage t={t} />
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center', fontFamily: F, fontWeight: 900, fontSize: 64, color: '#fff', opacity: ramp(t, 12.33, 12.5) * (1 - sh) }}>
-        ALL <span style={{ color: C.yellow }}>3</span> AT ONCE?</div>
-      <AbsoluteFill style={{ transform: `translateX(${shake}px)` }}>
-        <Tri t={t} cx={540} cy={860} s={1.0} draw={1} pops={[12.27, 12.27, 12.27]} g={on(t, 12.617)} f={on(t, 12.857)} c={on(t, 13.097)} shatter={sh} edgeLit={1} />
+      <Stage t={T} />
+      <Backdrop t={t} />
+      <AbsoluteFill style={{ background: 'radial-gradient(70% 45% at 50% 42%, rgba(10,33,96,.55), rgba(4,11,34,.2) 70%)' }} />
+      <AbsoluteFill style={{ perspective: 1800 }}>
+        <AbsoluteFill style={{ transform: `translateY(${-12 * Math.sin(T * .45)}px) rotateX(${2.2 * Math.sin(T * .35)}deg) rotateY(${2.6 * Math.sin(T * .27 + 1)}deg) scale(${1 + .012 * Math.sin(T * .3)})`,
+          filter: 'drop-shadow(0 30px 40px rgba(0,0,0,.35))' }}>
+          <Title t={t} />
+          <TriV2 t={t} T={T} />
+          <Intro t={t} />
+          <Rows t={t} />
+        </AbsoluteFill>
       </AbsoluteFill>
-      {t >= 13.44 && <AbsoluteFill style={{ background: '#fff', opacity: 1 - ramp(t, 13.44, 13.56) }} />}
-      <Stamp t={t} at={13.5} x={540} y={860} text="NOT POSSIBLE" col={C.red} size={70} rot={-6} />
+      {pick > 0 && t < 16.17 && <div style={{ position: 'absolute', left: 540, top: 1200, transform: `translate(-50%,-50%) scale(${.85 + .15 * pick})`, opacity: pick, padding: '18px 44px', borderRadius: 999,
+        background: C.green, fontFamily: F, fontWeight: 900, fontSize: 48, color: '#fff', whiteSpace: 'nowrap', boxShadow: '0 20px 50px rgba(34,197,94,.45)' }}>✓ Your pick: Good + Fast</div>}
     </AbsoluteFill>
   );
 };
-// S4b: rebuild, then you pick two
-const Decide: React.FC<{ t: number }> = ({ t }) => {
-  const pick = (at: number): Corner => ({ lit: eoX(ramp(t, at, at + .25)), x: 0, no: 0 });
-  const grey: Corner = { lit: 0, x: 0, no: ramp(t, 15.8, 16.0) };
-  const badge = eoX(ramp(t, 15.85, 16.1));
-  return (
-    <AbsoluteFill>
-      <AbsoluteFill style={{ filter: 'blur(14px) brightness(.4) saturate(1.2)', transform: 'scale(1.15)' }}><Vid src="clips/sage_pool.mp4" from={14.0} dur={2.2} /></AbsoluteFill>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 210, textAlign: 'center', fontFamily: F, fontWeight: 800, fontSize: 46, letterSpacing: '.2em', color: '#fff', opacity: ramp(t, 14.15, 14.35) }}>
-        YOUR <span style={{ fontFamily: 'Instrument Serif', fontStyle: 'italic', fontWeight: 400, letterSpacing: 0, fontSize: 84, color: C.yellow }}>priority</span></div>
-      <Tri t={t} cx={540} cy={860} s={1.0} draw={eio(ramp(t, 14.0, 14.4))} pops={[14.1, 14.2, 14.3]} g={pick(15.45)} f={pick(15.62)} c={grey} />
-      {badge > 0 && <div style={{ position: 'absolute', left: 540, top: 1260, transform: `translate(-50%,-50%) scale(${back(badge)})`, padding: '16px 40px', borderRadius: 999, background: C.green,
-        fontFamily: F, fontWeight: 900, fontSize: 50, color: '#fff', whiteSpace: 'nowrap', boxShadow: '0 20px 50px rgba(34,197,94,.45)' }}>✓ Good + Fast</div>}
-    </AbsoluteFill>
-  );
-};
-// S5b: best properties, shortlisted and sent
+// S5b: best properties, shortlisted and sent (calmer)
 const Shortlist: React.FC<{ t: number }> = ({ t }) => {
   const cards: [string, string, number][] = [['clips/sage_villa.mp4', 'Villa', -1], ['clips/sage_pool.mp4', 'Pool & clubhouse', 0], ['clips/sage_row.mp4', 'Gated community', 1]];
-  const msg = eoX(ramp(t, 20.62, 20.95));
+  const msg = eoX(ramp(t, 20.62, 21.0));
   return (
     <AbsoluteFill>
       <Stage t={t} />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 250, textAlign: 'center', fontFamily: F, fontWeight: 900, fontSize: 52, letterSpacing: '.18em', color: '#fff',
+        opacity: eoX(ramp(t, 17.93, 18.3)), textShadow: SH }}>YOUR SHORTLIST</div>
       <AbsoluteFill style={{ perspective: 1600 }}>
         {cards.map(([src, lab, k], i) => {
-          const u = eoX(ramp(t, 17.95 + i * .08, 18.4 + i * .08)), st = back(ramp(t, 19.92 + i * .12, 20.2 + i * .12)), fan = eoX(ramp(t, 18.3, 18.8));
-          const x = 540 + k * 300 * fan, y = 860 - (msg * 140) + (k === 0 ? -30 : 20) * fan, rot = k * 9 * fan;
+          const u = eoX(ramp(t, 17.93 + i * .15, 18.4 + i * .15)), st = eoX(ramp(t, 19.92 + i * .2, 20.25 + i * .2)), fan = eio(ramp(t, 18.5, 19.2));
+          const x = 540 + k * 300 * fan, y = 860 - msg * 110 + (k === 0 ? -30 : 20) * fan, rot = k * 8 * fan;
           return (
             <div key={src} style={{ position: 'absolute', left: x - 200, top: y - 300, width: 400, height: 600, borderRadius: 34, overflow: 'hidden', zIndex: k === 0 ? 3 : 1,
-              transform: `translateY(${500 * (1 - u)}px) rotate(${rot}deg) rotateY(${-k * 10 * fan}deg) scale(${(k === 0 ? 1.05 : .92) * (.85 + .15 * u)})`, opacity: clamp(u * 2),
-              boxShadow: '0 40px 90px rgba(0,0,0,.55)', border: '4px solid rgba(255,255,255,.85)' }}>
+              transform: `translateY(${160 * (1 - u)}px) rotate(${rot}deg) scale(${(k === 0 ? 1.05 : .92)})`, opacity: u, boxShadow: '0 40px 90px rgba(0,0,0,.55)', border: '4px solid rgba(255,255,255,.85)' }}>
               <Vid src={src} from={17.93} dur={3.3} />
               <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: '60px 20px 18px', background: 'linear-gradient(transparent, rgba(0,0,0,.7))', fontFamily: F, fontWeight: 800, fontSize: 30, color: '#fff' }}>{lab}</div>
-              {t >= 19.92 + i * .12 && <div style={{ position: 'absolute', left: 16, top: 16, display: 'flex', alignItems: 'center', gap: 10, padding: '8px 18px 8px 8px', borderRadius: 999, background: C.green,
-                transform: `scale(${st})`, transformOrigin: 'left' }}><Tick ok size={38} /><span style={{ fontFamily: F, fontWeight: 800, fontSize: 24, color: '#fff' }}>SHORTLISTED</span></div>}
+              {st > 0 && <div style={{ position: 'absolute', left: 16, top: 16, display: 'flex', alignItems: 'center', gap: 10, padding: '8px 18px 8px 8px', borderRadius: 999, background: C.green,
+                opacity: st, transform: `scale(${.85 + .15 * st})`, transformOrigin: 'left' }}><Tick ok size={38} /><span style={{ fontFamily: F, fontWeight: 800, fontSize: 24, color: '#fff' }}>SHORTLISTED</span></div>}
             </div>
           );
         })}
       </AbsoluteFill>
-      {t >= 18.94 && t < 19.92 && <Stamp t={t} at={18.94} x={540} y={300} text="BEST" col={C.yellow} fg={C.ink} size={90} rot={-4} box />}
-      {msg > 0 && <div style={{ position: 'absolute', right: 60, top: 1130, maxWidth: 700, transform: `translateX(${300 * (1 - msg)}px)`, opacity: clamp(msg * 2), padding: '22px 30px', borderRadius: '30px 30px 6px 30px',
+      {msg > 0 && <div style={{ position: 'absolute', right: 60, top: 1150, maxWidth: 700, transform: `translateY(${60 * (1 - msg)}px)`, opacity: msg, padding: '22px 30px', borderRadius: '30px 30px 6px 30px',
         background: '#DCF8C6', boxShadow: '0 20px 50px rgba(0,0,0,.4)', fontFamily: F }}>
         <div style={{ fontWeight: 800, fontSize: 36, color: C.ink }}>Your shortlist is ready 🏡</div>
         <div style={{ fontWeight: 600, fontSize: 24, color: '#53BDEB', textAlign: 'right', marginTop: 6 }}>BRIDL360 · ✓✓</div>
@@ -414,63 +437,42 @@ const Shortlist: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
-// ---------------------------------------------------------------- shot list: talking head only 3 times (hook, compromise, CTA); hard cuts on the spoken word
+// ---------------------------------------------------------------- shot list (old timeline): talking head only 3 times; the board is ONE shot
 type Enter = 'cut' | 'L' | 'U' | 'D' | 'Z' | 'flash' | 'glitch';
-type Shot = { t0: number; t1: number; enter: Enter; node: (t: number) => React.ReactNode };
+type Shot = { t0: number; t1: number; enter: Enter; node: (t: number, T: number) => React.ReactNode };
 const SHOTS: Shot[] = [
   { t0: 0.00, t1: 1.57, enter: 'cut', node: (t) => <Hook t={t} /> },
-  { t0: 1.57, t1: 2.23, enter: 'Z', node: (t) => <BoardRule t={t} /> },
-  { t0: 2.23, t1: 3.217, enter: 'L', node: (t) => <Saved t={t} src="clips/px_money.mp4" t0={2.23} t1={3.217} label="Money saved" at={2.877} icon="₹" /> },
-  { t0: 3.217, t1: 4.33, enter: 'L', node: (t) => <Saved t={t} src="clips/px_clock.mp4" t0={3.217} t1={4.33} label="Time saved" at={3.497} icon="⏱" /> },
-  { t0: 4.33, t1: 5.083, enter: 'Z', node: (t) => <AbsoluteFill><Foot src="clips/sage_villa.mp4" t={t} t0={4.33} t1={5.083} z0={1.04} z1={1.12} /><HudTri t={t} t0={4.33} st={triS2(t)} /></AbsoluteFill> },
-  { t0: 5.083, t1: 6.20, enter: 'L', node: (t) => <AbsoluteFill><Foot src="clips/sage_row.mp4" t={t} t0={5.083} t1={6.2} rate={1.6} z0={1.1} z1={1.25} /><HudTri t={t} t0={-9} st={triS2(t)} /></AbsoluteFill> },
-  { t0: 6.20, t1: 7.02, enter: 'glitch', node: (t) => <Cheap t={t} /> },
-  { t0: 7.02, t1: 7.88, enter: 'U', node: (t) => <TimeTakes t={t} /> },
-  { t0: 7.88, t1: 9.03, enter: 'L', node: (t) => <PriceUp t={t} /> },
-  { t0: 9.03, t1: 10.50, enter: 'Z', node: (t) => <CheapFast t={t} /> },
-  { t0: 10.50, t1: 11.10, enter: 'glitch', node: (t) => <NotGood t={t} /> },
-  { t0: 11.10, t1: 12.27, enter: 'flash', node: (t) => <Compromise t={t} /> },
-  { t0: 12.27, t1: 14.00, enter: 'U', node: (t) => <AllThree t={t} /> },
-  { t0: 14.00, t1: 16.17, enter: 'Z', node: (t) => <Decide t={t} /> },
+  { t0: 1.57, t1: 11.10, enter: 'Z', node: (t, T) => <Board t={t} T={T} /> },
+  { t0: 11.10, t1: 12.27, enter: 'cut', node: (t) => <Compromise t={t} /> },
+  { t0: 12.27, t1: 16.17, enter: 'cut', node: (t, T) => <Board t={t} T={T} /> },
   { t0: 16.17, t1: 17.93, enter: 'cut', node: (t) => <CTA t={t} /> },
   { t0: 17.93, t1: 21.20, enter: 'U', node: (t) => <Shortlist t={t} /> },
-  { t0: 21.20, t1: DUR, enter: 'Z', node: () => <Vid src="clips/bridl_end.mp4" from={21.2} dur={2.85} /> },
+  { t0: 21.20, t1: 24.0, enter: 'Z', node: () => <Vid src="clips/bridl_end.mp4" from={21.2} dur={2.85} /> },
 ];
-export const CUT_TIMES = SHOTS.slice(1).map((s) => s.t0);
 
-// entry: decelerating move from offset with blur along the motion; exit (last 3 frames): accelerating move toward the next shot's entry
-const motion = (t: number, i: number) => {
-  const s = SHOTS[i], nx = SHOTS[i + 1];
-  let tx = 0, ty = 0, sc = 1, bx = 0, by = 0, iso = 0, flash = 0, bright = 1;
-  const p = 1 - eoX(ramp(t, s.t0, s.t0 + 8 / FPS));
-  if (s.enter === 'L') { tx = W * .4 * p; bx = 60 * p; }
-  if (s.enter === 'U') { ty = H * .3 * p; by = 60 * p; }
-  if (s.enter === 'D') { ty = -H * .3 * p; by = 60 * p; }
-  if (s.enter === 'Z') { sc = 1 + .35 * p; iso = 16 * p; }
-  if (s.enter === 'flash') { flash = 1 - ramp(t, s.t0, s.t0 + 5 / FPS); }
-  if (s.enter === 'glitch' && t - s.t0 < 4 / FPS) { tx = (Math.floor(t * FPS) % 2 ? 1 : -1) * 34; bx = 24; bright = 1.5; }
-  if (nx) {
-    const q = eIn(ramp(t, s.t1 - 3 / FPS, s.t1));
-    if (nx.enter === 'L') { tx -= W * .3 * q; bx += 70 * q; }
-    if (nx.enter === 'U') { ty -= H * .25 * q; by += 70 * q; }
-    if (nx.enter === 'D') { ty += H * .25 * q; by += 70 * q; }
-    if (nx.enter === 'Z') { sc *= 1 + .25 * q; iso += 14 * q; }
-  }
-  return { tx, ty, sc, bx, by, iso, flash, bright };
+// entry: a short, soft settle (12 frames); exit: a gentle 4-frame lean into the next shot. Shot times converted to the held timeline.
+const motion = (T: number, i: number) => {
+  const s = SHOTS[i], nx = SHOTS[i + 1], a = toNew(s.t0), z = toNew(s.t1);
+  let tx = 0, ty = 0, sc = 1, bx = 0, by = 0, iso = 0;
+  const p = 1 - eoX(ramp(T, a, a + 12 / FPS));
+  if (s.enter === 'L') { tx = W * .15 * p; bx = 30 * p; }
+  if (s.enter === 'U') { ty = H * .1 * p; by = 30 * p; }
+  if (s.enter === 'Z') { sc = 1 + .1 * p; iso = 8 * p; }
+  if (nx && nx.enter !== 'cut') { const q = eIn(ramp(T, z - 4 / FPS, z)); sc *= 1 + .06 * q; iso += 6 * q; }
+  return { tx, ty, sc, bx, by, iso };
 };
 
 export const Reel: React.FC = () => {
-  const t = useCurrentFrame() / FPS;
+  const T = useCurrentFrame() / FPS, t = toOld(T);
   const i = Math.max(0, SHOTS.findIndex((s) => t >= s.t0 && t < s.t1) === -1 ? SHOTS.length - 1 : SHOTS.findIndex((s) => t >= s.t0 && t < s.t1));
-  const m = motion(t, i), dir = m.bx > .3 || m.by > .3;
-  const filt = [dir ? 'url(#mb)' : '', m.iso > .3 ? `blur(${m.iso.toFixed(1)}px)` : '', m.bright !== 1 ? `brightness(${m.bright})` : ''].join(' ').trim();
+  const m = motion(T, i), dir = m.bx > .3 || m.by > .3;
+  const filt = [dir ? 'url(#mb)' : '', m.iso > .3 ? `blur(${m.iso.toFixed(1)}px)` : ''].join(' ').trim();
   const endCard = t >= 21.2;
   return (
     <AbsoluteFill style={{ background: '#000', overflow: 'hidden' }}>
       <svg width={0} height={0} style={{ position: 'absolute' }}><defs><filter id="mb" x="-5%" y="-5%" width="110%" height="110%">
         <feGaussianBlur stdDeviation={`${m.bx.toFixed(1)} ${m.by.toFixed(1)}`} edgeMode="duplicate" /></filter></defs></svg>
-      <AbsoluteFill style={{ transform: `translate(${m.tx}px,${m.ty}px) scale(${m.sc * (dir ? 1.04 : 1)})`, filter: filt || undefined }}>{SHOTS[i].node(t)}</AbsoluteFill>
-      {m.flash > 0 && <AbsoluteFill style={{ background: '#fff', opacity: m.flash }} />}
+      <AbsoluteFill style={{ transform: `translate(${m.tx}px,${m.ty}px) scale(${m.sc * (dir ? 1.04 : 1)})`, filter: filt || undefined }}>{SHOTS[i].node(t, T)}</AbsoluteFill>
       {!endCard && <AbsoluteFill style={{ pointerEvents: 'none', background: 'linear-gradient(to bottom, rgba(0,0,0,.28), rgba(0,0,0,0) 20%, rgba(0,0,0,0) 56%, rgba(0,0,0,.55))' }} />}
       {!endCard && <Captions t={t} />}
     </AbsoluteFill>

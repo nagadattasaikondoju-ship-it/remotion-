@@ -13,6 +13,7 @@ if [ -z "${SKIP_PIC:-}" ]; then
   if [ "$MODE" = final ]; then R="--scale=1 --codec=h264 --crf=12 --x264-preset=slow"; else R="--scale=0.5 --codec=h264 --crf=26"; fi
   (cd remotion && npx remotion render src/index.ts Reel3Anim ../$PIC $R --muted --concurrency=${CONC:-4} --gl=angle --browser-executable=$CHROME --log=error)
 fi
+rm -rf /tmp/remotion-webpack-bundle-* 2>/dev/null || true   # render leftovers copy public/ (clips) into /tmp
 python3 make_audio.py
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $PIC)
 ffmpeg -nostdin -v error -y -i $PIC -i out/bed.wav -map 0:v -map 1:a -c:v copy -c:a pcm_s16le -shortest out/pic_bed.mov

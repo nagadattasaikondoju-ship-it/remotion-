@@ -15,3 +15,4 @@ for (const t of ts) {
   await renderStill({ serveUrl, composition, frame, output: path.join(out, `f${String(frame).padStart(4, '0')}.jpg`), imageFormat: 'jpeg', jpegQuality: 85, browserExecutable: exe, chromiumOptions: { gl: 'angle' }, scale: Number(process.env.SCALE ?? 0.5) });
   console.log('frame', frame, 't', t, ((Date.now() - t0) / 1000).toFixed(1) + 's');
 }
+fs.rmSync(serveUrl, { recursive: true, force: true });   // the bundle copies public/ (all clips): never leave it in /tmp
