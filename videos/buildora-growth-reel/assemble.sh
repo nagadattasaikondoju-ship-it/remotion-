@@ -52,7 +52,7 @@ O="-map 0:v -map 1:a -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -
 if [ "$MODE" = preview ]; then
   ffmpeg -nostdin -v error -y -i out/picture.mp4 -i out/mix.wav $O -c:v copy -c:a aac -b:a 160k out/${N}_PREVIEW.mp4
 else
-  ffmpeg -nostdin -v error -y -i out/picture.mp4 -i out/mix.wav $O -c:v libx264 -preset slow -profile:v high -crf 14 -tune film -c:a aac -b:a 320k out/${N}_1080x1920_MASTER.mp4
+  ffmpeg -nostdin -v error -y -i out/picture.mp4 -i out/mix.wav $O -c:v libx264 -preset slow -profile:v high -crf 12 -tune film -c:a aac -b:a 320k out/${N}_1080x1920_MASTER.mp4
   ffmpeg -nostdin -v error -y -i out/picture.mp4 -i out/mix.wav $O -c:v libx264 -preset slow -profile:v high -crf 17 -maxrate 14M -bufsize 28M -c:a aac -b:a 256k out/${N}_1080x1920_share.mp4
 fi
 rm -f out/picture.mp4

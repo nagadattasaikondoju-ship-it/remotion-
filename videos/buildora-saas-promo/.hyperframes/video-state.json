@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "3f810874-2549-4a35-884d-55904bb2033d",
-  "currentRevision": null,
+  "currentRevision": "9e10a338-afa7-4fb7-9bdb-ff2ca8e0f89c",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -113,8 +113,8 @@
       "content": "/root/.cache/hyperframes/history/3f810874-2549-4a35-884d-55904bb2033d/blobs/0a/0a33cbd19eb45a244bbe1f923df801d6a6a26dbf367cbb9f2567f879c53dfa1c"
     },
     "out/render.log": {
-      "hash": "4f88e470b98fbd14056edec4cf822e4190dccc9504acd06b16605855246890e7",
-      "content": "/root/.cache/hyperframes/history/3f810874-2549-4a35-884d-55904bb2033d/blobs/4f/4f88e470b98fbd14056edec4cf822e4190dccc9504acd06b16605855246890e7"
+      "hash": "6661650646af2b16fa2a2ca480d47a233c13ac35e4b014bab94d6366937e5323",
+      "content": "/root/.cache/hyperframes/history/3f810874-2549-4a35-884d-55904bb2033d/blobs/66/6661650646af2b16fa2a2ca480d47a233c13ac35e4b014bab94d6366937e5323"
     },
     "package.json": {
       "hash": "49a5adcbf65ab27aeba7ea1dec6af7854dd68f5358a061327384adee1e26b795",
@@ -131,9 +131,41 @@
     "assets/audio/soundtrack.wav": {
       "hash": "2bb5d04b608082c483222095632558f9cdf0caf7d53784433c200841a6a52ef8",
       "content": "/root/.cache/hyperframes/history/3f810874-2549-4a35-884d-55904bb2033d/blobs/2b/2bb5d04b608082c483222095632558f9cdf0caf7d53784433c200841a6a52ef8"
+    },
+    "README.md": {
+      "hash": "306fe806b9c1de359225425776d797ec4d1dc4dd2d5e09e107d5516ed691ca9f",
+      "content": "/root/.cache/hyperframes/history/3f810874-2549-4a35-884d-55904bb2033d/blobs/30/306fe806b9c1de359225425776d797ec4d1dc4dd2d5e09e107d5516ed691ca9f"
+    },
+    "scripts/loudnorm.sh": {
+      "hash": "7f359c90a7ae6f1df98c71a46f5f91a175c796f993a71da60bfd23892fdcb1c1",
+      "content": "/root/.cache/hyperframes/history/3f810874-2549-4a35-884d-55904bb2033d/blobs/7f/7f359c90a7ae6f1df98c71a46f5f91a175c796f993a71da60bfd23892fdcb1c1"
     }
   },
-  "revisions": {},
+  "revisions": {
+    "9e10a338-afa7-4fb7-9bdb-ff2ca8e0f89c": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797257106280,
+      "endedAt": 1797257106284,
+      "files": {
+        "out/render.log": {
+          "before": "/root/.cache/hyperframes/history/3f810874-2549-4a35-884d-55904bb2033d/blobs/4f/4f88e470b98fbd14056edec4cf822e4190dccc9504acd06b16605855246890e7",
+          "after": "/root/.cache/hyperframes/history/3f810874-2549-4a35-884d-55904bb2033d/blobs/66/6661650646af2b16fa2a2ca480d47a233c13ac35e4b014bab94d6366937e5323"
+        },
+        "README.md": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/3f810874-2549-4a35-884d-55904bb2033d/blobs/30/306fe806b9c1de359225425776d797ec4d1dc4dd2d5e09e107d5516ed691ca9f"
+        },
+        "scripts/loudnorm.sh": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/3f810874-2549-4a35-884d-55904bb2033d/blobs/7f/7f359c90a7ae6f1df98c71a46f5f91a175c796f993a71da60bfd23892fdcb1c1"
+        }
+      }
+    }
+  },
   "checks": {
     "latest": null,
     "revisions": {},
@@ -146,13 +178,15 @@
   },
   "renders": {
     "latest": {
-      "id": "7c987f61-3482-4102-a28e-7fa5a009deae",
-      "completedAt": 1797256644081,
-      "output": "/home/user/remotion-/videos/buildora-saas-promo/out/BuildOra_Promo_16x9_PREVIEW.mp4",
+      "id": "76f6c3d2-37eb-49e0-be13-aa73f94a4764",
+      "completedAt": 1797257227739,
+      "output": "/home/user/remotion-/videos/buildora-saas-promo/out/_raw.mp4",
       "status": "completed",
-      "revision": null
+      "revision": "9e10a338-afa7-4fb7-9bdb-ff2ca8e0f89c"
     },
-    "retainedRevisions": []
+    "retainedRevisions": [
+      "9e10a338-afa7-4fb7-9bdb-ff2ca8e0f89c"
+    ]
   },
   "pendingArtifactCleanup": []
 }
