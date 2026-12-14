@@ -37,8 +37,8 @@ def real(i, j):   # his words i..j, cut in the quiet just outside them
 P = [("real", (0, 15), 0.05, 5.50), ("real", (16, 25), 5.64, 8.75), ("real", (26, 36), 9.05, 12.80),
      ("clone", "c4", 13.85, 15.95), ("real", (43, 46), None, 17.85),
      ("real", (47, 50), 17.92, 20.15), ("real", (51, 57), 20.20, 23.70), ("real", (58, 62), 23.75, 25.35),
-     ("clone", "c7", 25.42, 28.15), ("clone", "c8", 28.25, 30.50), ("clone", "c9", 30.58, 31.98),
-     ("real", (73, 79), 32.05, 34.45), ("real", (80, 89), 34.50, 37.35), ("real", (90, 96), 37.40, 39.88),
+     ("clone", "c7", 25.42, 28.15), ("clone", "c8", 28.25, 30.50), ("clone", "c9", 30.58, 32.05),
+     ("real", (73, 79), 32.40, 34.47), ("real", (80, 89), 34.50, 37.35), ("real", (90, 96), 37.40, 39.88),
      ("real", (97, 110), 39.92, 44.90), ("clone", "c14", 44.98, 49.50)]
 segs = []
 for kind, src, st, en in P:
@@ -48,7 +48,7 @@ ref_rms = np.median([rms(s[4]) for s in segs if s[0] == "real"])
 out = np.zeros(int(DUR * SR) + SR, np.float32); placed = {}; prev_end = 0
 for seg in segs:
     kind, src, st, en, x = seg
-    if kind == "clone": x = x * (ref_rms / rms(x))
+    if kind == "clone": x = (x * float(ref_rms / rms(x))).astype(np.float32)
     if st is None: st = max(prev_end + .28, 15.75)
     k = min(1.12, max(1.0, (len(x) / SR) / (en - st)))
     x = tempo(x, k); p = int(st * SR); out[p:p + len(x)] += x; prev_end = st + len(x) / SR
@@ -69,5 +69,7 @@ ws = [(w.word.strip(), w.start, w.end) for s in m.transcribe("vo/voice.wav", wor
 print(" ".join(w for w, *_ in ws))
 s8, e8 = placed["c8"][:2]; s9 = placed["c9"][0]
 w8 = [w for w in ws if s8 - .15 <= w[1] <= e8]; w9 = [w for w in ws if s9 - .15 <= w[1] <= s9 + .6]
-T = {"tKom": w8[0][1], "tGac": w8[1][1] if len(w8) > 1 else s8 + .62, "tSad": w8[2][1] if len(w8) > 2 else s8 + 1.24, "tFive": w9[0][1] if w9 else s9}
+T = {"tKom": max(w8[0][1], s8 + .03), "tGac": w8[1][1] if len(w8) > 1 else s8 + .62, "tSad": w8[2][1] if len(w8) > 2 else s8 + 1.24, "tFive": w9[0][1] if w9 else s9}
 json.dump({k: round(float(v), 3) for k, v in T.items()}, open("vo/times.json", "w")); print("times", T, "line 8 words", w8)
+# takes used (Chatterbox seed / similarity to his real voice, WavLM-SV; his real vs real 0.98):
+# c4 = "Navi Mumbai…" seed 5, 0.95 · c7 seed 5, 0.93 · c8 seed 2, 0.95 · c9 = "Pan India, and Dubai." seed 3, 0.92 · c14 seed 5, 0.95

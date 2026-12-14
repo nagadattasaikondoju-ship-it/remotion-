@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# BuildOra version of the land reel (spec work, 14 Dec 2026). Picture: the reference (AI-upscaled, smoothed: ../bridl360-growth-reel/
+# BuildOra version of the land reel (spec work, 14 Dec 2026). Voice: Prahlad (build_vo_prahlad.py). Picture: the reference (AI-upscaled, smoothed: ../bridl360-growth-reel/
 # out/base_smooth.mp4) with its red recoloured to BuildOra navy (recolor.py -> out/base_navy.mp4) + the BuildOra layer (brand.html ->
 # out/overlay.mov). Sound: new Kokoro VO (vo/voice.wav, build_vo.py), the reference's music stem as the bed (the processed bed of
 # the BRIDL360 build: ../bridl360-growth-reel/out/bed.wav, same picture, same dips), SFX through real-sfx (library recordings).
@@ -52,7 +52,7 @@ O="-map 0:v -map 1:a -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -
 if [ "$MODE" = preview ]; then
   ffmpeg -nostdin -v error -y -i out/picture.mp4 -i out/mix.wav $O -c:v copy -c:a aac -b:a 160k out/${N}_PREVIEW.mp4
 else
-  ffmpeg -nostdin -v error -y -i out/picture.mp4 -i out/mix.wav $O -c:v libx264 -preset slow -profile:v high -crf 12 -tune film -c:a aac -b:a 320k out/${N}_1080x1920_MASTER.mp4
+  ffmpeg -nostdin -v error -y -i out/picture.mp4 -i out/mix.wav $O -c:v libx264 -preset slow -profile:v high -crf 12 -maxrate 60M -bufsize 120M -tune film -c:a aac -b:a 320k out/${N}_1080x1920_MASTER.mp4
   ffmpeg -nostdin -v error -y -i out/picture.mp4 -i out/mix.wav $O -c:v libx264 -preset slow -profile:v high -crf 17 -maxrate 14M -bufsize 28M -c:a aac -b:a 256k out/${N}_1080x1920_share.mp4
 fi
 rm -f out/picture.mp4
