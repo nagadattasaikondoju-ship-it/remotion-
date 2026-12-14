@@ -16,7 +16,8 @@ KS = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41))
 def recolor(rgb, faces=False, faint=False):
     x = lab(rgb); L, a, b = x[..., 0], x[..., 1], x[..., 2]
     C = np.hypot(a, b); h = np.degrees(np.arctan2(b, a)); d = (h - HR + 180) % 360 - 180
-    wh = np.clip((H1 - np.abs(d)) / (H1 - H0), 0, 1) * (np.clip((C - 2.5) / 4, 0, 1) if faint else np.clip((C - 6) / 10, 0, 1))
+    hw = np.clip((H1 - np.abs(d)) / (H1 - H0), 0, 1); wf = hw * np.clip((C - 2.5) / 4, 0, 1)
+    wh = wf if faint else hw * np.clip((C - 6) / 10, 0, 1)
     # faint=True also takes the arcs' pale fade-ins (the satin is C < 3); off in shots with people, where pale skin sits in the same hues
     if faces:   # the family shot: only the red arc behind them turns navy; their clothes and skin stay as photographed.
         # arc = red regions of the arc's own colour that reach the band just under its top edge (the people sit lower, inside
@@ -38,8 +39,8 @@ def recolor(rgb, faces=False, faint=False):
             near = near & (dE < 12)
             m = cv2.GaussianBlur(near.astype(np.float32), (5, 5), 0)
         else: m = np.zeros_like(C)
-        top_text = np.zeros_like(C); top_text[:760] = 1   # the headline above the photo recolours as everywhere else
-        wh = wh * np.maximum(m, top_text)
+        top_text = np.zeros_like(C); top_text[:760] = 1   # the headline above the photo recolours as everywhere else, faint fade-ins too
+        wh = np.maximum(wh * m, wf * top_text)
     al = np.clip(C / CR, 0, 1)
     Lf = L * (1 - al * (1 - LT / LR)); Cf = C * (CT / CR); hf = np.radians(HT + d * .5)
     y = np.stack([Lf, Cf * np.cos(hf), Cf * np.sin(hf)], -1).astype(np.float32)
@@ -63,7 +64,7 @@ if __name__ == '__main__':
         while True:
             buf = dec.stdout.read(W * H * 3)
             if len(buf) < W * H * 3: break
-            t = n / 30; people = 17.3 <= t <= 22.4 or 31.9 <= t <= 35.3 or 40.3 <= t <= 45.5   # crowd, family, presenter
+            t = n / 30; people = 31.9 <= t <= 35.3 or 40.3 <= t <= 45.5   # family, presenter (the 18-22 s crowd is too small to tint)
             enc.stdin.write(recolor(np.frombuffer(buf, np.uint8).reshape(H, W, 3), faces=32.0 <= t <= 35.2, faint=not people).tobytes()); n += 1
             if n % 150 == 0: print('frame', n, flush=True)
         enc.stdin.close(); enc.wait(); print('frames', n)
