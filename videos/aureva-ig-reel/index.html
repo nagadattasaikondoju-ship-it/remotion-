@@ -100,7 +100,7 @@ HL.forEach((cx, i) => region(cx - 59, 571, 118, 118,
 // steps 4–6 — the grid, row by row
 const COLS = [[12, 310], [323, 296], [620, 313]], ROWS = [[809, 277], [1087, 241], [1329, 238]];
 const LABELS = ["HEART<br/>HEALTH", "DIABETES<br/>AWARENESS", "MYTH VS<br/>FACT", "CHECK-UP<br/>REMINDER", "HEALTHY<br/>HABITS",
-  "SLEEP<br/>HEALTH", "FITNESS<br/>TIP", "VISIT<br/>CHECKLIST", "PREVENTIVE<br/>CARE"];
+  "SLEEP<br/>HEALTH", "NUTRITION<br/>TIP", "PREVENTIVE<br/>CARE", "BRAND<br/>PROMISE"];
 el(`<div style="${at(10, 806, 925, 762)}background:#fff;"></div>`);                 // grid gutters during the wireframe
 const tiles = LABELS.map((s, i) => {
   const [x, w] = COLS[i % 3], [y, h] = ROWS[Math.floor(i / 3)];
