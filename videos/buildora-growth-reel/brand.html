@@ -1,0 +1,205 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- BuildOra brand layer (spec version of the BRIDL360 land reel, 14 Dec 2026). The reference's own red graphics are recoloured
+     to BuildOra navy in the base (recolor.py); this layer replaces only the brand moments. Earlier BRIDL360 notes follow.
+     BRIDL360 brand layer for the "smartest investments" land reel. A transparent 1080x1920 overlay laid on the AI-upscaled
+     reference, active only where the reference showed another brand. Everything else in the reel is the reference, untouched.
+     Pure function of time: seek(t), t = reel time in seconds. Windows (from the reference frames):
+       A 14.02-14.60  "Genome Valley" -> "Hyderabad" (text area re-plated with the blank satin from 14.0 s)
+       B 22.95-26.14  the other brand's logo on the growth arrows -> painted out (clean plate) + a BRIDL360 mark at the same tilt and fade
+       C 26.86-28.50  the map pin's photo + label -> a BRIDL360 project photo + BRIDL360 label
+       D 28.35-30.60  HMDA / RERA logos -> "Homes in Kompally / Gachibowli / Sadashivpet" (full frame on the satin)
+       E 30.40-32.45  "Planned over 40 acres" aerial -> "Listed across Hyderabad: 5 projects" with project photos
+       G 40.66-45.30  the stock presenter (thumb toward the land) -> the user's own presenter photo (img/presenter.png), same slide,
+                      hold and wash to white; the old figure is re-plated with the clean frame at 40.6 s through its tracked mask
+       F 45.15-49.77  end card -> BRIDL360 end card (logo, project photo, tagline, CTA, contacts, company) -->
+<style>
+@font-face { font-family: Cz; font-weight: 400 900; src: url(fonts/Cinzel-VF.ttf); }
+@font-face { font-family: P; font-weight: 400; src: url(fonts/Poppins-Regular.ttf); }
+@font-face { font-family: P; font-weight: 500; src: url(fonts/Poppins-Medium.ttf); }
+@font-face { font-family: P; font-weight: 600; src: url(fonts/Poppins-SemiBold.ttf); }
+@font-face { font-family: P; font-weight: 700; src: url(fonts/Poppins-Bold.ttf); }
+@font-face { font-family: P; font-weight: 800; src: url(fonts/Poppins-ExtraBold.ttf); }
+@font-face { font-family: PI; font-weight: 400; src: url(fonts/Poppins-Italic.ttf); }
+@font-face { font-family: PI; font-weight: 300; src: url(fonts/Poppins-LightItalic.ttf); }
+@font-face { font-family: PI; font-weight: 700; src: url(fonts/Poppins-BoldItalic.ttf); }
+@font-face { font-family: PI; font-weight: 800; src: url(fonts/Poppins-ExtraBoldItalic.ttf); }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+canvas { display: block; }
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const C = document.getElementById('c'), X = C.getContext('2d'), W = 1080, H = 1920;
+const NAVY = '#1C355E', DEEP = '#0E1C2E', GOLD = '#C99A3E', LGOLD = '#EBC77A', CREAM = '#F1E8D8', GREY = '#5B5B5B';
+const RED = NAVY, PIN = NAVY, BLUE = NAVY;   // the reference's red, recoloured to navy in the base, so the new type matches it
+const img = n => { const i = new Image(); i.src = n; return i; };
+const IM = { satin: img('img/plate_satin.png'), satinFix: img('img/plate_satin_fix.png'), family: img('img/plate_family.png'), mark: img('img/mark.png'),
+  lockup: img('img/lockup.png'), arrowsPlate: img('img/plate_arrows.png'), arrowsMask: img('img/arrows_mask.png'),
+  pinLand: img('img/px_7765190.jpg'), panvel: img('img/px_35101081.jpg'), dholera: img('img/px_30557705.jpg'), mumbai: img('img/px_31684126.jpg'), mumbai2: img('img/px_39016180.jpg'), towers: img('img/px_28606365.jpg'), skyline: img('img/px_4843167.jpg') };
+const T = window.TIMES || {};   // word times of the new voice (set by render.cjs from vo/words.json)
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, k) => a + (b - a) * k, seg = (t, a, b) => clamp((t - a) / (b - a));
+const eo = k => 1 - Math.pow(1 - k, 3), eio = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const back = k => { if (k <= 0) return 0; const c = 1.6; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+function cover(im, x, y, w, h, z = 1, ax = .5, ay = .5) {   // draw image covering the box, zoom z about (ax, ay)
+  const s = Math.max(w / im.naturalWidth, h / im.naturalHeight) * z, iw = im.naturalWidth * s, ih = im.naturalHeight * s;
+  X.save(); X.beginPath(); X.rect(x, y, w, h); X.clip(); X.drawImage(im, x + (w - iw) * ax, y + (h - ih) * ay, iw, ih); X.restore();
+}
+function popText(s, x, y, size, k, col = RED, font = 'PI', weight = 800, align = 'center') {   // the reel's pop: blur + scale in
+  if (k <= 0) return; X.save(); X.globalAlpha = clamp(k * 1.4); X.translate(x, y); const sc = lerp(1.25, 1, eo(k)); X.scale(sc, sc);
+  X.filter = `blur(${(1 - eo(k)) * 14}px)`; X.font = `${weight} ${size}px ${font}`; X.textAlign = align; X.textBaseline = 'alphabetic';
+  X.shadowColor = 'rgba(60,0,10,.28)'; X.shadowOffsetX = 5; X.shadowOffsetY = 7; X.shadowBlur = 10; X.fillStyle = col; X.fillText(s, 0, 0);
+  X.restore(); X.filter = 'none';
+}
+function smallText(s, x, y, size, k, col = GREY, weight = 400, align = 'center') {
+  if (k <= 0) return; X.save(); X.globalAlpha = clamp(k); X.font = `${weight} ${size}px P`; X.textAlign = align; X.fillStyle = col; X.fillText(s, x, y + (1 - eo(k)) * 14); X.restore();
+}
+function wordmark(ctx, x, y, size, align = 'left') {   // BUILD (navy) ORA (gold), Cinzel 600, as on their logo
+  ctx.save(); ctx.font = `600 ${size}px Cz`; ctx.textBaseline = 'middle'; const w1 = ctx.measureText('BUILD').width, gap = size * .22, w2 = ctx.measureText('ORA').width;
+  const x0 = align === 'center' ? x - (w1 + gap + w2) / 2 : x;
+  ctx.textAlign = 'left'; ctx.fillStyle = DEEP; ctx.fillText('BUILD', x0, y); ctx.fillStyle = GOLD; ctx.fillText('ORA', x0 + w1 + gap, y); ctx.restore(); return w1 + gap + w2;
+}
+function lockup(cx, cy, mh, size, k = 1) {   // their mark + wordmark, centred on (cx, cy)
+  X.save(); X.globalAlpha = clamp(k); X.font = `600 ${size}px Cz`; const tw = X.measureText('BUILD').width + size * .22 + X.measureText('ORA').width;
+  const mw = mh * IM.mark.naturalWidth / IM.mark.naturalHeight, gap = mh * .16, L = mw + gap + tw, x0 = cx - L / 2;
+  X.drawImage(IM.mark, x0, cy - mh / 2, mw, mh); wordmark(X, x0 + mw + gap, cy + size * .04, size); X.restore();
+}
+function pinIcon(x, y, r, col = PIN) { X.save(); X.translate(x, y); X.fillStyle = col; X.beginPath(); X.arc(0, -r * 1.1, r, Math.PI * .85, Math.PI * .15);
+  X.lineTo(0, 0); X.closePath(); X.fill(); X.fillStyle = '#FFFFFF'; X.beginPath(); X.arc(0, -r * 1.1, r * .42, 0, 6.28); X.fill(); X.restore(); }
+const GC = document.createElement('canvas'); GC.width = W; GC.height = H; const G = GC.getContext('2d');   // scratch layer for patched segments
+function softPlate(x, y, w, h, f = 40) {   // the clean satin plate over a box, feathered edges
+  const o = document.createElement('canvas'); o.width = w + 2 * f; o.height = h + 2 * f; const q = o.getContext('2d');
+  q.drawImage(IM.satin, x - f, y - f, w + 2 * f, h + 2 * f, 0, 0, w + 2 * f, h + 2 * f);
+  q.globalCompositeOperation = 'destination-in'; q.filter = `blur(${f * .5}px)`; q.fillStyle = '#000'; q.fillRect(f, f, w, h);
+  X.drawImage(o, x - f, y - f);
+}
+
+// ---------- M: the reference's city flashes showed two Hyderabad landmarks (Charminar, frames 396-399; the Telangana Secretariat,
+// frames 400-403). Mumbai stock in their place: towers under the kept "City / Next" type, then a full-frame skyline. ----------
+function segM(t) {
+  const f = Math.round(t * 30);
+  if (f >= 396 && f <= 399) {
+    const o = document.createElement('canvas'); o.width = W; o.height = H; const q = o.getContext('2d');
+    const im = IM.mumbai, sc = Math.max(W / im.naturalWidth, (H - 560) / im.naturalHeight) * (1.08 + .01 * (f - 396)), iw = im.naturalWidth * sc, ih = im.naturalHeight * sc;
+    q.drawImage(im, (W - iw) / 2, H - ih, iw, ih);
+    q.globalCompositeOperation = 'destination-in'; const g = q.createLinearGradient(0, 640, 0, 780); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000'); q.fillStyle = g; q.fillRect(0, 0, W, H);
+    X.drawImage(o, 0, 0);
+  } else if (f >= 400 && f <= 403) cover(IM.towers, 0, 0, W, H, 1.05 + .012 * (f - 400), .5, .55);
+}
+// ---------- A: "Navi Mumbai" in place of "Genome Valley" ----------
+function segA(t) {
+  if (t < 14.02 || t > 14.60) return;
+  softPlate(130, 300, 820, 460, 36);
+  popText('Navi Mumbai', 540, 590, 128, seg(t, 14.13, 14.30));
+}
+// ---------- B: the BuildOra mark on the growth arrows (same tilt, halo and slow fade as the old logo) ----------
+const WASH_B = [[25.47, 0], [25.53, .1], [25.60, .26], [25.67, .42], [25.73, .8], [25.80, .87], [25.87, .95], [26.0, 1]];
+const washB = t => { if (t <= WASH_B[0][0]) return 0; for (let i = 1; i < WASH_B.length; i++) if (t <= WASH_B[i][0]) { const [t0, v0] = WASH_B[i - 1], [t1, v1] = WASH_B[i]; return lerp(v0, v1, (t - t0) / (t1 - t0)); } return 1; };
+function segB(t) {
+  if (t < 22.95 || t > 26.14) return;
+  const w = washB(t);
+  G.globalCompositeOperation = 'source-over'; G.globalAlpha = 1; G.clearRect(0, 0, W, H);
+  G.drawImage(IM.arrowsMask, 0, 0, W, H); G.globalCompositeOperation = 'source-in'; G.drawImage(IM.arrowsPlate, 0, 0, W, H);
+  G.globalCompositeOperation = 'source-over';
+  const k = clamp((t - 23.07) / (24.0 - 23.07)), ke = k * k * (3 - 2 * k);
+  if (ke > 0) {
+    G.save(); G.globalAlpha = ke; G.translate(372, 830); G.rotate(-0.725); const sc = 1.04 - .04 * ke; G.scale(sc, sc);
+    G.font = '600 84px Cz'; const tw = G.measureText('BUILD').width + 84 * .22 + G.measureText('ORA').width, mh = 132, mw = mh * IM.mark.naturalWidth / IM.mark.naturalHeight, gap = 14, L = mw + gap + tw, x0 = -L / 2;
+    G.shadowColor = 'rgba(255,255,255,.95)'; G.shadowBlur = 16;
+    G.drawImage(IM.mark, x0, -mh / 2 + 4, mw, mh);
+    wordmark(G, x0 + mw + gap, 18, 84);
+    G.font = '700 24px P'; G.fillStyle = GOLD; G.textAlign = 'left'; G.textBaseline = 'alphabetic'; G.fillText('R E A L   E S T A T E', x0 + mw + gap + 4, -34);
+    G.restore();
+  }
+  if (w > 0) { G.globalCompositeOperation = 'source-atop'; G.globalAlpha = w; G.fillStyle = '#FFFFFF'; G.fillRect(0, 0, W, H); G.globalAlpha = 1; }
+  X.drawImage(GC, 0, 0);
+}
+// ---------- C: the map pin: land (representative photo) + BuildOra label ----------
+function segC(t) {
+  if (t < 26.86 || t > 28.50) return;
+  const cx = 497, cy = 787, R = 214, k = seg(t, 26.86, 26.96);
+  X.save(); X.globalAlpha = k;
+  X.fillStyle = NAVY; X.beginPath(); X.arc(cx, cy, R, Math.PI * .78, Math.PI * .22); X.lineTo(cx, 1226); X.closePath(); X.fill();
+  X.strokeStyle = GOLD; X.lineWidth = 8; X.beginPath(); X.arc(cx, cy, R - 22, 0, 6.28); X.stroke();
+  X.save(); X.beginPath(); X.arc(cx, cy, R - 30, 0, 6.28); X.clip(); cover(IM.pinLand, cx - R, cy - R, R * 2, R * 2, 1 + .06 * seg(t, 26.86, 28.5), .5, .5); X.restore();
+  X.fillStyle = '#FFFFFF'; X.shadowColor = 'rgba(0,0,0,.3)'; X.shadowBlur = 16; X.shadowOffsetY = 6; X.beginPath(); X.roundRect(312, 946, 370, 164, 14); X.fill(); X.shadowColor = 'transparent';
+  X.fillStyle = GOLD; X.fillRect(312, 946, 370, 6);
+  X.drawImage(IM.mark, 326, 966, 80, 80 * IM.mark.naturalHeight / IM.mark.naturalWidth);
+  wordmark(X, 416, 1000, 44);
+  X.fillStyle = GREY; X.font = '500 17px P'; X.textAlign = 'left'; X.textBaseline = 'middle'; X.fillText('Real estate consultant', 418, 1040);
+  X.font = '600 23px P'; X.fillStyle = NAVY; X.fillText('Panvel · 101 acres', 330, 1088);
+  X.restore();
+}
+// ---------- D: where (on the satin, like the logos it replaces) ----------
+const PLACES = [['Panvel', 'tKom'], ['Mumbai', 'tGac'], ['Dholera', 'tSad']];
+function segD(t) {
+  if (t < 28.35 || t > 30.62) return;
+  const inK = seg(t, 28.35, 28.50), out = eio(seg(t, 30.40, 30.60));
+  X.save(); X.globalAlpha = inK; X.translate(-out * W, 0);
+  X.drawImage(IM.satinFix, 0, 0, W, H);
+  smallText('Opportunities in', 540, 700, 44, seg(t, 28.40, 28.60));
+  PLACES.forEach(([name, key], i) => { const t0 = (T[key] || 28.45 + i * .62) - .06, k = seg(t, t0, t0 + .2), y = 860 + i * 175;
+    if (k > 0) { X.font = '800 118px PI'; const w = X.measureText(name).width, x0 = 540 - (w + 70) / 2;
+      X.save(); X.globalAlpha = clamp(k * 1.4); X.translate((1 - eo(k)) * 140, 0); pinIcon(x0 + 22, y - 10, 30, GOLD); X.restore(); popText(name, x0 + 70, y, 118, k, NAVY, 'PI', 800, 'left'); } });
+  X.restore();
+}
+// ---------- E: Pan India & Dubai, three of their opportunities on screen ----------
+const SHOTS = [['panvel', 'Panvel · 101 acres', 'Plan-pass land · JV 50:50'], ['mumbai2', 'Homes in Mumbai', 'Dadar · Vikhroli'], ['dholera', 'Dholera Smart City', 'Gujarat']];
+function segE(t) {
+  if (t < 30.40 || t > 32.45) return;
+  const inK = eio(seg(t, 30.40, 30.60)), z = 1 + .05 * seg(t, 30.4, 32.45);
+  X.save(); X.translate((1 - inK) * W, 0);
+  X.drawImage(IM.satinFix, 0, 0, W, H);
+  SHOTS.forEach(([im, name, area], i) => { const y = 470 + i * 486, h = 470, k = eo(seg(t, 30.5 + i * .12, 30.8 + i * .12));
+    X.save(); X.globalAlpha = k; X.translate(0, (1 - k) * 60); cover(IM[im], 30, y, 1020, h, z, .5, .55);
+    const g = X.createLinearGradient(0, y + h - 170, 0, y + h); g.addColorStop(0, 'rgba(14,28,46,0)'); g.addColorStop(1, 'rgba(14,28,46,.78)'); X.fillStyle = g; X.fillRect(30, y + h - 170, 1020, 170);
+    X.fillStyle = GOLD; X.fillRect(30, y, 10, h);
+    X.fillStyle = '#FFFFFF'; X.font = '700 42px P'; X.textAlign = 'left'; X.textBaseline = 'alphabetic'; X.fillText(name, 66, y + h - 62); pinIcon(76, y + h - 16, 13, LGOLD);
+    X.font = '500 30px P'; X.fillStyle = CREAM; X.fillText(area, 98, y + h - 22); X.restore(); });
+  smallText('Opportunities across', 540, 205, 40, seg(t, 30.78, 30.98));
+  const kn = seg(t, (T.tFive || 30.62) + .02, (T.tFive || 30.62) + .2);
+  X.font = '800 118px PI'; const w1 = X.measureText('Pan India').width; X.font = '700 62px PI'; const w2 = X.measureText('& Dubai').width, x0 = 540 - (w1 + 22 + w2) / 2;
+  popText('Pan India', x0, 362, 118, kn, NAVY, 'PI', 800, 'left'); popText('& Dubai', x0 + w1 + 22, 362, 62, kn, GOLD, 'PI', 700, 'left');
+  smallText('Images for representation only', 540, 430, 22, seg(t, 31.0, 31.2), '#8A8A8A', 400);
+  X.restore();
+  if (t > 32.20) { X.globalAlpha = eio(seg(t, 32.20, 32.45)); X.drawImage(IM.family, 0, 0, W, H); X.globalAlpha = 1; }
+}
+// ---------- G: dropped. The reference's own (stock) presenter stays in the BuildOra version. ----------
+function segG(t) {}
+// ---------- F: BuildOra end card (same layout as the reference's card) ----------
+function segF(t) {
+  if (t < 45.15) return;
+  X.fillStyle = '#FFFFFF'; X.globalAlpha = seg(t, 45.15, 45.30); X.fillRect(0, 0, W, H); X.globalAlpha = 1;
+  const k = eo(seg(t, 45.40, 45.95)); if (k <= 0) return;
+  X.save(); X.globalAlpha = k;
+  cover(IM.skyline, 0, 400, W, 680, 1.04 + .05 * seg(t, 45.4, 49.77), .5, .5);
+  let g = X.createLinearGradient(0, 400, 0, 560); g.addColorStop(0, '#FFFFFF'); g.addColorStop(1, 'rgba(255,255,255,0)'); X.fillStyle = g; X.fillRect(0, 400, W, 160);
+  X.fillStyle = '#FFFFFF'; X.beginPath(); X.moveTo(-10, 1100); X.quadraticCurveTo(470, 880, 1090, 915); X.lineTo(1090, H); X.lineTo(-10, H); X.closePath(); X.fill();
+  X.strokeStyle = GOLD; X.lineWidth = 18; X.beginPath(); X.moveTo(-10, 1100); X.quadraticCurveTo(470, 880, 1090, 915); X.stroke();
+  X.strokeStyle = NAVY; X.lineWidth = 6; X.beginPath(); X.moveTo(-10, 1124); X.quadraticCurveTo(470, 904, 1090, 939); X.stroke();
+  X.restore();
+  lockup(540, 215, 190, 104, k); smallText('Real Estate Consultant · Channel Partner', 540, 368, 34, seg(t, 45.6, 45.95), GREY, 500);
+  X.save(); X.globalAlpha = k; X.font = '600 64px Cz'; X.textAlign = 'center'; X.fillStyle = DEEP; X.fillText('Building Spaces.', 540, 1186); X.fillStyle = GOLD; X.fillText('Creating Futures.', 540, 1262); X.restore();
+  const kb = back(seg(t, 46.75, 46.98)); if (kb > 0) { X.save(); X.translate(540, 1356); X.scale(kb, kb); X.fillStyle = DEEP; X.beginPath(); X.roundRect(-300, -42, 600, 84, 18); X.fill();
+    X.strokeStyle = GOLD; X.lineWidth = 3; X.stroke(); X.fillStyle = LGOLD; X.font = '700 40px P'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText('DM US OR CALL NOW', 0, 2); X.restore(); }
+  const kc = seg(t, 47.0, 47.3);
+  if (kc > 0) { X.save(); X.globalAlpha = kc; X.translate((1 - eo(kc)) * -40, 0); X.fillStyle = '#2A2A2A'; X.textAlign = 'left'; X.textBaseline = 'middle'; X.strokeStyle = NAVY; X.lineWidth = 4;
+    const ix = 236, tx = 290;
+    X.beginPath(); X.roundRect(ix - 13, 1436, 26, 42, 6); X.stroke(); X.fillStyle = NAVY; X.beginPath(); X.arc(ix, 1470, 3, 0, 6.28); X.fill();   // phone
+    X.fillStyle = '#2A2A2A'; X.font = '500 44px P'; X.textAlign = 'left'; X.fillText('+91 91376 10669', tx, 1458);
+    X.beginPath(); X.roundRect(ix - 22, 1508, 44, 44, 12); X.stroke(); X.beginPath(); X.arc(ix, 1530, 10, 0, 6.28); X.stroke(); X.fillStyle = NAVY; X.beginPath(); X.arc(ix + 13, 1517, 3, 0, 6.28); X.fill();
+    X.fillStyle = '#2A2A2A'; X.fillText('@buildd_ora', tx, 1532);
+    X.beginPath(); X.roundRect(ix - 23, 1588, 46, 34, 5); X.stroke(); X.beginPath(); X.moveTo(ix - 21, 1591); X.lineTo(ix, 1608); X.lineTo(ix + 21, 1591); X.stroke();
+    X.font = '500 36px P'; X.fillText('buildora.connect@gmail.com', tx, 1606);
+    X.font = '400 26px PI'; X.fillStyle = '#6A6A6A'; X.textAlign = 'center'; X.fillText('Maharashtra · Gujarat · Pan India & Dubai', 540, 1700);
+    X.restore(); }
+}
+// The reference's picture ends at x 1050 (an 11 px black strip from the screen recording) and has the player's timestamp in its bottom rows,
+// so the base is cropped to 1050x1867 and scaled 1080/1050 (see assemble.sh). Segments A-C sit on that base, so they get the same scale.
+const FIX = 1080 / 1050;
+function seek(t) { X.clearRect(0, 0, W, H); X.globalAlpha = 1; X.filter = 'none'; segM(t);
+  X.save(); X.scale(FIX, FIX); segA(t); segB(t); segC(t); segG(t); X.restore(); segD(t); segE(t); segF(t); }
+const ACTIVE = t => (t >= 13.18 && t <= 13.47) || (t >= 14.02 && t <= 14.60) || (t >= 22.85 && t <= 32.45) || t >= 45.15;
+window.seek = seek; window.ACTIVE = ACTIVE;
+window.ready = (async () => { await Promise.all(['800 100px P', '500 40px P', '400 40px P', '700 40px P', '600 40px P', '800 100px PI', '700 60px PI', '300 60px PI', '400 30px PI', '600 80px Cz'].map(f => document.fonts.load(f)));
+  await document.fonts.ready; await Promise.all(Object.values(IM).map(i => i.decode().catch(() => 0))); return true; })();
+</script></body></html>
