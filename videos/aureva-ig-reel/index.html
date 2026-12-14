@@ -104,8 +104,8 @@ const LABELS = ["HEART<br/>HEALTH", "DIABETES<br/>AWARENESS", "MYTH VS<br/>FACT"
 el(`<div style="${at(10, 806, 925, 762)}background:#fff;"></div>`);                 // grid gutters during the wireframe
 const tiles = LABELS.map((s, i) => {
   const [x, w] = COLS[i % 3], [y, h] = ROWS[Math.floor(i / 3)];
-  el(`<div class="ph" style="${at(x, y, w, h)}">${s}</div>`);
-  return { s: spr(x, y, w, h), t0: R[Math.floor(i / 3)] + 0.05 * (i % 3) };
+  const ph = el(`<div class="ph" style="${at(x, y, w, h)}">${s}</div>`);
+  return { ph, s: spr(x, y, w, h), t0: R[Math.floor(i / 3)] + 0.05 * (i % 3) };
 });
 
 /* ---------- state ---------- */
@@ -122,6 +122,7 @@ function seek(t) {
   for (const k of tiles) {
     const p = t < k.t0 ? 0 : pop(t, k.t0, 0.18);
     k.s.style.opacity = p; k.s.style.transform = `scale(${0.9 + 0.1 * p})`;
+    k.ph.style.opacity = t < k.t0 ? 1 : 0;   // placeholder label gone the moment the post starts to pop (no ghost text through it)
   }
   let row = 0; for (let k = 0; k < 3; k++) if (t >= R[k]) row = k + 1;
   const prev = STATS[Math.max(0, row - 1)], cur = STATS[row], u = row ? eOut(P(t, R[row - 1], R[row - 1] + 0.4)) : 1;
