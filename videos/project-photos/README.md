@@ -23,3 +23,6 @@ Transparent PNGs, about 3000 px wide, plus SVGs where the developer publishes th
   - viewBoxes: Vibhuman `1140 612 312 126`, Silpa Homes `424 350 206 122`, RV Nirmaan `244 356 146 108`.
   - Render with headless Chromium, omitting the background.
 - The RV Nirmaan wordmark is white in the original. `08_…_dark_text.png` is a recoloured copy (#1E1E1E) for light backgrounds.
+
+## Knowledge-base PDF (`BRIDL360_Knowledge_Base_Sage_and_Vibhuman.pdf`, 15 pages A4, gitignored)
+Built with `python3 kb_pdf.py <workdir>` (expects `<workdir>/img/` holding the downscaled photos and logos named in the script), then `node print_pdf.cjs <workdir>/kb.html out.pdf`.
