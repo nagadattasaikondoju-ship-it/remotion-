@@ -1,0 +1,104 @@
+[
+ {
+  "t": 3.967,
+  "type": "whoosh",
+  "g": 0.65,
+  "note": "flash paper-cut into the next question"
+ },
+ {
+  "t": 7.927,
+  "type": "pop",
+  "g": 0.55,
+  "note": "Q1: answer button this"
+ },
+ {
+  "t": 9.367,
+  "type": "pop",
+  "g": 0.55,
+  "note": "Q1: answer button that"
+ },
+ {
+  "t": 10.133,
+  "type": "whoosh",
+  "g": 0.65,
+  "note": "flash paper-cut into the next question"
+ },
+ {
+  "t": 13.367,
+  "type": "pop",
+  "g": 0.55,
+  "note": "Q2: answer button this"
+ },
+ {
+  "t": 16.667,
+  "type": "whoosh",
+  "g": 0.65,
+  "note": "flash paper-cut into the next question"
+ },
+ {
+  "t": 19.637,
+  "type": "click",
+  "g": 0.55,
+  "note": "Q3: answer button depends"
+ },
+ {
+  "t": 21.733,
+  "type": "whoosh",
+  "g": 0.65,
+  "note": "flash paper-cut into the next question"
+ },
+ {
+  "t": 24.38,
+  "type": "click",
+  "g": 0.55,
+  "note": "Q4: answer button depends"
+ },
+ {
+  "t": 27.2,
+  "type": "click",
+  "g": 0.5,
+  "note": "Q4 hook: typing COMMENT"
+ },
+ {
+  "t": 27.95,
+  "type": "pop",
+  "g": 0.6,
+  "note": "Q4 hook: comment sent"
+ },
+ {
+  "t": 29.067,
+  "type": "whoosh",
+  "g": 0.65,
+  "note": "flash paper-cut into the next question"
+ },
+ {
+  "t": 32.267,
+  "type": "click",
+  "g": 0.55,
+  "note": "Q5: answer button depends"
+ },
+ {
+  "t": 34.067,
+  "type": "whoosh",
+  "g": 0.65,
+  "note": "flash paper-cut into the next question"
+ },
+ {
+  "t": 38.52,
+  "type": "pop",
+  "g": 0.55,
+  "note": "Q6: answer button this"
+ },
+ {
+  "t": 39.533,
+  "type": "whoosh",
+  "g": 0.7,
+  "note": "flash paper-cut into the end card"
+ },
+ {
+  "t": 39.753,
+  "type": "hit",
+  "g": 0.85,
+  "note": "end card: BRIDL360 mark sweep"
+ }
+]

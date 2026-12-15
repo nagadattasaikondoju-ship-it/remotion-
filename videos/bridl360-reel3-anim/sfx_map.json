@@ -1,0 +1,56 @@
+{
+ "pop": {
+  "file": "/home/user/remotion-/videos/sage-kollur-reel/inputs/sfx_ref/pop_infoghar.wav",
+  "role": "pop",
+  "max_dur": 0.4
+ },
+ "swish": {
+  "file": "/home/user/remotion-/videos/sage-kollur-reel/inputs/sfx_ref/swish_infoghar.wav",
+  "role": "whoosh",
+  "gain_db": -2
+ },
+ "whoosh": {
+  "file": "/home/user/remotion-/videos/bridl360-reel2-anim/inputs/sfx/ts_inertia_whoosh.wav",
+  "role": "whoosh"
+ },
+ "tap": {
+  "file": "/home/user/remotion-/videos/bridl360-reel2-anim/inputs/sfx/ts_tap.wav",
+  "role": "click"
+ },
+ "shutter": {
+  "file": "/home/user/remotion-/videos/bridl360-reel2-anim/inputs/sfx/st_shutter.wav",
+  "role": "camera"
+ },
+ "punch": {
+  "file": "/home/user/remotion-/videos/bridl360-reel2-anim/inputs/sfx/st_punch.wav",
+  "role": "hit",
+  "gain_db": -3
+ },
+ "boom": {
+  "file": "/home/user/remotion-/videos/bridl360-reel2-anim/inputs/sfx/st_boom.wav",
+  "role": "hit",
+  "max_dur": 1.4
+ },
+ "riser": {
+  "file": "/home/user/remotion-/videos/bridl360-reel2-anim/inputs/sfx/st_riser.wav",
+  "role": "riser",
+  "anchor": "end"
+ },
+ "shine": {
+  "file": "/home/user/remotion-/videos/bridl360-reel2-anim/inputs/sfx/ts_glass_shine.wav",
+  "role": "chime",
+  "gain_db": -2
+ },
+ "ding": {
+  "file": "/home/user/remotion-/videos/bridl360-reel2-anim/inputs/sfx/st_ding.wav",
+  "role": "chime"
+ },
+ "click": {
+  "file": "/home/user/remotion-/videos/bridl360-reel2-anim/inputs/sfx/st_mouse.wav",
+  "role": "click"
+ },
+ "keys": {
+  "file": "/home/user/remotion-/videos/bridl360-reel2-anim/inputs/sfx/ts_keys.wav",
+  "role": "typing"
+ }
+}

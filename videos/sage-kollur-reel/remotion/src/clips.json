@@ -1,0 +1,159 @@
+{
+ "tower_night": {
+  "file": "clips/tower_night.mp4",
+  "w": 600,
+  "h": 822,
+  "dur": 3.5,
+  "kind": "p",
+  "cuts": []
+ },
+ "fd_night": {
+  "file": "clips/fd_night.mp4",
+  "w": 600,
+  "h": 822,
+  "dur": 3.6,
+  "kind": "p",
+  "cuts": []
+ },
+ "narsingi": {
+  "file": "clips/narsingi.mp4",
+  "w": 600,
+  "h": 822,
+  "dur": 3.6,
+  "kind": "p",
+  "cuts": []
+ },
+ "school": {
+  "file": "clips/school.mp4",
+  "w": 600,
+  "h": 822,
+  "dur": 3.133,
+  "kind": "p",
+  "cuts": [
+   1.65
+  ]
+ },
+ "hospital": {
+  "file": "clips/hospital.mp4",
+  "w": 1280,
+  "h": 720,
+  "dur": 2.7,
+  "kind": "l",
+  "cuts": [
+   1.05
+  ]
+ },
+ "isb": {
+  "file": "clips/isb.mp4",
+  "w": 600,
+  "h": 822,
+  "dur": 2.767,
+  "kind": "p",
+  "cuts": [
+   1.35
+  ]
+ },
+ "sage_pool": {
+  "file": "clips/sage_pool.mp4",
+  "w": 1280,
+  "h": 720,
+  "dur": 3.0,
+  "kind": "l",
+  "cuts": []
+ },
+ "sage_poolvilla": {
+  "file": "clips/sage_poolvilla.mp4",
+  "w": 1280,
+  "h": 720,
+  "dur": 4.8,
+  "kind": "l",
+  "cuts": []
+ },
+ "sage_villa": {
+  "file": "clips/sage_villa.mp4",
+  "w": 1280,
+  "h": 720,
+  "dur": 3.6,
+  "kind": "l",
+  "cuts": []
+ },
+ "sage_row": {
+  "file": "clips/sage_row.mp4",
+  "w": 1280,
+  "h": 720,
+  "dur": 5.4,
+  "kind": "l",
+  "cuts": []
+ },
+ "sage_club": {
+  "file": "clips/sage_club.mp4",
+  "w": 1280,
+  "h": 720,
+  "dur": 4.0,
+  "kind": "l",
+  "cuts": []
+ },
+ "sage_street": {
+  "file": "clips/sage_street.mp4",
+  "w": 1280,
+  "h": 720,
+  "dur": 3.5,
+  "kind": "l",
+  "cuts": []
+ },
+ "sage_night": {
+  "file": "clips/sage_night.mp4",
+  "w": 1280,
+  "h": 720,
+  "dur": 9.0,
+  "kind": "l",
+  "cuts": []
+ },
+ "sage_logo": {
+  "file": "clips/sage_logo.mp4",
+  "w": 1280,
+  "h": 720,
+  "dur": 3.6,
+  "kind": "l",
+  "cuts": []
+ },
+ "sage_sunrise": {
+  "file": "clips/sage_sunrise.mp4",
+  "w": 1280,
+  "h": 720,
+  "dur": 6.9,
+  "kind": "l",
+  "cuts": []
+ },
+ "sage_sitepin": {
+  "file": "clips/sage_sitepin.mp4",
+  "w": 1280,
+  "h": 720,
+  "dur": 5.1,
+  "kind": "l",
+  "cuts": []
+ },
+ "sage_aerial169": {
+  "file": "clips/sage_aerial169.mp4",
+  "w": 1280,
+  "h": 720,
+  "dur": 3.433,
+  "kind": "l",
+  "cuts": []
+ },
+ "telapur": {
+  "file": "clips/telapur.jpg",
+  "w": 600,
+  "h": 822,
+  "kind": "p",
+  "still": true
+ },
+ "bridl_end": {
+  "file": "clips/bridl_end.mp4",
+  "w": 1080,
+  "h": 1920,
+  "dur": 3.0,
+  "kind": "p",
+  "cuts": []
+ }
+}

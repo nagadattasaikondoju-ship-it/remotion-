@@ -1,0 +1,86 @@
+[
+ {
+  "t": 1.34,
+  "type": "paper",
+  "g": 0.6,
+  "note": "the triangle is drawn: \"okka RULE\""
+ },
+ {
+  "t": 2.877,
+  "type": "pop",
+  "g": 0.55,
+  "note": "rupee coin pops: \"dabbulu\""
+ },
+ {
+  "t": 4.333,
+  "type": "whoosh",
+  "g": 0.75,
+  "note": "the triangle grows into the board (split)"
+ },
+ {
+  "t": 4.393,
+  "type": "pop",
+  "g": 0.65,
+  "note": "GOOD lights: \"Manchi\""
+ },
+ {
+  "t": 6.253,
+  "type": "click",
+  "g": 0.6,
+  "note": "CHEAP crossed out: \"cheap gaa dorakadu\""
+ },
+ {
+  "t": 11.303,
+  "type": "hit",
+  "g": 0.85,
+  "note": "cut to close-up: \"COMPROMISE\""
+ },
+ {
+  "t": 12.267,
+  "type": "whoosh",
+  "g": 0.7,
+  "note": "zoom into the full board"
+ },
+ {
+  "t": 12.617,
+  "type": "magic",
+  "g": 0.55,
+  "note": "all three corners light: \"oke saari\""
+ },
+ {
+  "t": 13.487,
+  "type": "hit",
+  "g": 0.9,
+  "note": "the triangle breaks, red cross: \"ivvaleru\""
+ },
+ {
+  "t": 15.45,
+  "type": "pop",
+  "g": 0.6,
+  "note": "two corners ticked: \"decide\""
+ },
+ {
+  "t": 17.457,
+  "type": "click",
+  "g": 0.7,
+  "note": "Post pressed: \"comment\""
+ },
+ {
+  "t": 19.917,
+  "type": "pop",
+  "g": 0.65,
+  "note": "SHORTLISTED stamp"
+ },
+ {
+  "t": 20.617,
+  "type": "chime",
+  "g": 0.6,
+  "note": "shortlist message sent: \"pampistaam\""
+ },
+ {
+  "t": 21.2,
+  "type": "hit",
+  "g": 0.9,
+  "note": "end card: BRIDL360 logo build (on the music swell)"
+ }
+]

@@ -1,0 +1,2 @@
+- plate.jpg: Pexels photo 31684126, "Residential skyscrapers in Mumbai's skyline", photographer vitthal-dikonda (pexels.com/photo/residential-skyscrapers-in-mumbai-s-skyline-31684126/), Pexels licence; 9:16 window from x 955 (scripts/make_plate.py). Representative image, not a BuildOra project.
+- mark.png: BuildOra's mark, keyed from their Instagram profile logo (@buildd_ora).

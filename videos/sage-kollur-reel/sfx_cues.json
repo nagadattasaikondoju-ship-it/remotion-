@@ -1,0 +1,122 @@
+[
+ {
+  "t": 0.0,
+  "type": "boom",
+  "g": 0.6,
+  "note": "frame 1: the hook slogan is already up"
+ },
+ {
+  "t": 3.93,
+  "type": "whip",
+  "g": 0.8,
+  "note": "camera whips west to Kollur (fastest frame)"
+ },
+ {
+  "t": 4.6,
+  "type": "pop_big",
+  "g": 0.6,
+  "note": "VS disc lands"
+ },
+ {
+  "t": 8.36,
+  "type": "impact",
+  "g": 0.75,
+  "note": "map reveal: Hyderabad zones"
+ },
+ {
+  "t": 10.9,
+  "type": "whip",
+  "g": 0.65,
+  "note": "fly in to Kollur / ORR"
+ },
+ {
+  "t": 12.44,
+  "type": "pop",
+  "g": 0.6,
+  "note": "10 MIN lands as the route reaches the ORR"
+ },
+ {
+  "t": 16.98,
+  "type": "pop",
+  "g": 0.6,
+  "note": "25 MIN lands"
+ },
+ {
+  "t": 21.05,
+  "type": "swish",
+  "g": 0.55,
+  "note": "map dims; lifestyle cards open"
+ },
+ {
+  "t": 26.05,
+  "type": "whip",
+  "g": 0.6,
+  "note": "zoom out for the airport run"
+ },
+ {
+  "t": 28.74,
+  "type": "impact_big",
+  "g": 0.9,
+  "note": "REVEAL: Sage by Raghava, sub drop (loudest stack)"
+ },
+ {
+  "t": 28.74,
+  "type": "impact",
+  "g": 0.85,
+  "note": "REVEAL: the cinematic hit layered on the sub drop"
+ },
+ {
+  "t": 33.18,
+  "type": "ding",
+  "g": 0.55,
+  "note": "169 villas land"
+ },
+ {
+  "t": 34.3,
+  "type": "swish",
+  "g": 0.55,
+  "note": "product card opens"
+ },
+ {
+  "t": 40.54,
+  "type": "swish",
+  "g": 0.45,
+  "note": "card swap: own swimming pool"
+ },
+ {
+  "t": 46.04,
+  "type": "whip",
+  "g": 0.5,
+  "note": "into the night aerial (CTA)"
+ },
+ {
+  "t": 48.5,
+  "type": "impact",
+  "g": 0.65,
+  "note": "COMMENT POOL slogan"
+ },
+ {
+  "t": 49.44,
+  "type": "click",
+  "g": 0.6,
+  "note": "comment sent"
+ },
+ {
+  "t": 50.74,
+  "type": "pop",
+  "g": 0.6,
+  "note": "DETAILS IN DM"
+ },
+ {
+  "t": 53.4,
+  "type": "whip",
+  "g": 0.7,
+  "note": "white-flash cut to the BRIDL360 end card"
+ },
+ {
+  "t": 53.4,
+  "type": "boom",
+  "g": 0.55,
+  "note": "BRIDL360 end card lands"
+ }
+]

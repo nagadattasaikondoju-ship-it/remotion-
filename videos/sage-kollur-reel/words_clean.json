@@ -1,0 +1,673 @@
+{
+ "source": "out/voice_clean.wav",
+ "duration": 53.04,
+ "note": "turbo pass 1 (prompted, 0-25.7 s) + pass 2 (prompted, 25.4 s-end); spelling to be matched to the script at build",
+ "words": [
+  {
+   "word": "Nine",
+   "start": 0.0,
+   "end": 0.7,
+   "p": 0.09
+  },
+  {
+   "word": "crores",
+   "start": 0.7,
+   "end": 1.24,
+   "p": 0.89
+  },
+  {
+   "word": "tho",
+   "start": 1.24,
+   "end": 1.42,
+   "p": 0.0
+  },
+  {
+   "word": "Kokapet",
+   "start": 1.42,
+   "end": 2.38,
+   "p": 0.34
+  },
+  {
+   "word": "lo",
+   "start": 2.38,
+   "end": 2.52,
+   "p": 0.32
+  },
+  {
+   "word": "oka",
+   "start": 2.52,
+   "end": 2.74,
+   "p": 0.14
+  },
+  {
+   "word": "flat",
+   "start": 2.74,
+   "end": 3.06,
+   "p": 0.93
+  },
+  {
+   "word": "konochu.",
+   "start": 3.06,
+   "end": 3.66,
+   "p": 0.28
+  },
+  {
+   "word": "Leda",
+   "start": 3.78,
+   "end": 4.38,
+   "p": 0.65
+  },
+  {
+   "word": "Kollur",
+   "start": 4.38,
+   "end": 5.08,
+   "p": 0.65
+  },
+  {
+   "word": "lo",
+   "start": 5.08,
+   "end": 5.26,
+   "p": 0.93
+  },
+  {
+   "word": "private",
+   "start": 5.26,
+   "end": 5.86,
+   "p": 0.83
+  },
+  {
+   "word": "pool",
+   "start": 5.86,
+   "end": 6.22,
+   "p": 0.84
+  },
+  {
+   "word": "unna",
+   "start": 6.22,
+   "end": 6.46,
+   "p": 0.49
+  },
+  {
+   "word": "villa.",
+   "start": 6.46,
+   "end": 6.68,
+   "p": 0.89
+  },
+  {
+   "word": "Edi",
+   "start": 7.0,
+   "end": 7.38,
+   "p": 0.34
+  },
+  {
+   "word": "better?",
+   "start": 7.38,
+   "end": 7.54,
+   "p": 0.68
+  },
+  {
+   "word": "Chuddam.",
+   "start": 7.96,
+   "end": 8.36,
+   "p": 0.42
+  },
+  {
+   "word": "Kollur",
+   "start": 8.5,
+   "end": 8.92,
+   "p": 0.99
+  },
+  {
+   "word": "Hyderabad",
+   "start": 8.92,
+   "end": 9.5,
+   "p": 0.84
+  },
+  {
+   "word": "West",
+   "start": 9.5,
+   "end": 9.8,
+   "p": 0.72
+  },
+  {
+   "word": "lo",
+   "start": 9.8,
+   "end": 9.98,
+   "p": 0.91
+  },
+  {
+   "word": "undi.",
+   "start": 9.98,
+   "end": 10.32,
+   "p": 0.42
+  },
+  {
+   "word": "Ikkadi",
+   "start": 10.68,
+   "end": 10.92,
+   "p": 0.12
+  },
+  {
+   "word": "nunchi",
+   "start": 10.92,
+   "end": 11.32,
+   "p": 0.61
+  },
+  {
+   "word": "ORR",
+   "start": 11.32,
+   "end": 12.12,
+   "p": 0.85
+  },
+  {
+   "word": "just",
+   "start": 12.12,
+   "end": 12.44,
+   "p": 0.9
+  },
+  {
+   "word": "ten",
+   "start": 12.44,
+   "end": 12.76,
+   "p": 0.19
+  },
+  {
+   "word": "minutes,",
+   "start": 12.76,
+   "end": 13.12,
+   "p": 0.93
+  },
+  {
+   "word": "akkada",
+   "start": 13.46,
+   "end": 13.8,
+   "p": 0.14
+  },
+  {
+   "word": "nunchi",
+   "start": 13.8,
+   "end": 14.26,
+   "p": 0.99
+  },
+  {
+   "word": "Financial",
+   "start": 14.26,
+   "end": 14.86,
+   "p": 0.42
+  },
+  {
+   "word": "District,",
+   "start": 14.86,
+   "end": 15.38,
+   "p": 0.73
+  },
+  {
+   "word": "Gachibowli",
+   "start": 15.56,
+   "end": 16.26,
+   "p": 0.67
+  },
+  {
+   "word": "twenty",
+   "start": 16.26,
+   "end": 16.72,
+   "p": 0.03
+  },
+  {
+   "word": "five",
+   "start": 16.72,
+   "end": 16.98,
+   "p": 0.74
+  },
+  {
+   "word": "minutes",
+   "start": 16.98,
+   "end": 17.26,
+   "p": 0.99
+  },
+  {
+   "word": "lo.",
+   "start": 17.26,
+   "end": 17.5,
+   "p": 0.95
+  },
+  {
+   "word": "Pakkane",
+   "start": 17.64,
+   "end": 18.06,
+   "p": 0.7
+  },
+  {
+   "word": "Tellapur,",
+   "start": 18.06,
+   "end": 18.94,
+   "p": 0.63
+  },
+  {
+   "word": "Narsingi",
+   "start": 19.24,
+   "end": 19.8,
+   "p": 0.75
+  },
+  {
+   "word": "unnayi,",
+   "start": 19.8,
+   "end": 20.58,
+   "p": 0.51
+  },
+  {
+   "word": "kabatti,",
+   "start": 20.7,
+   "end": 21.12,
+   "p": 0.12
+  },
+  {
+   "word": "international",
+   "start": 21.38,
+   "end": 21.64,
+   "p": 0.45
+  },
+  {
+   "word": "schools,",
+   "start": 21.64,
+   "end": 22.24,
+   "p": 0.99
+  },
+  {
+   "word": "hospitals,",
+   "start": 22.62,
+   "end": 23.02,
+   "p": 0.99
+  },
+  {
+   "word": "universities",
+   "start": 23.46,
+   "end": 23.94,
+   "p": 0.96
+  },
+  {
+   "word": "anni",
+   "start": 23.94,
+   "end": 24.76,
+   "p": 0.0
+  },
+  {
+   "word": "mee",
+   "start": 24.76,
+   "end": 24.98,
+   "p": 0.02
+  },
+  {
+   "word": "intiki",
+   "start": 24.98,
+   "end": 25.28,
+   "p": 0.36
+  },
+  {
+   "word": "daggarane.",
+   "start": 25.28,
+   "end": 25.72,
+   "p": 0.37
+  },
+  {
+   "word": "Inka",
+   "start": 25.799999999999997,
+   "end": 26.18,
+   "p": 0.03
+  },
+  {
+   "word": "ORR",
+   "start": 26.18,
+   "end": 26.9,
+   "p": 0.45
+  },
+  {
+   "word": "tho",
+   "start": 26.9,
+   "end": 27.0,
+   "p": 0.02
+  },
+  {
+   "word": "airport",
+   "start": 27.0,
+   "end": 27.34,
+   "p": 0.78
+  },
+  {
+   "word": "ki",
+   "start": 27.34,
+   "end": 27.56,
+   "p": 0.75
+  },
+  {
+   "word": "direct",
+   "start": 27.56,
+   "end": 27.86,
+   "p": 0.91
+  },
+  {
+   "word": "connectivity.",
+   "start": 27.86,
+   "end": 28.36,
+   "p": 0.98
+  },
+  {
+   "word": "Sage",
+   "start": 28.74,
+   "end": 29.32,
+   "p": 0.85
+  },
+  {
+   "word": "by",
+   "start": 29.32,
+   "end": 29.48,
+   "p": 0.86
+  },
+  {
+   "word": "Raghava",
+   "start": 29.48,
+   "end": 29.88,
+   "p": 0.73
+  },
+  {
+   "word": "chudandi.",
+   "start": 29.88,
+   "end": 30.34,
+   "p": 0.42
+  },
+  {
+   "word": "Twenty",
+   "start": 30.5,
+   "end": 30.7,
+   "p": 0.01
+  },
+  {
+   "word": "point",
+   "start": 30.7,
+   "end": 31.24,
+   "p": 0.62
+  },
+  {
+   "word": "eight",
+   "start": 31.24,
+   "end": 31.62,
+   "p": 0.98
+  },
+  {
+   "word": "acres",
+   "start": 31.62,
+   "end": 32.08,
+   "p": 0.97
+  },
+  {
+   "word": "lo",
+   "start": 32.08,
+   "end": 32.7,
+   "p": 0.08
+  },
+  {
+   "word": "one",
+   "start": 32.7,
+   "end": 32.82,
+   "p": 0.0
+  },
+  {
+   "word": "sixty",
+   "start": 32.82,
+   "end": 33.18,
+   "p": 0.66
+  },
+  {
+   "word": "nine",
+   "start": 33.18,
+   "end": 33.56,
+   "p": 0.96
+  },
+  {
+   "word": "villas.",
+   "start": 33.56,
+   "end": 34.08,
+   "p": 0.99
+  },
+  {
+   "word": "Prathi",
+   "start": 34.32,
+   "end": 34.72,
+   "p": 0.38
+  },
+  {
+   "word": "villa",
+   "start": 34.72,
+   "end": 35.12,
+   "p": 0.9
+  },
+  {
+   "word": "moodu",
+   "start": 35.12,
+   "end": 35.74,
+   "p": 0.01
+  },
+  {
+   "word": "floors,",
+   "start": 35.74,
+   "end": 35.98,
+   "p": 0.93
+  },
+  {
+   "word": "four",
+   "start": 36.22,
+   "end": 36.46,
+   "p": 0.88
+  },
+  {
+   "word": "bedrooms,",
+   "start": 36.46,
+   "end": 36.92,
+   "p": 0.99
+  },
+  {
+   "word": "three",
+   "start": 37.34,
+   "end": 37.5,
+   "p": 0.67
+  },
+  {
+   "word": "thirty",
+   "start": 37.5,
+   "end": 37.84,
+   "p": 0.93
+  },
+  {
+   "word": "five",
+   "start": 37.84,
+   "end": 38.14,
+   "p": 0.8
+  },
+  {
+   "word": "nunchi",
+   "start": 38.14,
+   "end": 38.6,
+   "p": 0.42
+  },
+  {
+   "word": "four",
+   "start": 38.6,
+   "end": 38.88,
+   "p": 0.63
+  },
+  {
+   "word": "hundred",
+   "start": 38.88,
+   "end": 39.24,
+   "p": 0.98
+  },
+  {
+   "word": "square",
+   "start": 39.24,
+   "end": 39.62,
+   "p": 0.95
+  },
+  {
+   "word": "yards",
+   "start": 39.62,
+   "end": 40.06,
+   "p": 0.94
+  },
+  {
+   "word": "land.",
+   "start": 40.06,
+   "end": 40.34,
+   "p": 0.96
+  },
+  {
+   "word": "Prathi",
+   "start": 40.54,
+   "end": 41.06,
+   "p": 0.93
+  },
+  {
+   "word": "intiki",
+   "start": 41.06,
+   "end": 41.54,
+   "p": 0.62
+  },
+  {
+   "word": "own",
+   "start": 41.54,
+   "end": 41.82,
+   "p": 0.76
+  },
+  {
+   "word": "swimming",
+   "start": 41.82,
+   "end": 42.18,
+   "p": 0.99
+  },
+  {
+   "word": "pool.",
+   "start": 42.18,
+   "end": 42.5,
+   "p": 0.99
+  },
+  {
+   "word": "Inka",
+   "start": 42.94,
+   "end": 43.18,
+   "p": 0.99
+  },
+  {
+   "word": "forty",
+   "start": 43.18,
+   "end": 43.6,
+   "p": 0.46
+  },
+  {
+   "word": "feet",
+   "start": 43.6,
+   "end": 43.94,
+   "p": 0.98
+  },
+  {
+   "word": "roads,",
+   "start": 43.94,
+   "end": 44.4,
+   "p": 0.94
+  },
+  {
+   "word": "pedda",
+   "start": 44.6,
+   "end": 45.04,
+   "p": 0.35
+  },
+  {
+   "word": "clubhouse.",
+   "start": 45.04,
+   "end": 45.56,
+   "p": 0.87
+  },
+  {
+   "word": "Ee",
+   "start": 46.04,
+   "end": 46.14,
+   "p": 0.12
+  },
+  {
+   "word": "villa",
+   "start": 46.14,
+   "end": 46.48,
+   "p": 0.79
+  },
+  {
+   "word": "price,",
+   "start": 46.48,
+   "end": 46.92,
+   "p": 0.94
+  },
+  {
+   "word": "plans",
+   "start": 47.14,
+   "end": 47.4,
+   "p": 0.83
+  },
+  {
+   "word": "chudali",
+   "start": 47.4,
+   "end": 47.94,
+   "p": 0.89
+  },
+  {
+   "word": "ante,",
+   "start": 47.94,
+   "end": 48.26,
+   "p": 0.13
+  },
+  {
+   "word": "POOL",
+   "start": 48.5,
+   "end": 48.98,
+   "p": 0.38
+  },
+  {
+   "word": "ani",
+   "start": 48.98,
+   "end": 49.1,
+   "p": 0.14
+  },
+  {
+   "word": "comment",
+   "start": 49.1,
+   "end": 49.44,
+   "p": 0.97
+  },
+  {
+   "word": "cheyandi.",
+   "start": 49.44,
+   "end": 49.88,
+   "p": 0.27
+  },
+  {
+   "word": "Details",
+   "start": 50.14,
+   "end": 50.74,
+   "p": 0.94
+  },
+  {
+   "word": "DM",
+   "start": 50.74,
+   "end": 51.16,
+   "p": 0.16
+  },
+  {
+   "word": "lo",
+   "start": 51.16,
+   "end": 51.34,
+   "p": 0.84
+  },
+  {
+   "word": "pampistam.",
+   "start": 51.34,
+   "end": 51.94,
+   "p": 0.43
+  }
+ ]
+}
