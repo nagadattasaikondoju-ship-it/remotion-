@@ -105,3 +105,7 @@ videos/bridl360-reel3/ref/
 videos/bridl360-reel3/out/
 videos/aureva-ig-reel/out/
 videos/aureva-ig-reel/node_modules
+
+# Zane Hoyer prompt library: no licence stated, local use only (tools/zane_hoyer_library.py)
+docs/library/zane-hoyer/
+Zane_Hoyer_Animation_Library.zip
