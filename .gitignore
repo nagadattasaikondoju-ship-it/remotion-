@@ -113,3 +113,11 @@ Zane_Hoyer_Animation_Library.zip
 # video-replicate skill (Drive zip, no licence): tools/fetch_video_replicate.sh
 .claude/skills/video-replicate/
 tools/video-replicate-work/
+# One Loop SFX reel: reference media (N4), fitted sounds, renders and generated data stay local
+videos/oneloop-sfx-reel/ref/
+videos/oneloop-sfx-reel/analysis/
+videos/oneloop-sfx-reel/sfx/
+videos/oneloop-sfx-reel/out/
+videos/oneloop-sfx-reel/web/data.js
+videos/oneloop-sfx-reel/web/fonts/
+videos/oneloop-sfx-reel/web/logo.js
