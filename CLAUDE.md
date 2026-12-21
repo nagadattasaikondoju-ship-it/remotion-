@@ -93,6 +93,16 @@ Video editing workspace: Remotion app (`src/`, `pipeline/`) plus HyperFrames pro
   - Each prompt comes with its reference frame, plus one demo video per style.
   - Skill: `zane-hoyer-styles`. The library is in `docs/library/zane-hoyer/`, fetched with `python3 -I tools/zane_hoyer_library.py`.
   - No licence is stated, so the library is gitignored and for local use only. House rules still win.
+- `video-replicate` (Vivek Mishra's skill; Dec 21 2026, user's request "download this skills file whenever you need"): copies a reference video's editing. It works in four steps:
+  1. Fetch and study the reference: shots, motion, colour, OCR and sound hits.
+  2. Keep each effect by name in a catalogue: 68 effects E001–E068, most with HyperFrames templates, plus proven reels and 3 themes.
+  3. Apply an effect by name to new footage.
+  4. Cut, mix, cross-check against the reference, then run a privacy blur/check and export per platform.
+  - Source: Drive folder `1Jt8C-E42qjJPv3o7nM-F3Uu3KMJP5Zjq` (`replicate-editing.zip`, 222 MB).
+  - Fresh container: `bash tools/fetch_video_replicate.sh` installs it into `.claude/skills/video-replicate` and sets the work folder to `tools/video-replicate-work`. Both are gitignored: there's no licence, and its clips mustn't be reused.
+  - Run it from the skill folder as `python3 scripts/vr.py <cmd>`.
+  - Its HyperFrames renders call `npx -y hyperframes@0.8.138`.
+  - Its own sounds and the music beds are a fallback. Sound still goes through this repo's pipeline, and the house rules win.
 - Open-source animation tools (Nov 16 2026, user's list): `synfig` (vector 2D CLI renderer), `pencil2d` (hand-drawn 2D, `QT_QPA_PLATFORM=offscreen`), `pyopenvdb` (OpenVDB volumes, python3.12) via apt;
   Theatre.js + SVG.js in `tools/web-anim` (`npm ci`). All in `bash tools/setup_skill_clis.sh`. OpenToonz (GUI only), Natron (~600 MB portable, ask first) and FreeMoCap (needs multi-camera footage) are not installed; reasons in the KB.
 - `ten-styles-reel` (the user's "10 Claude Animation Styles: Jatayu × Pushpak Viman" PDF, 20 Nov 2026): one 5 s shot (strike at 2.0 s) in ten styles

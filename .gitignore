@@ -109,3 +109,7 @@ videos/aureva-ig-reel/node_modules
 # Zane Hoyer prompt library: no licence stated, local use only (tools/zane_hoyer_library.py)
 docs/library/zane-hoyer/
 Zane_Hoyer_Animation_Library.zip
+
+# video-replicate skill (Drive zip, no licence): tools/fetch_video_replicate.sh
+.claude/skills/video-replicate/
+tools/video-replicate-work/
