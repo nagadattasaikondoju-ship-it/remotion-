@@ -1,0 +1,195 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/montserrat-latin-800-normal.woff2") format("woff2");
+      font-weight: 800;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/montserrat-latin-600-normal.woff2") format("woff2");
+      font-weight: 600;
+    }
+    @font-face {
+      font-family: "Cinzel";
+      src: url("assets/fonts/Cinzel-VF.ttf") format("truetype");
+      font-weight: 400 900;
+    }
+    #e-mark {
+      position: absolute;
+      left: 868px;
+      top: 222px;
+      width: 184px;
+      height: auto;
+    }
+    #e-word .e-g {
+      color: #e0b65c;
+    }
+    #e-word .e-sp {
+      display: inline-block;
+      width: 30px;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: radial-gradient(ellipse 70% 70% at 50% 50%, #d6cab3 0%, #a8987a 100%);
+      font-family: "Inter", sans-serif;
+      color: #ffffff;
+    }
+    .e-full {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    #e-vig {
+      background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(14, 28, 46, 0) 0%, rgba(14, 28, 46, 0.92) 100%);
+    }
+    #e-night {
+      background: radial-gradient(ellipse 75% 70% at 50% 45%, #1a2c47 0%, var(--color-night, #0e1c2e) 75%);
+    }
+    #e-city {
+      object-fit: cover;
+    }
+    #e-shade {
+      background: linear-gradient(180deg, rgba(14, 28, 46, 0.55) 0%, rgba(14, 28, 46, 0.7) 55%, rgba(14, 28, 46, 0.95) 100%);
+    }
+    .e-word {
+      position: absolute;
+      left: 0;
+      top: 494px;
+      width: 1920px;
+      text-align: center;
+      font-size: 76px;
+      font-weight: 500;
+      line-height: 92px;
+    }
+    .e-end {
+      position: absolute;
+      left: 0;
+      width: 1920px;
+      text-align: center;
+    }
+    #e-word {
+      top: 528px;
+      font-family: "Cinzel", serif;
+      font-weight: 600;
+      font-size: 100px;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      color: #f6eedd;
+    }
+    #e-word .e-l {
+      display: inline-block;
+    }
+    #e-word sup {
+      font-size: 28px;
+      font-weight: 600;
+      vertical-align: top;
+      position: relative;
+      top: 6px;
+      margin-left: 4px;
+    }
+    #e-tag {
+      top: 648px;
+      font-family: "Cinzel", serif;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      font-size: 36px;
+      color: rgba(246, 238, 221, 0.92);
+    }
+    #e-cta {
+      position: absolute;
+      left: 690px;
+      top: 718px;
+      width: 540px;
+      height: 88px;
+      border-radius: 44px;
+      background: linear-gradient(180deg, #e8c878 0%, #c99a3e 100%);
+      color: var(--color-night, #0e1c2e);
+      text-align: center;
+      line-height: 88px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 32px;
+      box-shadow: 0 14px 40px rgba(6, 12, 22, 0.45);
+    }
+    #e-info {
+      top: 848px;
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .e-dot {
+      color: #ebc77a;
+      padding: 0 16px;
+    }
+    #e-black {
+      background: #000;
+    }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
+    <div id="e-vig" class="e-full"></div>
+    <div id="e-night" class="e-full"></div>
+    <img id="e-city" class="e-full" src="assets/images/mumbai-wide.jpg" alt="Mumbai skyline" />
+    <div id="e-shade" class="e-full"></div>
+    <div id="e-just" class="e-word">Just</div>
+    <div id="e-with" class="e-word">With</div>
+    <div id="e-us" class="e-word">Us</div>
+    <!-- BuildOra medallion: their mark (keyed from the profile logo) on a cream disc; the gold ring draws itself -->
+    <svg id="e-logo" class="e-full" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="e-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10" /></filter>
+        <radialGradient id="e-cream" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#fbf6ec" /><stop offset="1" stop-color="#e9dcc2" /></radialGradient>
+      </defs>
+      <circle id="e-shadow" cx="968" cy="334" r="138" fill="#02080f" filter="url(#e-soft)" />
+      <circle id="e-disc" cx="960" cy="318" r="134" fill="url(#e-cream)" />
+      <circle class="e-draw" pathLength="1" cx="960" cy="318" r="134" fill="none" stroke="#c99a3e" stroke-width="9" transform="rotate(-90 960 318)" />
+    </svg>
+    <img id="e-mark" src="assets/images/mark.png" alt="BuildOra mark" />
+    <div id="e-word" class="e-end"><span class="e-l">B</span><span class="e-l">U</span><span class="e-l">I</span><span class="e-l">L</span><span class="e-l">D</span><span class="e-sp"></span><span class="e-l e-g">O</span><span class="e-l e-g">R</span><span class="e-l e-g">A</span></div>
+    <div id="e-tag" class="e-end">Building Spaces. Creating Futures.</div>
+    <div id="e-cta">Book a consultation&nbsp;&nbsp;→</div>
+    <div id="e-info" class="e-end">+91 91376 10669<span class="e-dot">•</span>@buildd_ora<span class="e-dot">•</span>buildora.connect@gmail.com</div>
+    <div id="e-black" class="e-full"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      gsap.set("#e-vig, #e-night, #e-city, #e-shade, #e-shadow, #e-disc, #e-mark, #e-tag, #e-cta, #e-info, #e-black, .e-word, #e-word .e-l", { opacity: 0 });
+      gsap.set(".e-draw", { strokeDasharray: 1, strokeDashoffset: 1 });
+      gsap.set("#e-mark", { scale: 0.7, transformOrigin: "50% 55%" });
+      gsap.set("#e-disc", { scale: 0.6, transformOrigin: "960px 318px" });
+      const wordIn = (sel, t) => tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, t);
+      const wordOut = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(10px)", duration: 0.12, ease: "power2.in" }, t);
+      // Just. With. Us. — the light falls away to brand night
+      wordIn("#e-just", 0.05);
+      wordOut("#e-just", 0.5);
+      wordIn("#e-with", 0.56);
+      tl.to("#e-vig", { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 0.56);
+      wordOut("#e-with", 1.0);
+      tl.to("#e-night", { opacity: 1, duration: 0.14, ease: "power1.inOut" }, 0.98);
+      wordIn("#e-us", 1.06);
+      wordOut("#e-us", 1.72);
+      // Mumbai rises behind; the gold ring draws itself, the BuildOra mark settles in its disc
+      tl.to("#e-city", { opacity: 0.55, duration: 0.8, ease: "power1.inOut" }, 1.65);
+      tl.to("#e-shade", { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 1.65);
+      tl.to("#e-disc", { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.4)" }, 1.85);
+      tl.to(".e-draw", { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, 1.9);
+      tl.to("#e-mark", { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 2.25);
+      tl.to("#e-shadow", { opacity: 0.6, duration: 0.5, ease: "power2.out" }, 2.6);
+      // wordmark, tagline, the call to action, the details
+      tl.fromTo("#e-word .e-l", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.05, ease: "power2.out" }, 2.72);
+      tl.fromTo("#e-tag", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 3.15);
+      tl.fromTo("#e-cta", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.6)" }, 3.38);
+      tl.fromTo("#e-info", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 3.68);
+      tl.fromTo("#e-cta", { boxShadow: "0 14px 40px rgba(6, 12, 22,0.45), 0 0 0 0px rgba(255,255,255,0.55)" }, { boxShadow: "0 14px 40px rgba(6, 12, 22,0.45), 0 0 0 24px rgba(255,255,255,0)", duration: 0.8, ease: "power2.out", immediateRender: false }, 4.1);
+      tl.to("#e-black", { opacity: 1, duration: 0.4, ease: "power1.in" }, 5.62);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["endcard"] = tl;
+    })();
+  </script>
+</template>

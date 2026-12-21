@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Cinzel;src:url(fonts/Cinzel-VF.ttf);font-weight:400 900}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Medium.ttf);font-weight:500}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-SemiBold.ttf);font-weight:600}
+:root{--navy:#0E1C2E;--gold:#C99A3E;--gold2:#EBC77A;--cream:#F1E8D8}
+html,body{margin:0;background:transparent}
+.badge{position:relative;width:1200px;height:1200px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#FBF6EC 0%,#F1E8D8 70%,#E9DDC8 100%)}
+.badge .ring{position:absolute;inset:44px;border-radius:50%;border:7px solid var(--gold);box-shadow:inset 0 0 0 2px rgba(201,154,62,.25)} .badge .mk{position:absolute;left:365px;top:175px;width:470px}
+
+.badge .wm{position:absolute;left:0;right:0;top:705px;text-align:center;font-family:Cinzel;font-weight:600;font-size:126px;letter-spacing:5px;line-height:1}
+.badge .tag{position:absolute;left:0;right:0;top:885px;text-align:center;font-family:Poppins;font-weight:600;font-size:30px;letter-spacing:7px;color:var(--navy)}
+.badge .rule{position:absolute;left:330px;width:540px;top:860px;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.n{color:var(--navy)}.g{color:var(--gold)}
+.lock{display:inline-flex;align-items:center;gap:36px;padding:20px 40px;background:transparent}
+.lock img{height:300px}
+.lock .t .wm{font-family:Cinzel;font-weight:600;font-size:150px;letter-spacing:6px;line-height:1}
+.lock .t .tag{font-family:Poppins;font-weight:600;font-size:28px;letter-spacing:8px;margin-top:14px;color:var(--navy)}
+.lock.dark .tag{color:var(--cream)} .lock.dark .n{color:var(--cream)}
+</style></head><body>
+<div id="badge" class="badge"><div class="ring"></div><img class="mk" src="src/mark_keyed.png"><div class="wm"><span class="n">BUILD </span><span class="g">ORA</span></div><div class="rule"></div><div class="tag">BUILDING SPACES. CREATING FUTURES</div></div>
+<div id="lockL" class="lock"><img src="src/mark_keyed.png"><div class="t"><div class="wm"><span class="n">BUILD</span><span class="g">ORA</span></div><div class="tag">BUILDING SPACES. CREATING FUTURES</div></div></div>
+<div id="word" class="lock dark"><div class="t"><div class="wm"><span class="n">BUILD</span><span class="g">ORA</span></div><div class="tag">BUILDING SPACES. CREATING FUTURES</div></div></div>
+</body></html>

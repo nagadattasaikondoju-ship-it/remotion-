@@ -1,0 +1,28 @@
+{
+  "format": {"w": 1080, "h": 1920, "fps": 30, "codec": "h264 high crf16 yuv420p", "audio": "aac 320k 48k", "loudness": {"I": -14, "TP": -1}},
+  "zones_pct": {"headline": [12, 24], "map_action": [26, 62], "captions": [63, 76], "unsafe_bottom_from": 82, "unsafe_right_pct": 10},
+  "palette": {"ink": "#06110E", "aqua": "#2FD3C8", "aqua_hi": "#8FF5EE", "gold": "#E3A23A", "white": "#F6F2EA", "sage_green": "#1F5F4E"},
+  "map": {"brightness": 0.55, "saturation": 0.70, "vignette_corner": -0.75, "pitch_deg": [35, 55], "bearing_drift_deg_s": 0.6, "zoom_drift_per_s": 0.02,
+          "zone_extrude_px": 22, "zone_side_luma": 0.55, "zone_shadow_blur_px": 30, "zone_shadow_opacity": 0.45, "inactive_zone_opacity": 0.25},
+  "measured_refs": {
+    "infoghar_west": {"views": 2197902, "fps": 30, "dur_s": 106.1, "cuts": 0, "lufs": -14.1, "active_zone": "#27C8C5", "zone_rim": "#49EDFB", "counter_gold": "#EEBA25",
+                      "headline_white": "#F6FBFD", "badge": "#1CB1AF", "luma_centre": 147, "luma_top_edge": 28, "luma_corner": 20,
+                      "pill_wipe_f": 6, "pill_type_f": 6, "blurzoom_clear_f": 4, "headline_blurin_f": 6, "counter_f": 28, "pin_stagger_f": 10, "pin_ring_f": 6},
+    "realtorspov_metro": {"luma_centre": 94, "luma_top": 35, "luma_bottom": 4, "accent_green": "#39BD7A"},
+    "caption_ref": {"block_y_pct": [68, 70], "gold_sampled_lowres": "#B67834"}
+  },
+  "motion": {
+    "headline": {"in_f": 8, "out_f": 6, "blur_px": 12, "ease": "cubic_out"},
+    "pill": {"wipe_f": 6, "type_f": 6},
+    "pin": {"dot_px": 14, "ring_max_px": 60, "ring_f": 12, "stagger_f": 4, "label": "dark pill, white caps 26px"},
+    "route": {"core_px": 6, "glow": [[14, 0.4], [32, 0.15]], "draw_ease": "cubic_in_out", "head": "aqua_hi dot + 24px glow", "airport_color": "gold"},
+    "counter": {"f": [24, 30], "ease": "cubic_out", "tabular": true},
+    "camera_move": {"f": [24, 48], "ease": "cubic_in_out", "whoosh_lead_f": 4, "blurzoom_f": [10, 14]},
+    "entrance": {"f": [8, 14], "ease": "cubic_out or damped spring (no wobble)"}, "exit": {"f": [6, 8]}, "stagger_f": [3, 4]
+  },
+  "captions": {"font": "Inter Tight", "weight": 800, "normal_px": 72, "big_px": 100, "small_px": 44, "tracking_em": -0.05, "word_gap_em": 0.18, "line_height": 0.95,
+               "center_y_px": 1330, "sub_font_weight": 600, "sub_px": 34, "sub_opacity": 0.75, "sub_fade_f": 6,
+               "word_in": {"lead_f": 2, "dur_f": 5, "blur_px": 6, "rise_px": 6, "ease": "cubic_out"}, "pause_fade_out_f": 4, "pause_s": 0.8,
+               "scrim": {"height_px": 420, "mid_rgba": "rgba(6,17,14,0.55)"}, "shadow": ["0 4px 24px rgba(0,0,0,0.6)", "0 1px 2px rgba(0,0,0,0.5)"],
+               "slogans": ["₹9 CR: FLAT OR POOL VILLA?", "COMMENT POOL"], "gold_share_pct": [15, 25], "max_gold_per_phrase": 2}
+}

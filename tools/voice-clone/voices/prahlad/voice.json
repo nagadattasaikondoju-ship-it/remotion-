@@ -1,0 +1,13 @@
+{
+  "name": "Prahlad",
+  "role": "Teammate who voiced the BRIDL360 land reel (WhatsApp voice note, 25 Nov 2026)",
+  "consent": "The user confirmed on 14 Dec 2026 that Prahlad agreed to his voice being cloned for the BuildOra version of the land reel (5 lines he did not record). Don't use it for other words, brands or videos without asking.",
+  "engine": "Chatterbox 0.1.7 (MIT), local CPU, tools/voice-clone/.venv; nothing uploaded",
+  "reference": "ref.wav: 11.95 s cut from videos/bridl360-growth-reel/vo/team_vo.wav at 0.9-12.85 s, high-pass 70 Hz, afftdn, loudnorm -20 LUFS, 24 kHz mono",
+  "settings": {
+    "exaggeration": 0.4,
+    "cfg_weight": 0.35,
+    "seed": 2
+  },
+  "notes": "Real lines are always preferred; the clone only fills lines with words he never said. One sentence per call, numbers as words."
+}

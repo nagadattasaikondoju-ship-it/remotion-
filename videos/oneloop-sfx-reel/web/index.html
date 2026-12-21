@@ -1,0 +1,157 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:700;src:url(fonts/Montserrat-normal-700.ttf)}
+@font-face{font-family:M;font-weight:800;src:url(fonts/Montserrat-normal-800.ttf)}
+@font-face{font-family:M;font-weight:900;src:url(fonts/Montserrat-normal-900.ttf)}
+html,body{margin:0;background:#0b0908;overflow:hidden}
+canvas{display:block;width:1080px;height:1920px}
+</style>
+<script src="logo.js"></script>
+<script src="data.js"></script>
+</head><body><canvas id="c"></canvas>
+<script>
+/* One Loop SFX PACK 01 — card-by-card sound showcase, 1080x1920 layout drawn at SCALE (2 = 4K).
+   Every frame is a pure function of t: window.renderFrame(t). Visualiser bars come from data.js
+   (per-frame spectrum of the reel's own audio, computed in scripts/build_audio.py). */
+const SCALE = +(new URLSearchParams(location.search).get('s') || 2);
+const W = 1080, H = 1920, cv = document.getElementById('c'), ctx = cv.getContext('2d');
+cv.width = W * SCALE; cv.height = H * SCALE;
+const COP = '#E59C69', COP_D = '#C8784A', CREAM = '#F7E8DA', TXT = '#E1E0CC', GREY = 'rgba(225,224,204,0.16)';
+const D = window.REEL;               // {fps, cards:[{num,name,meta,start,dur}], end:{start,dur}, spec:[[...bands]], rms:[...]}
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const P = (t, a, b) => clamp((t - a) / (b - a));
+const eOut = x => 1 - Math.pow(1 - x, 3), eIO = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eBack = x => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, u) => a + (b - a) * u;
+
+function frameData(t) { const i = clamp(Math.round(t * D.fps), 0, D.spec.length - 1); return [D.spec[i], D.rms[i]]; }
+function pathOf(polys, S) { ctx.beginPath(); for (const poly of polys) { poly.forEach(([x, y], i) => i ? ctx.lineTo(x * S, y * S) : ctx.moveTo(x * S, y * S)); ctx.closePath(); } }
+// the real One Loop mark (traced artwork from logo.js): two loops + X, copper
+function drawMark(cx, cy, S, a = 1, xRot = 0, xScale = 1) {
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(cx, cy); ctx.fillStyle = COP;
+  pathOf(LOGO.CL, S); ctx.fill('evenodd'); pathOf(LOGO.CR, S); ctx.fill('evenodd');
+  ctx.save(); ctx.rotate(xRot); ctx.scale(xScale, xScale); pathOf(LOGO.X, S); ctx.fill('evenodd'); ctx.restore();
+  ctx.restore();
+}
+function drawWord(cx, cy, S, a = 1, t = 1) { // wordmark (cream) + tagline (cream, copper stops), letters rise in with t
+  const M = LOGO.meta; ctx.save(); ctx.translate(cx, cy);
+  LOGO.WORD.forEach((L, i) => { const u = eOut(P(t, i * 0.06, 0.45 + i * 0.06)); ctx.save(); ctx.globalAlpha *= a * u;
+    ctx.translate(0, (1 - u) * 0.12 * S); pathOf(L.paths, S); ctx.fillStyle = CREAM; ctx.fill('evenodd'); ctx.restore(); });
+  const ut = eOut(P(t, 0.55, 1)); ctx.globalAlpha *= a * ut;
+  pathOf(LOGO.TAGW, S); ctx.fillStyle = TXT; ctx.fill('evenodd'); pathOf(LOGO.TAGC, S); ctx.fillStyle = COP; ctx.fill();
+  ctx.restore();
+}
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function text(s, x, y, size, weight, color, align = 'center', track = 0, a = 1, blur = 0) {
+  ctx.save(); ctx.globalAlpha *= a; ctx.font = `${weight} ${size}px M`; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  if (track) ctx.letterSpacing = track + 'px'; if (blur > 0.2) ctx.filter = `blur(${blur}px)`;
+  ctx.fillText(s, x, y); ctx.restore();
+}
+
+function background(flash) {
+  const g = ctx.createRadialGradient(W / 2, H * 0.43, 40, W / 2, H * 0.45, H * 0.75);
+  g.addColorStop(0, `rgb(${32 + 40 * flash},${24 + 26 * flash},${20 + 16 * flash})`);
+  g.addColorStop(0.55, `rgb(${17 + 22 * flash},${14 + 14 * flash},${12 + 9 * flash})`);
+  g.addColorStop(1, '#070605'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = `rgba(229,156,105,${0.045 + 0.05 * flash})`; ctx.lineWidth = 1;
+  ctx.beginPath(); for (let x = 30; x < W; x += 72) { ctx.moveTo(x, 0); ctx.lineTo(x, H); } for (let y = 24; y < H; y += 72) { ctx.moveTo(0, y); ctx.lineTo(W, y); } ctx.stroke();
+}
+
+function header(a = 1) { // pill: [mark] SFX PACK 01
+  const y = 182; ctx.save(); ctx.globalAlpha = a;
+  ctx.strokeStyle = COP; ctx.lineWidth = 3; rr(318, y - 36, 82, 72, 16); ctx.stroke();
+  ctx.fillStyle = 'rgba(229,156,105,0.10)'; ctx.fill();
+  drawMark(359, y, 40);
+  text('SFX PACK 01', 424, y + 2, 50, 900, CREAM, 'left', 0.5);
+  ctx.restore();
+}
+
+const NB = 120, CX = W / 2, CY = 836, R0 = 236;
+function ring(card, u, t, k) { // u = progress 0..1 through the card; k = card intro 0..1
+  const [spec, rms] = frameData(t);
+  // inner disc
+  const pulse = 1 + 0.025 * rms;
+  ctx.save(); ctx.translate(CX, CY);
+  const gl = ctx.createRadialGradient(0, 0, R0 * 0.6, 0, 0, R0 * 1.35);
+  gl.addColorStop(0, 'rgba(229,156,105,0)'); gl.addColorStop(0.75, `rgba(229,156,105,${0.06 + 0.16 * rms})`); gl.addColorStop(1, 'rgba(229,156,105,0)');
+  ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(0, 0, R0 * 1.4, 0, 7); ctx.fill();
+  ctx.fillStyle = '#16110f'; ctx.beginPath(); ctx.arc(0, 0, (R0 - 12) * pulse, 0, 7); ctx.fill();
+  ctx.strokeStyle = 'rgba(229,156,105,0.22)'; ctx.lineWidth = 2; ctx.stroke();
+  // bars: played ones copper (clockwise from 12 o'clock), the spectrum trails behind the playhead
+  const head = u * NB;
+  for (let i = 0; i < NB; i++) {
+    const ang = -Math.PI / 2 - (i / NB) * Math.PI * 2;   // counter-clockwise from 12 o'clock, as in the reference
+    const played = i < head, back = head - i;
+    let len = 10;
+    if (played) { const b = Math.floor(back * 0.55); const v = b < spec.length ? spec[b] : 0; len = 12 + v * 150 * k * (0.55 + 0.45 * Math.exp(-back / 40)); }
+    const r1 = R0 + 6, r2 = r1 + len;
+    ctx.strokeStyle = played ? (back < 3 ? CREAM : COP) : GREY; ctx.lineWidth = played ? 7 : 5; ctx.lineCap = 'round';
+    ctx.globalAlpha = played ? clamp(0.55 + 0.45 * Math.exp(-back / 30)) : 0.9;
+    ctx.beginPath(); ctx.moveTo(Math.cos(ang) * r1, Math.sin(ang) * r1); ctx.lineTo(Math.cos(ang) * r2, Math.sin(ang) * r2); ctx.stroke();
+  }
+  ctx.globalAlpha = 1; ctx.restore();
+  // number + /07
+  const sc = lerp(1.12, 1, eBack(k));
+  ctx.save(); ctx.translate(CX, CY - 22); ctx.scale(sc, sc);
+  ctx.shadowColor = 'rgba(229,156,105,0.55)'; ctx.shadowBlur = 40;
+  text(card.num, 0, 0, 210, 900, COP, 'center', -4, k, (1 - k) * 14);
+  ctx.restore();
+  text('/ 07', CX, CY + 112, 38, 700, 'rgba(225,224,204,0.55)', 'center', 2, k);
+}
+
+function card(c, t, idx) {
+  const lt = t - c.start, u = clamp(lt / c.dur), k = eOut(P(lt, 0, 0.22));
+  const flash = Math.max(0, 1 - lt / 0.2) * (idx === 0 && lt < 0 ? 0 : 1);
+  background(flash * 0.9);
+  header();
+  ring(c, u, t, k);
+  text(c.name, CX, 1426, 116, 800, CREAM, 'center', -1, k, (1 - k) * 22);
+  text(c.meta, CX, 1514, 30, 700, 'rgba(225,224,204,0.6)', 'center', 2, k);
+  // progress line
+  const x0 = 216, x1 = 864, y = 1584; ctx.lineCap = 'round';
+  ctx.strokeStyle = 'rgba(225,224,204,0.14)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+  ctx.strokeStyle = COP; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(lerp(x0 + 2, x1, u), y); ctx.stroke();
+  // 7 segments
+  const sw = 96, gap = 18, sx = CX - (7 * sw + 6 * gap) / 2, sy = 1730;
+  for (let i = 0; i < 7; i++) { ctx.strokeStyle = i < idx ? 'rgba(229,156,105,0.5)' : i === idx ? COP : 'rgba(225,224,204,0.13)';
+    ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(sx + i * (sw + gap), sy); ctx.lineTo(sx + i * (sw + gap) + sw, sy); ctx.stroke(); }
+  text('ONE LOOP SFX PACK 01   •   7 SOUND EFFECTS', CX, 1790, 26, 700, 'rgba(225,224,204,0.5)', 'center', 2);
+}
+
+function endCard(t) {
+  const lt = t - D.end.start, f = Math.max(0, 1 - lt / 0.22);
+  background(f * 0.8);
+  const a = s => eOut(P(lt, s, s + 0.4)), y = (s, d = 30) => (1 - a(s)) * d;
+  // mark: loops fade/scale in, X spins in
+  const mk = a(0.05), S = 230;
+  ctx.save(); ctx.translate(CX, 540 + y(0.05, 40)); ctx.scale(lerp(0.85, 1, mk), lerp(0.85, 1, mk));
+  ctx.shadowColor = 'rgba(229,156,105,0.35)'; ctx.shadowBlur = 50;
+  drawMark(0, 0, S, mk, (1 - eOut(P(lt, 0.1, 0.7))) * Math.PI, lerp(0.2, 1, eBack(P(lt, 0.1, 0.6))));
+  ctx.restore();
+  drawWord(CX, 540 - 0.03 * S, S, 1, P(lt, 0.3, 1.0));
+  text('SFX PACK 01', CX, 940 + y(0.55), 120, 900, CREAM, 'center', 1, a(0.55));
+  text('7 SOUND EFFECTS', CX, 1030 + y(0.7), 36, 800, COP, 'center', 8, a(0.7));
+  // CTA
+  const c = a(1.0);
+  text('Comment “SFX”', CX, 1190 + y(1.0), 92, 900, COP, 'center', 0, c);
+  const pa = a(1.3), pw = 760, ph = 96, px = CX - pw / 2, py = 1290 + y(1.3);
+  ctx.save(); ctx.globalAlpha = pa; rr(px, py, pw, ph, 48); ctx.fillStyle = 'rgba(229,156,105,0.12)'; ctx.fill();
+  ctx.strokeStyle = COP; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
+  text('and we’ll send you the full pack', CX, py + ph / 2 + 2, 38, 700, CREAM, 'center', 0.5, pa);
+  // comment-bubble nudge
+  const b = a(1.6), bob = Math.sin((lt - 1.6) * 5) * 6 * b;
+  ctx.save(); ctx.globalAlpha = b; ctx.translate(CX, 1500 + bob); ctx.strokeStyle = COP; ctx.lineWidth = 6; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.ellipse(0, 0, 46, 40, 0, 0.62, Math.PI * 2 + 0.25); ctx.lineTo(42, 42); ctx.closePath(); ctx.stroke();
+  [-18, 0, 18].forEach(x => { ctx.fillStyle = COP; ctx.beginPath(); ctx.arc(x, 0, 5.5, 0, 7); ctx.fill(); });
+  ctx.restore();
+}
+
+window.renderFrame = t => {
+  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none';
+  if (t >= D.end.start) return endCard(t);
+  let i = D.cards.length - 1; while (i > 0 && t < D.cards[i].start) i--;
+  card(D.cards[i], t, i);
+};
+window.ready = document.fonts.load('900 50px M').then(() => document.fonts.load('800 50px M')).then(() => document.fonts.load('700 50px M')).then(() => true);
+</script></body></html>
